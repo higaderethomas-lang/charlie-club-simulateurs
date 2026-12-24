@@ -1,0 +1,61 @@
+{
+  "parametres": {
+    "actif_net_partage": 420000,
+    "nature": "divorce_pacs"
+  },
+  "attendu": {
+    "calculateur": "droit_partage",
+    "kpis": [
+      {
+        "libelle": "Droit de partage",
+        "valeur": "4 620 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Taux",
+        "valeur": "1,1 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Actif net partagé",
+        "valeur": "420 000 €",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Sur 420 000 € d'actif net partagé (consécutif à un divorce ou à une rupture de PACS), le droit de partage est de 4 620 € (1,1 %).",
+      "Le taux de 1,10 % des divorces et ruptures de PACS vaut depuis 2022 ; les autres partages restent à 2,50 %."
+    ],
+    "hypotheses": [
+      "L'actif net partagé est déclaré : la liquidation du régime matrimonial et les soultes sont l'affaire du notaire.",
+      "Un partage verbal sans acte n'y est pas soumis : le droit naît de l'acte.",
+      "Références : droit de partage de l'article 746 du CGI, barèmes en vigueur en 2026."
+    ],
+    "tableau": {
+      "titre": "Le calcul du droit",
+      "colonnes": [
+        "Étape",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Actif net partagé",
+          "420 000 €"
+        ],
+        [
+          "Taux du droit de partage",
+          "1,1 %"
+        ],
+        [
+          "Droit de partage",
+          "4 620 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [],
+    "internes": [],
+    "comparaison": null
+  }
+}

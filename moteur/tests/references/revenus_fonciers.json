@@ -1,0 +1,102 @@
+{
+  "parametres": {
+    "loyers_annuels": 14000,
+    "charges_reelles": 6500,
+    "tmi_pct": "30",
+    "refaction_outre_mer": "guadeloupe_martinique_reunion",
+    "annee_revenus": 2025
+  },
+  "attendu": {
+    "calculateur": "revenus_fonciers",
+    "kpis": [
+      {
+        "libelle": "Au micro-foncier",
+        "valeur": "3 744 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Au réel",
+        "valeur": "2 865 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Écart annuel",
+        "valeur": "879 €",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "L'avantage est au réel : 3 744 € d'imposition au micro contre 2 865 € au réel, soit 879 € d'écart par an.",
+      "Le réel gagne dès que les charges réelles dépassent durablement le forfait de 30 % du micro."
+    ],
+    "hypotheses": [
+      "Location nue. L'option pour le réel engage trois ans.",
+      "L'imputation du déficit foncier n'est pas ventilée ici : elle dépend du reste du foyer.",
+      "Impôt à la TMI déclarée : un revenu foncier peut faire changer de tranche.",
+      "Réfaction outre-mer de 30 % appliquée à l'impôt sur le revenu, son plafond n'étant pas atteint par le foyer ; les prélèvements sociaux n'en bénéficient pas.",
+      "Références : revenus fonciers (articles 28, 32 et 156 du CGI) et prélèvements sociaux, barèmes des revenus 2025."
+    ],
+    "tableau": {
+      "titre": "Les deux régimes sur l'année",
+      "colonnes": [
+        "Ligne",
+        "Micro-foncier",
+        "Réel"
+      ],
+      "lignes": [
+        [
+          "Loyers de l'année",
+          "14 000 €",
+          "14 000 €"
+        ],
+        [
+          "Abattement forfaitaire de 30 %",
+          "-4 200 €",
+          "-"
+        ],
+        [
+          "Charges réelles",
+          "-",
+          "-6 500 €"
+        ],
+        [
+          "Revenu foncier imposable",
+          "9 800 €",
+          "7 500 €"
+        ],
+        [
+          "Impôt et prélèvements sociaux (17,2 %)",
+          "3 744 €",
+          "2 865 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [
+      {
+        "titre": "L'imposition de l'année, régime par régime",
+        "nature": "colonnes",
+        "abscisses": [
+          "Micro-foncier",
+          "Réel"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              3744.0,
+              2865.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Écart de 879 € par an, en faveur du réel.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

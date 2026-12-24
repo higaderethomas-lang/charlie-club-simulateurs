@@ -1,0 +1,406 @@
+{
+  "parametres": {
+    "capital": 400000,
+    "age_depart": 65,
+    "age_cible": 90,
+    "taux_rendement_pct": 3,
+    "indexation_pct": 1.5,
+    "mode": "epuisement",
+    "origine_capital": "per_versements_deduits",
+    "tmi_pct": "30",
+    "refaction_outre_mer": "aucune",
+    "annee_versement": 2026
+  },
+  "attendu": {
+    "calculateur": "rente_retraite",
+    "kpis": [
+      {
+        "libelle": "Rente nette par mois",
+        "valeur": "1 051 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Rente brute par mois",
+        "valeur": "1 603 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Rente brute par an",
+        "valeur": "19 232 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Total perçu",
+        "valeur": "578 159 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Capital transmis",
+        "valeur": "0 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Taux de conversion",
+        "valeur": "4,81 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Prélèvements sur la rente",
+        "valeur": "34,4 %",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "400 000 € servent 1 603 € par mois de 65 à 90 ans, soit 19 232 € la première année sur 25 ans.",
+      "Le client percevra 578 159 € en tout, et le capital sera épuisé à 90 ans : au-delà, il ne reste rien, ni rente ni transmission.",
+      "Rapporté au capital, cela fait 4,81 % par an : c'est le chiffre à mettre en face du taux de conversion d'un devis de rente viagère, qui, lui, sert jusqu'au décès.",
+      "La rente est indexée de 1,5 % par an : elle part de 1 603 € et finit à 2 291 € par mois.",
+      "Servie depuis un PER de versements déduits, la rente laisse 1 051 € nets par mois : 5 193 € d'impôt et 1 431 € de prélèvements sociaux par an, soit 34,4 % de la rente brute.",
+      "Rente d'un PER de versements déduits : l'impôt porte sur toute la rente après l'abattement de 10 % (1 923 €), alors que les prélèvements sociaux ne portent que sur 40 % (7 693 €). Deux assiettes pour un même versement : c'est le régime, pas une erreur de calcul."
+    ],
+    "hypotheses": [
+      "Barème 2025 appliqué, celui de 2026 n'est pas encore publié.",
+      "Le taux de rendement est une hypothèse, pas une garantie : une année de baisse raccourcit le service.",
+      "Retrait programmé, pas rente viagère : aucune table de mortalité, aucun taux technique, aucun frais sur arrérages ne sont appliqués. Le taux de conversion rendu se compare au devis d'un assureur.",
+      "Rente versée en début de mois, capitalisation au taux équivalent ; frais de gestion de l'enveloppe non déduits.",
+      "Probabilités de survie lues sur la table du moment de l'Insee : elle sous-estime une génération qui bénéficiera des gains d'espérance de vie à venir. Aucune interpolation entre les âges publiés.",
+      "Le montant d'une rente ne dépend pas du sexe du client : la tarification différenciée est interdite depuis le 21/12/2012.",
+      "Impôt estimé en appliquant la tranche marginale déclarée : la rente peut faire changer de tranche.",
+      "L'abattement de 10 % est plafonné par foyer et porte sur toutes les pensions : appliqué ici à la seule rente, il est surestimé si le client perçoit par ailleurs une retraite.",
+      "Rente réversible non traitée : le second bénéficiaire ouvre sa propre fraction imposable, à son propre âge d'entrée.",
+      "L'illustration présentée ne constitue pas une prévision de la performance future de vos investissements. Elle a seulement pour but d'illustrer les mécanismes de votre investissement sur la durée de placement. L'évolution de la valeur de votre investissement pourra s'écarter de ce qui est affiché, à la hausse comme à la baisse.",
+      "Références : survie lue sur la table du moment de l'Insee ; fiscalité de la rente (article 158 du CGI) au barème des revenus 2025 ; prélèvements sociaux aux derniers taux votés."
+    ],
+    "tableau": {
+      "titre": "Service de la rente, année par année",
+      "colonnes": [
+        "Âge",
+        "Rente mensuelle",
+        "Rente annuelle",
+        "Capital au 1er janvier",
+        "Capital au 31 décembre"
+      ],
+      "lignes": [
+        [
+          "65",
+          "1 603 €",
+          "19 232 €",
+          "400 000 €",
+          "392 457 €"
+        ],
+        [
+          "66",
+          "1 627 €",
+          "19 520 €",
+          "392 457 €",
+          "384 395 €"
+        ],
+        [
+          "67",
+          "1 651 €",
+          "19 813 €",
+          "384 395 €",
+          "375 794 €"
+        ],
+        [
+          "68",
+          "1 676 €",
+          "20 110 €",
+          "375 794 €",
+          "366 632 €"
+        ],
+        [
+          "69",
+          "1 701 €",
+          "20 412 €",
+          "366 632 €",
+          "356 889 €"
+        ],
+        [
+          "70",
+          "1 726 €",
+          "20 718 €",
+          "356 889 €",
+          "346 543 €"
+        ],
+        [
+          "71",
+          "1 752 €",
+          "21 029 €",
+          "346 543 €",
+          "335 570 €"
+        ],
+        [
+          "72",
+          "1 779 €",
+          "21 344 €",
+          "335 570 €",
+          "323 948 €"
+        ],
+        [
+          "73",
+          "1 805 €",
+          "21 664 €",
+          "323 948 €",
+          "311 652 €"
+        ],
+        [
+          "74",
+          "1 832 €",
+          "21 989 €",
+          "311 652 €",
+          "298 657 €"
+        ],
+        [
+          "75",
+          "1 860 €",
+          "22 319 €",
+          "298 657 €",
+          "284 936 €"
+        ],
+        [
+          "76",
+          "1 888 €",
+          "22 654 €",
+          "284 936 €",
+          "270 464 €"
+        ],
+        [
+          "77",
+          "1 916 €",
+          "22 994 €",
+          "270 464 €",
+          "255 212 €"
+        ],
+        [
+          "78",
+          "1 945 €",
+          "23 339 €",
+          "255 212 €",
+          "239 153 €"
+        ],
+        [
+          "79",
+          "1 974 €",
+          "23 689 €",
+          "239 153 €",
+          "222 256 €"
+        ],
+        [
+          "80",
+          "2 004 €",
+          "24 044 €",
+          "222 256 €",
+          "204 490 €"
+        ],
+        [
+          "81",
+          "2 034 €",
+          "24 405 €",
+          "204 490 €",
+          "185 826 €"
+        ],
+        [
+          "82",
+          "2 064 €",
+          "24 771 €",
+          "185 826 €",
+          "166 229 €"
+        ],
+        [
+          "83",
+          "2 095 €",
+          "25 142 €",
+          "166 229 €",
+          "145 667 €"
+        ],
+        [
+          "84",
+          "2 127 €",
+          "25 519 €",
+          "145 667 €",
+          "124 105 €"
+        ],
+        [
+          "85",
+          "2 159 €",
+          "25 902 €",
+          "124 105 €",
+          "101 507 €"
+        ],
+        [
+          "86",
+          "2 191 €",
+          "26 291 €",
+          "101 507 €",
+          "77 836 €"
+        ],
+        [
+          "87",
+          "2 224 €",
+          "26 685 €",
+          "77 836 €",
+          "53 054 €"
+        ],
+        [
+          "88",
+          "2 257 €",
+          "27 085 €",
+          "53 054 €",
+          "27 123 €"
+        ],
+        [
+          "89",
+          "2 291 €",
+          "27 492 €",
+          "27 123 €",
+          "0 €"
+        ]
+      ]
+    },
+    "avertissements": [
+      "Le capital est épuisé à 90 ans. Un client qui vit au-delà n'a plus de rente : c'est le risque que seule une rente viagère d'assureur transfère."
+    ],
+    "tableaux": [],
+    "graphiques": [
+      {
+        "titre": "Capital restant au 31 décembre, âge par âge",
+        "nature": "aire",
+        "abscisses": [
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "72",
+          "73",
+          "74",
+          "75",
+          "76",
+          "77",
+          "78",
+          "79",
+          "80",
+          "81",
+          "82",
+          "83",
+          "84",
+          "85",
+          "86",
+          "87",
+          "88",
+          "89"
+        ],
+        "series": [
+          {
+            "libelle": "Capital restant",
+            "valeurs": [
+              392457.33,
+              384395.23,
+              375793.74,
+              366632.2,
+              356889.28,
+              346542.95,
+              335570.43,
+              323948.21,
+              311651.98,
+              298656.64,
+              284936.27,
+              270464.08,
+              255212.43,
+              239152.74,
+              222255.52,
+              204490.31,
+              185825.65,
+              166229.06,
+              145666.99,
+              124104.84,
+              101506.83,
+              77836.07,
+              53054.45,
+              27122.63,
+              0.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Au rendement d'hypothèse de 3 % par an.",
+        "repere": null,
+        "repere_libelle": ""
+      },
+      {
+        "titre": "Rente annuelle versée, âge par âge",
+        "nature": "colonnes",
+        "abscisses": [
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "72",
+          "73",
+          "74",
+          "75",
+          "76",
+          "77",
+          "78",
+          "79",
+          "80",
+          "81",
+          "82",
+          "83",
+          "84",
+          "85",
+          "86",
+          "87",
+          "88",
+          "89"
+        ],
+        "series": [
+          {
+            "libelle": "Rente annuelle",
+            "valeurs": [
+              19231.57,
+              19520.05,
+              19812.85,
+              20110.04,
+              20411.69,
+              20717.87,
+              21028.63,
+              21344.06,
+              21664.22,
+              21989.19,
+              22319.02,
+              22653.81,
+              22993.62,
+              23338.52,
+              23688.6,
+              24043.93,
+              24404.59,
+              24770.66,
+              25142.22,
+              25519.35,
+              25902.14,
+              26290.67,
+              26685.03,
+              27085.31,
+              27491.59
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Indexée de 1,5 % par an.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [
+      "Le capital est épuisé à 90 ans. Un client qui vit au-delà n'a plus de rente : c'est le risque que seule une rente viagère d'assureur transfère."
+    ],
+    "comparaison": null
+  }
+}

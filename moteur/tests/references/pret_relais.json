@@ -1,0 +1,128 @@
+{
+  "parametres": {
+    "valeur_bien_vendu": 320000,
+    "capital_restant_du": 80000,
+    "quotite_pct": 70,
+    "taux_relais_pct": 4,
+    "duree_relais_mois": 18,
+    "mode_relais": "franchise_totale",
+    "prix_achat": 450000,
+    "type_bien": "ancien",
+    "departement": 31,
+    "apport": 25000,
+    "taux_complementaire_pct": 3.5,
+    "duree_complementaire_ans": 20,
+    "taux_assurance_pct": 0.3,
+    "revenus_mensuels": 7500,
+    "charges_credit_existantes": 200
+  },
+  "attendu": {
+    "calculateur": "pret_relais",
+    "kpis": [
+      {
+        "libelle": "Relais disponible",
+        "valeur": "144 000 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Prêt complémentaire",
+        "valeur": "316 095 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Coût du relais",
+        "valeur": "13 828 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Reste à la vente",
+        "valeur": "82 172 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Taux d'effort HCSF",
+        "valeur": "28,2 %",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Sur un bien estimé 320 000 €, la banque avance 70 %, soit 224 000 € ; 80 000 € soldent le prêt en cours, 144 000 € financent l'achat.",
+      "L'achat coûte 485 095 € frais compris : 25 000 € d'apport, 144 000 € de relais et 316 095 € de prêt complémentaire, à 1 912 € par mois.",
+      "En franchise totale, rien n'est payé pendant 18 mois : les intérêts (13 828 €) s'ajoutent au capital, et la vente rembourse 237 828 €.",
+      "Vendu à sa valeur estimée, le bien laisse 82 172 € une fois le relais soldé.",
+      "Taux d'effort : 28,2 % pendant le relais, 28,2 % une fois le bien vendu.",
+      "Au sens du HCSF (quotité de 60 %, au plus 80 % : le relais sort du taux d'effort HCSF), l'effort est de 28,2 %, sous le repère de 35 %.",
+      "Le TAEG de 4,07 % reste sous le seuil de l'usure d'un prêt relais (6,49 % au 4e trimestre 2026).",
+      "Le TAEG de 4,05 % reste sous le seuil de l'usure d'un prêt immobilier à taux fixe de 20 ans et plus (5,4 % au 4e trimestre 2026)."
+    ],
+    "hypotheses": [
+      "TAEG du relais et du prêt complémentaire hors frais de dossier et de garantie (ils le relèvent). Seuil de l'usure (code de la consommation, art. L314-6) : taux effectif moyen du trimestre précédent majoré d'un tiers, comparé au TAEG assurance et frais compris ; Avis du 25 septembre 2026, NOR ECOT2625422V, JORF n° 0225 du 26 septembre 2026, texte n° 79 (JORFTEXT000054903528).",
+      "Quotité du relais : 70 % de la valeur estimée ; aucune règle ne la fixe, c'est la politique de la banque (souvent 50 à 80 %).",
+      "Durée du relais : 18 mois ; la vente le rembourse en une fois, quel que soit son prix.",
+      "HCSF (art. 4 bis, depuis le 01/01/2024) : un relais d'une quotité d'au plus 80 % de la valeur nette du capital restant dû sort du taux d'effort ; au-delà, ses intérêts y entrent.",
+      "Frais d'acquisition calculés sur le prix du bien acheté, hors frais de garantie et de dossier."
+    ],
+    "tableau": {
+      "titre": "Le plan de financement",
+      "colonnes": [
+        "Ligne",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Valeur estimée du bien vendu",
+          "320 000 €"
+        ],
+        [
+          "Relais (70 % de la valeur)",
+          "224 000 €"
+        ],
+        [
+          "Prêt en cours soldé",
+          "-80 000 €"
+        ],
+        [
+          "Relais disponible pour l'achat",
+          "144 000 €"
+        ],
+        [
+          "Prix du bien acheté",
+          "450 000 €"
+        ],
+        [
+          "Frais d'acquisition",
+          "35 095 €"
+        ],
+        [
+          "Coût de l'achat",
+          "485 095 €"
+        ],
+        [
+          "Apport",
+          "25 000 €"
+        ],
+        [
+          "Prêt complémentaire",
+          "316 095 €"
+        ],
+        [
+          "Mensualité du prêt complémentaire",
+          "1 912 €"
+        ],
+        [
+          "Intérêts du relais (capitalisés)",
+          "13 828 €"
+        ],
+        [
+          "À rembourser à la vente",
+          "237 828 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [],
+    "internes": [],
+    "comparaison": null
+  }
+}

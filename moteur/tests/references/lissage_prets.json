@@ -1,0 +1,186 @@
+{
+  "parametres": {
+    "capital": 200000,
+    "taux_annuel_pct": 3.5,
+    "duree_ans": 25,
+    "pret_2_capital": 50000,
+    "pret_2_taux_pct": 0,
+    "pret_2_duree_ans": 15,
+    "pret_2_differe_mois": 60,
+    "pret_2_type_differe": "total",
+    "pret_3_capital": 20000,
+    "pret_3_taux_pct": 1,
+    "pret_3_duree_ans": 10,
+    "pret_3_differe_mois": 12,
+    "pret_3_type_differe": "partiel",
+    "revenus_mensuels": 5800
+  },
+  "attendu": {
+    "calculateur": "lissage_prets",
+    "kpis": [
+      {
+        "libelle": "Mensualité lissée",
+        "valeur": "1 251 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Sans lissage, au départ",
+        "valeur": "1 018 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Sans lissage, au plus lourd",
+        "valeur": "1 454 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Écart d'intérêts du lissage",
+        "valeur": "3 768 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Taux d'effort",
+        "valeur": "21,6 %",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Lissé, le financement coûte 1 251 € par mois, tous prêts confondus, pendant les 25 ans du prêt principal (hors assurance).",
+      "Sans lissage, le client paierait 1 018 € au départ, et jusqu'à 1 454 € le mois le plus lourd.",
+      "Le lissage retarde l'amortissement du principal : 3 768 € d'intérêts de plus sur sa durée, le prix d'une mensualité constante.",
+      "Le taux d'effort ressort à 21,6 % des revenus, sous le repère HCSF de 35 %."
+    ],
+    "hypotheses": [
+      "Mensualités hors assurance. Les autres prêts gardent leur échéancier propre ; seul le prêt principal est modulé.",
+      "Le principal ne paie jamais moins que ses intérêts du mois (pas d'amortissement négatif).",
+      "Taux nominal proportionnel, terme échu.",
+      "Références : aucun barème fiscal ou social, calcul sur les montants et les taux saisis."
+    ],
+    "tableau": {
+      "titre": "Les paliers lissés",
+      "colonnes": [
+        "Période",
+        "Prêt principal",
+        "Autres prêts",
+        "Total"
+      ],
+      "lignes": [
+        [
+          "Mois 1 à 12",
+          "1 235 €",
+          "17 €",
+          "1 251 €"
+        ],
+        [
+          "Mois 13 à 60",
+          "1 076 €",
+          "175 €",
+          "1 251 €"
+        ],
+        [
+          "Mois 61 à 132",
+          "798 €",
+          "453 €",
+          "1 251 €"
+        ],
+        [
+          "Mois 133 à 240",
+          "973 €",
+          "278 €",
+          "1 251 €"
+        ],
+        [
+          "Mois 241 à 300",
+          "1 251 €",
+          "0 €",
+          "1 251 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "Sans lissage",
+        "colonnes": [
+          "Période",
+          "Prêt principal",
+          "Autres prêts",
+          "Total"
+        ],
+        "lignes": [
+          [
+            "Mois 1 à 12",
+            "1 001 €",
+            "17 €",
+            "1 018 €"
+          ],
+          [
+            "Mois 13 à 60",
+            "1 001 €",
+            "175 €",
+            "1 176 €"
+          ],
+          [
+            "Mois 61 à 132",
+            "1 001 €",
+            "453 €",
+            "1 454 €"
+          ],
+          [
+            "Mois 133 à 240",
+            "1 001 €",
+            "278 €",
+            "1 279 €"
+          ],
+          [
+            "Mois 241 à 300",
+            "1 001 €",
+            "0 €",
+            "1 001 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "La mensualité de chaque palier, lissée",
+        "nature": "colonnes_empilees",
+        "abscisses": [
+          "1-12",
+          "13-60",
+          "61-132",
+          "133-240",
+          "241-300"
+        ],
+        "series": [
+          {
+            "libelle": "Prêt principal",
+            "valeurs": [
+              1234.56,
+              1076.01,
+              798.23,
+              973.44,
+              1251.22
+            ]
+          },
+          {
+            "libelle": "Autres prêts",
+            "valeurs": [
+              16.67,
+              175.21,
+              452.99,
+              277.78,
+              0.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

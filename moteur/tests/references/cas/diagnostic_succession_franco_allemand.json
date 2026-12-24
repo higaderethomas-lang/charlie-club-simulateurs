@@ -1,0 +1,370 @@
+{
+  "parametres": {
+    "statut": "marie",
+    "regime_matrimonial": "participation_acquets_franco_allemande",
+    "age_client": 70,
+    "age_conjoint": 67,
+    "enfants_communs": 2,
+    "biens_propres_client": 900000,
+    "biens_propres_conjoint": 400000,
+    "acquets_client": 600000,
+    "acquets_conjoint": 200000,
+    "variation_prix_france_pct": 30,
+    "variation_prix_allemagne_pct": 40,
+    "recu_originaire_client": 150000,
+    "recu_variation_france_pct_client": -5,
+    "recu_variation_allemagne_pct_client": 10,
+    "reintegre_client": 50000,
+    "reintegre_variation_france_pct_client": 4,
+    "reintegre_variation_allemagne_pct_client": 6,
+    "recu_originaire_conjoint": 80000,
+    "recu_variation_france_pct_conjoint": 5,
+    "recu_variation_allemagne_pct_conjoint": 7,
+    "reintegre_conjoint": 20000,
+    "reintegre_variation_france_pct_conjoint": 3,
+    "reintegre_variation_allemagne_pct_conjoint": 2
+  },
+  "attendu": {
+    "calculateur": "diagnostic_succession",
+    "kpis": [
+      {
+        "libelle": "Droits au premier décès",
+        "valeur": "38 226 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Droits au second décès",
+        "valeur": "79 096 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Coût total, droits et frais",
+        "valeur": "124 426 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Transmis net aux enfants",
+        "valeur": "1 178 188 €",
+        "sens": 1
+      }
+    ],
+    "lecture": [
+      "Biens personnels du défunt, sa moitié des biens indivis, et la créance de participation, moitié de la différence des acquêts, patrimoine originaire indexé (art. 2, 9 et 12 de l'accord franco-allemand du 4 février 2010).",
+      "Tous les enfants sont communs : le conjoint choisit l'usufruit de la totalité ou le quart en pleine propriété (art. 757 du Code civil) ; à défaut de choix, l'usufruit (art. 758-4).",
+      "Option du conjoint retenue : l'usufruit de la totalité.",
+      "Premier décès (du client), sur 681 975 € : conjoint survivant : l'usufruit de la totalité, enfant commun (2, chacun) : 1/2 en nue-propriété.",
+      "Droits et prélèvements au premier décès : 38 226 €, frais de notaire indicatifs de 3 727 €.",
+      "Au second décès, le survivant transmet 613 534 € : 79 096 € de droits ; l'usufruit qu'il tenait s'éteint sans droits (art. 1133 du CGI).",
+      "Au total, 117 322 € de droits et 7 104 € de frais : les enfants reçoivent 1 178 188 € nets de droits.",
+      "Dans l'ordre inverse des décès, le coût total serait de 129 809 €, soit 5 383 € de plus.",
+      "Parmi les options du conjoint, la moins coûteuse sur les deux décès est « sans donation entre époux : l'usufruit de la totalité » (124 426 €)."
+    ],
+    "hypotheses": [
+      "Patrimoine aux valeurs déclarées d'aujourd'hui, sans revalorisation, dettes déjà déduites.",
+      "Usufruit et nue-propriété valorisés au barème de l'article 669 du CGI, selon l'âge de l'usufruitier au décès.",
+      "Frais de notaire indicatifs : déclaration de succession, attestation immobilière sur la résidence principale, acte de notoriété, TVA ; ni débours, ni partage, ni inventaire.",
+      "Ni clause de préciput, ni représentation d'un enfant d'une autre union ; le pacte Dutreil et les exonérations de biens professionnels ou forestiers ne sont pas appliqués.",
+      "Frais de notaire du premier décès répartis entre les héritiers au prorata de ce que chacun reçoit de la succession ; la part du survivant sort de son patrimoine.",
+      "Références : dévolution et réserve (Code civil), droits de succession (articles 777 à 779 du CGI), barème de l'usufruit (article 669 du CGI), assurance-vie (articles 990 I et 757 B du CGI), barèmes en vigueur en 2026."
+    ],
+    "tableau": {
+      "titre": "Premier décès (du client) : qui reçoit quoi",
+      "colonnes": [
+        "Héritier ou bénéficiaire",
+        "Droits reçus",
+        "Valeur reçue",
+        "Assurance-vie",
+        "Droits",
+        "Net reçu"
+      ],
+      "lignes": [
+        [
+          "Conjoint survivant",
+          "l'usufruit de la totalité",
+          "272 790 €",
+          "-",
+          "Exonéré",
+          "272 790 €"
+        ],
+        [
+          "Enfant commun (2, chacun)",
+          "1/2 en nue-propriété",
+          "204 593 €",
+          "-",
+          "19 113 €",
+          "185 480 €"
+        ],
+        [
+          "Total des droits et prélèvements",
+          "",
+          "",
+          "",
+          "38 226 €",
+          ""
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "Premier décès (du client) : la masse successorale",
+        "colonnes": [
+          "Étape",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Actif net entrant dans la succession",
+            "683 475 €"
+          ],
+          [
+            "dont créance de participation",
+            "-216 525 €"
+          ],
+          [
+            "Frais funéraires déduits (art. 775 du CGI)",
+            "-1 500 €"
+          ],
+          [
+            "Actif successoral partagé",
+            "681 975 €"
+          ],
+          [
+            "Actif taxable",
+            "681 975 €"
+          ],
+          [
+            "Réserve héréditaire",
+            "2/3"
+          ],
+          [
+            "Quotité disponible",
+            "1/3"
+          ],
+          [
+            "Ce que le survivant garde de son chef (hors succession)",
+            "616 525 €"
+          ],
+          [
+            "Frais de notaire indicatifs, TVA comprise",
+            "3 727 €"
+          ]
+        ]
+      },
+      {
+        "titre": "Second décès (du conjoint) : la masse successorale",
+        "colonnes": [
+          "Étape",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Actif net entrant dans la succession",
+            "615 034 €"
+          ],
+          [
+            "Frais funéraires déduits (art. 775 du CGI)",
+            "-1 500 €"
+          ],
+          [
+            "Actif successoral partagé",
+            "613 534 €"
+          ],
+          [
+            "Actif taxable",
+            "613 534 €"
+          ],
+          [
+            "Réserve héréditaire",
+            "2/3"
+          ],
+          [
+            "Quotité disponible",
+            "1/3"
+          ],
+          [
+            "Frais de notaire indicatifs, TVA comprise",
+            "3 377 €"
+          ]
+        ]
+      },
+      {
+        "titre": "Second décès (du conjoint) : qui reçoit quoi",
+        "colonnes": [
+          "Héritier ou bénéficiaire",
+          "Droits reçus",
+          "Valeur reçue",
+          "Assurance-vie",
+          "Droits",
+          "Net reçu"
+        ],
+        "lignes": [
+          [
+            "Enfant commun (2, chacun)",
+            "1/2 en pleine propriété",
+            "306 767 €",
+            "-",
+            "39 548 €",
+            "267 219 €"
+          ],
+          [
+            "Total des droits et prélèvements",
+            "",
+            "",
+            "",
+            "79 096 €",
+            ""
+          ]
+        ]
+      },
+      {
+        "titre": "Les scénarios comparés",
+        "colonnes": [
+          "Scénario",
+          "Premier décès",
+          "Second décès",
+          "Donation",
+          "Frais",
+          "Coût total",
+          "Transmis net aux enfants"
+        ],
+        "lignes": [
+          [
+            "Décès du client en premier",
+            "38 226 €",
+            "79 096 €",
+            "-",
+            "7 104 €",
+            "124 426 €",
+            "1 178 188 €"
+          ],
+          [
+            "Décès du conjoint en premier",
+            "30 192 €",
+            "92 512 €",
+            "-",
+            "7 105 €",
+            "129 809 €",
+            "1 172 944 €"
+          ],
+          [
+            "Sans donation entre époux : l'usufruit de la totalité",
+            "38 226 €",
+            "79 096 €",
+            "-",
+            "7 104 €",
+            "124 426 €",
+            "1 178 188 €"
+          ],
+          [
+            "Sans donation entre époux : le quart en pleine propriété",
+            "58 684 €",
+            "113 306 €",
+            "-",
+            "7 978 €",
+            "179 968 €",
+            "1 124 080 €"
+          ],
+          [
+            "Avec donation entre époux : l'usufruit de la totalité",
+            "38 226 €",
+            "79 096 €",
+            "-",
+            "7 104 €",
+            "124 426 €",
+            "1 178 188 €"
+          ],
+          [
+            "Avec donation entre époux : un quart en pleine propriété et trois quarts en usufruit",
+            "17 766 €",
+            "113 082 €",
+            "-",
+            "7 973 €",
+            "138 821 €",
+            "1 164 102 €"
+          ],
+          [
+            "Avec donation entre époux : la quotité disponible en pleine propriété",
+            "47 318 €",
+            "124 610 €",
+            "-",
+            "8 267 €",
+            "180 195 €",
+            "1 123 830 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "Le coût de la transmission par scénario",
+        "nature": "colonnes_empilees",
+        "abscisses": [
+          "Décès du client en premier",
+          "Décès du conjoint en premier",
+          "Sans donation entre époux : l'usufruit de la totalité",
+          "Sans donation entre époux : le quart en pleine propriété",
+          "Avec donation entre époux : l'usufruit de la totalité",
+          "Avec donation entre époux : un quart en pleine propriété et trois quarts en usufruit",
+          "Avec donation entre époux : la quotité disponible en pleine propriété"
+        ],
+        "series": [
+          {
+            "libelle": "Droits au premier décès",
+            "valeurs": [
+              38226.0,
+              30192.0,
+              38226.0,
+              58684.0,
+              38226.0,
+              17766.0,
+              47318.0
+            ]
+          },
+          {
+            "libelle": "Droits au second décès",
+            "valeurs": [
+              79096.0,
+              92512.0,
+              79096.0,
+              113306.0,
+              79096.0,
+              113082.0,
+              124610.0
+            ]
+          },
+          {
+            "libelle": "Droits de donation",
+            "valeurs": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "libelle": "Frais de notaire",
+            "valeurs": [
+              7104.0,
+              7105.0,
+              7104.0,
+              7978.0,
+              7104.0,
+              7973.0,
+              8267.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

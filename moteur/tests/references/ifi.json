@@ -1,0 +1,210 @@
+{
+  "parametres": {
+    "annee": 2026,
+    "residence_principale": 1100000,
+    "autres_biens": 1600000,
+    "scpi_opci": 300000,
+    "scpi_opci_coefficient_pct": 90,
+    "parts_societes": 200000,
+    "parts_societes_coefficient_pct": 80,
+    "bois_forets": 100000,
+    "demembrement_968_pleine_propriete": 400000,
+    "demembrement_968_droit": "usufruit",
+    "age_usufruitier_968": 72,
+    "dettes": 250000,
+    "pret_in_fine_montant": 200000,
+    "pret_in_fine_duree_ans": 15,
+    "pret_in_fine_ecoule_ans": 6,
+    "dons": 4000,
+    "revenus_annee_precedente": 65000,
+    "impots_annee_precedente": 42000
+  },
+  "attendu": {
+    "calculateur": "ifi",
+    "kpis": [
+      {
+        "libelle": "IFI à payer",
+        "valeur": "6 750 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Patrimoine net taxable",
+        "valeur": "2 563 560 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Taux marginal",
+        "valeur": "0,7 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Taux moyen",
+        "valeur": "0,26 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Réduction pour dons",
+        "valeur": "3 000 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Plafonnement",
+        "valeur": "1 595 €",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Au 1er janvier 2026, l'actif immobilier déclaré est de 3 700 000 €, dont 755 000 € d'abattements et d'exonérations ; 381 440 € de passif déduit, dont 11 440 € d'IFI théorique : le patrimoine net taxable est de 2 563 560 €.",
+      "Pour 2 563 560 € de patrimoine net taxable, l'IFI à payer ressort à 6 750 €, soit 0,26 % du patrimoine ; l'euro suivant est taxé à 0,7 %.",
+      "Le barème s'applique dès 800 000 € une fois le seuil de 1 300 000 € franchi : les tranches basses comptent aussi.",
+      "Les dons de 4 000 € ouvrent une réduction de 3 000 € (75 % des dons, 50 000 € au plus).",
+      "Le plafonnement joue : l'IFI (8 345 €) et les impôts de l'année précédente dépassent 75 % des revenus, l'IFI est réduit de 1 595 €."
+    ],
+    "hypotheses": [
+      "Chaque bien est rangé dans sa catégorie au vu du dossier : qualifier un bien professionnel, une résidence principale ou un engagement de gestion forestière relève du droit, le calcul applique la règle de la catégorie.",
+      "Les dettes déclarées sont celles qui existent au 1er janvier et se rattachent à des biens imposables ; celles d'un bien imposable en partie se déduisent dans la même proportion. Un prêt entre membres du foyer ne se déduit jamais.",
+      "Plafonnement calculé sur les revenus et les impôts déclarés de l'année précédente (revenus mondiaux, exonérés compris).",
+      "Aucune règle propre aux départements d'outre-mer : l'IFI s'y calcule comme en métropole (BOI-PAT-IFI-10 § 30).",
+      "Références : impôt sur la fortune immobilière (articles 964 à 983 du CGI : barème de l'article 977, plafonnement de l'article 979), barème de l'IFI 2026."
+    ],
+    "tableau": {
+      "titre": "Vos actifs immobiliers",
+      "colonnes": [
+        "Actif",
+        "Valeur déclarée",
+        "Abattement ou exonération",
+        "Valeur taxable",
+        "Règle"
+      ],
+      "lignes": [
+        [
+          "Résidence principale",
+          "1 100 000 €",
+          "-330 000 €",
+          "770 000 €",
+          "abattement de 30 % (art. 973 I)"
+        ],
+        [
+          "Autres immeubles détenus en direct",
+          "1 600 000 €",
+          "0 €",
+          "1 600 000 €",
+          "imposables en entier (art. 965 1°)"
+        ],
+        [
+          "Parts de SCPI et d'OPCI",
+          "300 000 €",
+          "-30 000 €",
+          "270 000 €",
+          "fraction immobilière de 90 % (art. 965 2°)"
+        ],
+        [
+          "Parts de sociétés civiles et autres sociétés",
+          "200 000 €",
+          "-40 000 €",
+          "160 000 €",
+          "fraction immobilière de 80 % (art. 965 2°)"
+        ],
+        [
+          "Bois et forêts, groupements forestiers",
+          "100 000 €",
+          "-75 000 €",
+          "25 000 €",
+          "exonération de 75 % (art. 976 I et II)"
+        ],
+        [
+          "Biens démembrés, en usufruit (exception de l'art. 968)",
+          "400 000 €",
+          "-280 000 €",
+          "120 000 €",
+          "30 % de la pleine propriété (art. 968 et 669)"
+        ],
+        [
+          "Actif imposable",
+          "3 700 000 €",
+          "-755 000 €",
+          "2 945 000 €",
+          ""
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "Votre passif",
+        "colonnes": [
+          "Dette",
+          "Montant",
+          "Déduit",
+          "Règle"
+        ],
+        "lignes": [
+          [
+            "Dettes déductibles",
+            "250 000 €",
+            "250 000 €",
+            "art. 974 I"
+          ],
+          [
+            "Prêt in fine",
+            "200 000 €",
+            "120 000 €",
+            "déduit pour sa part fictivement non amortie (art. 974 II)"
+          ],
+          [
+            "IFI théorique dû au 1er janvier",
+            "11 440 €",
+            "11 440 €",
+            "tarif appliqué au net, compte non tenu de l'IFI (BOI-PAT-IFI-20-40-10 § 80)"
+          ],
+          [
+            "Passif déduit",
+            "",
+            "381 440 €",
+            ""
+          ]
+        ]
+      },
+      {
+        "titre": "Du patrimoine à l'IFI à payer",
+        "colonnes": [
+          "Étape",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Actif imposable",
+            "2 945 000 €"
+          ],
+          [
+            "Passif déduit",
+            "-381 440 €"
+          ],
+          [
+            "Patrimoine net taxable",
+            "2 563 560 €"
+          ],
+          [
+            "IFI au barème",
+            "11 345 €"
+          ],
+          [
+            "Réduction pour dons",
+            "-3 000 €"
+          ],
+          [
+            "Plafonnement",
+            "-1 595 €"
+          ],
+          [
+            "IFI à payer",
+            "6 750 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [],
+    "internes": [],
+    "comparaison": null
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "parametres": {
+    "revenu_imposable": 45000,
+    "situation": "celibataire",
+    "enfants": 1,
+    "parent_isole": true,
+    "nombre_parts": 2,
+    "domicile": "guadeloupe_martinique_reunion",
+    "annee_revenus": 2026,
+    "reductions": 500,
+    "credits": 300,
+    "prelevement_verse": 2000
+  },
+  "attendu": {
+    "calculateur": "impot_revenu",
+    "kpis": [
+      {
+        "libelle": "Impôt au barème",
+        "valeur": "1 542 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Tranche marginale",
+        "valeur": "11 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Taux moyen",
+        "valeur": "3,4 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Impôt net",
+        "valeur": "742 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Solde à recevoir",
+        "valeur": "1 258 €",
+        "sens": 1
+      }
+    ],
+    "lecture": [
+      "Pour 45 000 € de revenu imposable et 2 parts, l'impôt au barème des revenus 2025 ressort à 1 542 €, soit un taux moyen de 3,4 %.",
+      "Tranche marginale : 11 %. Chaque euro déduit (un versement PER par exemple) économise ce taux.",
+      "Domicile fiscal en Guadeloupe, Martinique ou La Réunion : la réfaction d'impôt des départements d'outre-mer retire 719 €, avant la décote.",
+      "La décote réduit l'impôt de 137 €.",
+      "Impôt net : 742 €. Le foyer a déjà versé ou acquis davantage : 1 258 € lui reviennent."
+    ],
+    "hypotheses": [
+      "Barème des revenus 2025 appliqué, celui de 2026 n'est pas voté (le projet de loi de finances pour 2027 propose +2,1 %).",
+      "Réductions et crédits d'impôt imputés tels que déclarés ; le plafonnement global des avantages fiscaux n'est pas contrôlé ici (il l'est au diagnostic de l'impôt sur le revenu).",
+      "CEHR et CDHR non calculées.",
+      "Parent isolé (case T) : une demi-part de plus, plafonnée au plafond propre de la part du premier enfant (art. 194 et 197, I, 2 du CGI). Invalidité et garde alternée non retenues : elles se saisissent au diagnostic complet.",
+      "Réfaction outre-mer appliquée selon le domicile fiscal au 31 décembre de l'année des revenus.",
+      "Références : barème, quotient familial et décote des articles 193 à 197 du CGI, barèmes des revenus 2025."
+    ],
+    "tableau": {
+      "titre": "Du revenu imposable au solde",
+      "colonnes": [
+        "Ligne",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Revenu net imposable",
+          "45 000 €"
+        ],
+        [
+          "Nombre de parts",
+          "2"
+        ],
+        [
+          "Droits simples (barème, quotient familial plafonné)",
+          "2 398 €"
+        ],
+        [
+          "Réfaction outre-mer",
+          "-719 €"
+        ],
+        [
+          "Décote",
+          "-137 €"
+        ],
+        [
+          "Impôt avant réductions",
+          "1 542 €"
+        ],
+        [
+          "Réductions d'impôt imputées",
+          "-500 €"
+        ],
+        [
+          "Crédits d'impôt",
+          "-300 €"
+        ],
+        [
+          "Impôt net",
+          "742 €"
+        ],
+        [
+          "Prélèvement déjà versé",
+          "-2 000 €"
+        ],
+        [
+          "Solde à recevoir",
+          "1 258 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "Le barème, tranche par tranche",
+        "colonnes": [
+          "Tranche",
+          "Revenu imposé à ce taux",
+          "Impôt"
+        ],
+        "lignes": [
+          [
+            "Tranche à 0 %",
+            "23 200 €",
+            "0 €"
+          ],
+          [
+            "Tranche à 11 %",
+            "21 800 €",
+            "2 398 €"
+          ],
+          [
+            "Droits simples",
+            "45 000 €",
+            "2 398 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "Impôt au barème, tranche par tranche",
+        "nature": "colonnes",
+        "abscisses": [
+          "Tranche à 0 %",
+          "Tranche à 11 %"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              0.0,
+              2398.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Revenu imposable de 45 000 € réparti entre les tranches du barème des revenus 2025, quotient familial de 2 parts.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

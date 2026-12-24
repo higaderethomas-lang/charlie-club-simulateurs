@@ -1,0 +1,93 @@
+{
+  "parametres": {
+    "montant": 260000,
+    "lien": "enfant",
+    "abattement_consomme": 20000,
+    "base_taxable_anterieure": 15000,
+    "donataires_meme_part": 2,
+    "don_familial_argent": true,
+    "age_donateur": 68,
+    "nue_propriete": false,
+    "nature_donation": "donation_partage"
+  },
+  "attendu": {
+    "calculateur": "donation",
+    "kpis": [
+      {
+        "libelle": "Droits des 2 donataires",
+        "valeur": "59 160 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Droits par donataire",
+        "valeur": "29 580 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Net transmis par donataire",
+        "valeur": "230 420 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Abattement appliqué",
+        "valeur": "80 000 €",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Sur 260 000 € donnés, l'assiette taxable après abattement est de 148 135 € : 29 580 € de droits, soit 11,4 % du montant donné.",
+      "Le donataire reçoit 230 420 € nets. Donner 100 000 € de plus coûterait 20 000 € de droits supplémentaires.",
+      "Le don familial de sommes d'argent exonère 31 865 € avant tout abattement (art. 790 G).",
+      "En donation-partage, les valeurs sont figées au jour de l'acte pour le partage de la succession, et la donation n'est pas rapportée : même droit fiscal qu'une donation simple.",
+      "Les 2 donataires recevant chacun 260 000 €, soit 520 000 € donnés, la donation acquitte 59 160 € de droits au total."
+    ],
+    "hypotheses": [
+      "L'abattement déjà consommé sur quinze ans est celui indiqué (art. 784) : le rappel fiscal n'est pas reconstitué ici.",
+      "Frais d'acte et émoluments non compris.",
+      "Les droits portent sur la donation telle que décrite ; son effet sur la succession se mesure sur les deux décès.",
+      "Références : barème et abattements des droits de donation (articles 777, 779, 784 et 790 G du CGI), barèmes en vigueur en 2026."
+    ],
+    "tableau": {
+      "titre": "Du montant donné aux droits",
+      "colonnes": [
+        "Étape",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Montant donné",
+          "260 000 €"
+        ],
+        [
+          "Don familial de sommes d'argent exonéré (790 G)",
+          "-31 865 €"
+        ],
+        [
+          "Abattement personnel",
+          "-80 000 €"
+        ],
+        [
+          "Base taxable au barème",
+          "148 135 €"
+        ],
+        [
+          "Droits de donation",
+          "29 580 €"
+        ],
+        [
+          "Taux moyen sur le montant donné",
+          "11,4 %"
+        ],
+        [
+          "Net transmis",
+          "230 420 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [],
+    "internes": [],
+    "comparaison": null
+  }
+}

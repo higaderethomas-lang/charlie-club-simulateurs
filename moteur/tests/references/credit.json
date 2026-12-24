@@ -1,0 +1,260 @@
+{
+  "parametres": {
+    "mode": "capacite",
+    "mensualite": 1500,
+    "taux_annuel_pct": 3.4,
+    "duree_ans": 22,
+    "taux_assurance_pct": 0.3,
+    "revenus_mensuels": 5200
+  },
+  "attendu": {
+    "calculateur": "credit",
+    "kpis": [
+      {
+        "libelle": "Mensualité",
+        "valeur": "1 500 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Coût total du crédit",
+        "valeur": "129 790 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Total remboursé",
+        "valeur": "396 000 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Taux d'effort",
+        "valeur": "28,8 %",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Pour 266 210 € sur 22 ans à 3,4 %, la mensualité est de 1 500 €, dont 66,55 € d'assurance.",
+      "Le crédit coûte 129 790 € au total : 112 220 € d'intérêts et 17 570 € d'assurance, soit 48,8 % du capital emprunté.",
+      "Le taux d'effort ressort à 28,8 % des revenus, sous le repère HCSF de 35 %."
+    ],
+    "hypotheses": [
+      "Assurance calculée sur le capital initial, constante sur la durée (une assurance sur capital restant dû coûte moins).",
+      "Taux nominal, hors frais de dossier et de garantie : ce n'est pas un TAEG.",
+      "Le repère HCSF (35 % d'effort, 25 ans) est un signal, pas une décision d'octroi.",
+      "Références : aucun barème fiscal ou social, calcul sur les montants et les taux saisis."
+    ],
+    "tableau": {
+      "titre": "Capital restant dû",
+      "colonnes": [
+        "Année",
+        "Capital restant",
+        "Intérêts versés cumulés"
+      ],
+      "lignes": [
+        [
+          "1",
+          "257 931 €",
+          "8 923 €"
+        ],
+        [
+          "2",
+          "249 367 €",
+          "17 560 €"
+        ],
+        [
+          "3",
+          "240 507 €",
+          "25 901 €"
+        ],
+        [
+          "4",
+          "231 341 €",
+          "33 936 €"
+        ],
+        [
+          "5",
+          "221 858 €",
+          "41 655 €"
+        ],
+        [
+          "6",
+          "212 048 €",
+          "49 046 €"
+        ],
+        [
+          "7",
+          "201 899 €",
+          "56 099 €"
+        ],
+        [
+          "8",
+          "191 400 €",
+          "62 801 €"
+        ],
+        [
+          "9",
+          "180 538 €",
+          "69 140 €"
+        ],
+        [
+          "10",
+          "169 301 €",
+          "75 104 €"
+        ],
+        [
+          "11",
+          "157 675 €",
+          "80 681 €"
+        ],
+        [
+          "12",
+          "145 649 €",
+          "85 855 €"
+        ],
+        [
+          "13",
+          "133 207 €",
+          "90 615 €"
+        ],
+        [
+          "14",
+          "120 335 €",
+          "94 944 €"
+        ],
+        [
+          "15",
+          "107 019 €",
+          "98 830 €"
+        ],
+        [
+          "16",
+          "93 243 €",
+          "102 255 €"
+        ],
+        [
+          "17",
+          "78 991 €",
+          "105 204 €"
+        ],
+        [
+          "18",
+          "64 247 €",
+          "107 662 €"
+        ],
+        [
+          "19",
+          "48 994 €",
+          "109 610 €"
+        ],
+        [
+          "20",
+          "33 214 €",
+          "111 031 €"
+        ],
+        [
+          "21",
+          "16 889 €",
+          "111 908 €"
+        ],
+        [
+          "22",
+          "0 €",
+          "112 220 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [
+      {
+        "titre": "Capital restant dû et intérêts versés, au fil des années",
+        "nature": "aire",
+        "abscisses": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22"
+        ],
+        "series": [
+          {
+            "libelle": "Capital restant dû",
+            "valeurs": [
+              257931.42,
+              249367.08,
+              240506.96,
+              231340.87,
+              221858.22,
+              212048.09,
+              201899.17,
+              191399.76,
+              180537.75,
+              169300.63,
+              157675.43,
+              145648.76,
+              133206.75,
+              120335.05,
+              107018.84,
+              93242.74,
+              78990.9,
+              64246.86,
+              48993.65,
+              33213.67,
+              16888.72,
+              0.0
+            ]
+          },
+          {
+            "libelle": "Intérêts versés cumulés",
+            "valeurs": [
+              8922.92,
+              17559.95,
+              25901.2,
+              33936.48,
+              41655.2,
+              49046.44,
+              56098.89,
+              62800.85,
+              69140.22,
+              75104.46,
+              80680.63,
+              85855.33,
+              90614.69,
+              94944.37,
+              98829.52,
+              102254.8,
+              105204.32,
+              107661.66,
+              109609.81,
+              111031.2,
+              111907.63,
+              112220.27
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Valeurs en fin d'année de remboursement.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

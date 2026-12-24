@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# Node
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+# Données et secrets du poste
+donnees/
+# Les référentiels publics du moteur (INSEE, zonages) sont livrés avec lui
+!moteur/calculateurs_charlie/*/donnees/
+.env*
+# Système
+.DS_Store
+# Créés par le lanceur
+environnement-python/
+journaux/

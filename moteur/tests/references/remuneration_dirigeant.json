@@ -1,0 +1,423 @@
+{
+  "parametres": {
+    "statut": "gerant_majoritaire",
+    "resultat_avant_remuneration": 150000,
+    "cout_remuneration": 90000,
+    "part_distribuee_pct": 80,
+    "annee": 2025,
+    "base_dividendes": 10000,
+    "activite": "commerciale",
+    "anciennete_activite": "quatrieme_annee_et_plus",
+    "reserve_minimum": 5000,
+    "remuneration_minimum": 30000,
+    "trimestres_minimum": 4,
+    "autres_revenus_imposables": 25000,
+    "situation": "couple",
+    "enfants": 2,
+    "domicile": "metropole"
+  },
+  "attendu": {
+    "calculateur": "remuneration_dirigeant",
+    "kpis": [
+      {
+        "libelle": "Revenu disponible du dirigeant",
+        "valeur": "81 564 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Prélèvements, tous confondus",
+        "valeur": "58 586 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Revenu disponible au meilleur partage",
+        "valeur": "84 901 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Coût de la rémunération au meilleur partage",
+        "valeur": "121 500 €",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Sur 150 000 € de résultat, une rémunération qui coûte 90 000 € à la société laisse 52 371 € au gérant majoritaire avant impôt, après 37 629 € de cotisations sociales.",
+      "Le reste, 60 000 €, supporte 10 750 € d'impôt sur les sociétés ; 39 400 € sont distribués, 9 850 € restent en réserve.",
+      "Le dividende dépasse 1 000 €, soit 10 % du capital, des primes et des comptes courants : 38 400 € supportent des cotisations sociales au lieu des prélèvements sociaux. Elles sont comprises dans les 37 629 € de cotisations ci-dessus, et se paient avec celles de la rémunération.",
+      "Après 4 978 € d'impôt sur le revenu sur la rémunération, 186 € de prélèvements sociaux et 5 043 € d'impôt sur le dividende, il reste 81 564 € au dirigeant.",
+      "Parmi les partages qui respectent les contraintes saisies, le revenu disponible le plus haut est de 84 901 €, pour une rémunération qui coûte 121 500 € à la société : 3 337 € de plus que le partage demandé.",
+      "Ce partage valide 4 trimestres de retraite dans l'année, pour 4 trimestres demandés.",
+      "Sans les contraintes saisies, le meilleur partage laisserait 87 243 € pour une rémunération qui coûte 150 000 € : elles retirent 2 342 € au revenu disponible de l'année."
+    ],
+    "hypotheses": [
+      "Barèmes et règles de cotisations de 2025. Le dividende de l'exercice se verse au plus tôt l'année suivante, après l'approbation des comptes : ses prélèvements sociaux sont ceux des taux votés les plus récents.",
+      "Cotisations sociales calculées par le moteur public de l'URSSAF, exécuté sur cet ordinateur.",
+      "Aucune exonération de début d'activité, de zone ou de situation.",
+      "Dirigeant domicilié fiscalement en France.",
+      "Activité ni saisonnière, ni de débit de tabac.",
+      "Pas de conjoint collaborateur.",
+      "Aucune cotisation facultative (contrat Madelin, plan d'épargne retraite).",
+      "Aucun revenu de remplacement ni revenu perçu à l'étranger.",
+      "Dividende au prélèvement forfaitaire unique (PFU) (impôt de 12,8 % et prélèvements sociaux de 18,6 %) ; l'option pour le barème n'est pas comparée.",
+      "Rémunération imposée après la déduction forfaitaire de 10 % ; la contribution exceptionnelle sur les hauts revenus n'est pas calculée.",
+      "La contribution sociale de 3,3 % sur l'impôt sur les sociétés, due au-delà de 763 000 € d'impôt, n'est pas calculée.",
+      "Trimestres de retraite validés dans l'année lus au moteur public, sur la rémunération de chaque partage ; les autres droits (pension, prévoyance) ne sont pas chiffrés ici.",
+      "Réserve minimum gardée dans la société : 5 000 €, le dividende de chaque partage s'arrête avant elle."
+    ],
+    "tableau": {
+      "titre": "Du résultat au revenu disponible",
+      "colonnes": [
+        "Ligne",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Résultat avant la rémunération du dirigeant",
+          "150 000 €"
+        ],
+        [
+          "Coût de la rémunération",
+          "-90 000 €"
+        ],
+        [
+          "dont cotisations sociales",
+          "37 629 €"
+        ],
+        [
+          "dont rémunération nette avant impôt",
+          "52 371 €"
+        ],
+        [
+          "Résultat avant impôt sur les sociétés",
+          "60 000 €"
+        ],
+        [
+          "Impôt sur les sociétés",
+          "-10 750 €"
+        ],
+        [
+          "Dividende distribué",
+          "39 400 €"
+        ],
+        [
+          "Mis en réserve",
+          "9 850 €"
+        ],
+        [
+          "Prélèvements sociaux sur le dividende",
+          "-186 €"
+        ],
+        [
+          "Impôt sur le dividende",
+          "-5 043 €"
+        ],
+        [
+          "Impôt sur le revenu sur la rémunération",
+          "-4 978 €"
+        ],
+        [
+          "Revenu disponible du dirigeant",
+          "81 564 €"
+        ]
+      ]
+    },
+    "avertissements": [
+      "La rémunération nette s'entend après toutes les cotisations du gérant, celles dues sur la part du dividende au-delà de 10 % du capital comprises : elle peut être négative quand la rémunération est faible et le dividende élevé. Le revenu disponible, lui, compte tout."
+    ],
+    "tableaux": [
+      {
+        "titre": "Tous les partages, de tout en dividendes à tout en rémunération",
+        "colonnes": [
+          "Coût de la rémunération",
+          "Rémunération nette",
+          "Dividende",
+          "Prélèvements",
+          "Revenu disponible"
+        ],
+        "lignes": [
+          [
+            "0 €",
+            "-28 912 €",
+            "93 400 €",
+            "74 303 €",
+            "52 347 €"
+          ],
+          [
+            "7 500 €",
+            "-22 121 €",
+            "88 900 €",
+            "72 561 €",
+            "55 214 €"
+          ],
+          [
+            "15 000 €",
+            "-15 334 €",
+            "84 400 €",
+            "70 823 €",
+            "58 077 €"
+          ],
+          [
+            "22 500 €",
+            "-8 557 €",
+            "79 900 €",
+            "69 095 €",
+            "60 930 €"
+          ],
+          [
+            "30 000 €",
+            "-1 775 €",
+            "75 400 €",
+            "67 362 €",
+            "63 788 €"
+          ],
+          [
+            "37 500 €",
+            "5 003 €",
+            "70 900 €",
+            "65 633 €",
+            "66 642 €"
+          ],
+          [
+            "45 000 €",
+            "11 771 €",
+            "66 400 €",
+            "63 914 €",
+            "69 486 €"
+          ],
+          [
+            "52 500 €",
+            "18 544 €",
+            "61 900 €",
+            "62 190 €",
+            "72 335 €"
+          ],
+          [
+            "60 000 €",
+            "25 315 €",
+            "57 400 €",
+            "61 418 €",
+            "74 232 €"
+          ],
+          [
+            "67 500 €",
+            "32 083 €",
+            "52 900 €",
+            "60 682 €",
+            "76 093 €"
+          ],
+          [
+            "75 000 €",
+            "38 838 €",
+            "48 400 €",
+            "59 957 €",
+            "77 943 €"
+          ],
+          [
+            "82 500 €",
+            "45 601 €",
+            "43 900 €",
+            "59 032 €",
+            "79 993 €"
+          ],
+          [
+            "90 000 €",
+            "52 371 €",
+            "39 400 €",
+            "58 586 €",
+            "81 564 €"
+          ],
+          [
+            "97 500 €",
+            "59 147 €",
+            "34 900 €",
+            "58 706 €",
+            "82 569 €"
+          ],
+          [
+            "105 000 €",
+            "65 922 €",
+            "30 400 €",
+            "58 827 €",
+            "83 573 €"
+          ],
+          [
+            "112 500 €",
+            "72 795 €",
+            "25 500 €",
+            "59 322 €",
+            "84 303 €"
+          ],
+          [
+            "120 000 €",
+            "79 715 €",
+            "20 400 €",
+            "60 007 €",
+            "84 893 €"
+          ],
+          [
+            "127 500 €",
+            "86 914 €",
+            "14 125 €",
+            "60 331 €",
+            "84 669 €"
+          ],
+          [
+            "135 000 €",
+            "94 146 €",
+            "7 750 €",
+            "60 617 €",
+            "84 383 €"
+          ],
+          [
+            "142 500 €",
+            "101 367 €",
+            "1 375 €",
+            "60 911 €",
+            "84 089 €"
+          ],
+          [
+            "150 000 €",
+            "107 131 €",
+            "0 €",
+            "62 757 €",
+            "87 243 €"
+          ]
+        ]
+      },
+      {
+        "titre": "Les partages comparés",
+        "colonnes": [
+          "Partage",
+          "Coût de la rémunération",
+          "Dividende",
+          "Prélèvements",
+          "Revenu disponible"
+        ],
+        "lignes": [
+          [
+            "Tout en rémunération",
+            "150 000 €",
+            "0 €",
+            "62 757 €",
+            "87 243 €"
+          ],
+          [
+            "Partage demandé",
+            "90 000 €",
+            "39 400 €",
+            "58 586 €",
+            "81 564 €"
+          ],
+          [
+            "Tout en dividendes",
+            "0 €",
+            "93 400 €",
+            "74 303 €",
+            "52 347 €"
+          ],
+          [
+            "Meilleur partage",
+            "121 500 €",
+            "19 225 €",
+            "60 099 €",
+            "84 901 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "Revenu disponible selon le coût de la rémunération",
+        "nature": "courbe",
+        "abscisses": [
+          "0 €",
+          "7,5 k€",
+          "15 k€",
+          "23 k€",
+          "30 k€",
+          "38 k€",
+          "45 k€",
+          "53 k€",
+          "60 k€",
+          "68 k€",
+          "75 k€",
+          "83 k€",
+          "90 k€",
+          "98 k€",
+          "105 k€",
+          "113 k€",
+          "120 k€",
+          "128 k€",
+          "135 k€",
+          "143 k€",
+          "150 k€"
+        ],
+        "series": [
+          {
+            "libelle": "Revenu disponible",
+            "valeurs": [
+              52346.8,
+              55213.8,
+              58076.8,
+              60929.8,
+              63787.8,
+              66641.8,
+              69485.8,
+              72334.8,
+              74231.8,
+              76092.8,
+              77942.8,
+              79992.8,
+              81563.8,
+              82568.8,
+              83572.8,
+              84303.0,
+              84892.8,
+              84669.0,
+              84383.0,
+              84089.0,
+              87243.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "De tout en dividendes, à gauche, à tout en rémunération, à droite. Parmi les partages qui respectent les contraintes saisies, le revenu disponible le plus haut, 84 901 €, correspond à une rémunération qui coûte 121 500 € à la société.",
+        "repere": 84901.2,
+        "repere_libelle": "Meilleur partage : 84 901 €"
+      },
+      {
+        "titre": "Ce que devient le résultat de la société, au partage demandé",
+        "nature": "barres",
+        "abscisses": [
+          "Revenu disponible du dirigeant",
+          "Cotisations sociales",
+          "Impôt sur les sociétés",
+          "Mis en réserve",
+          "Impôt sur le dividende",
+          "Impôt sur la rémunération",
+          "Prélèvements sociaux du dividende"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              81563.8,
+              37629.0,
+              10750.0,
+              9850.0,
+              5043.2,
+              4978.0,
+              186.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Le résultat de 150 000 € se partage entre ce que garde le dirigeant, ce qui reste en réserve et les prélèvements.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

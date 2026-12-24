@@ -1,0 +1,249 @@
+{
+  "parametres": {
+    "inconnue": "versement",
+    "capital_initial": 20000,
+    "taux_annuel_pct": 4,
+    "duree_ans": 15,
+    "objectif_capital": 150000,
+    "frais_entree_pct": 2,
+    "frais_gestion_pct": 0.8,
+    "inflation_pct": 2
+  },
+  "attendu": {
+    "calculateur": "epargne",
+    "kpis": [
+      {
+        "libelle": "Versement mensuel nécessaire",
+        "valeur": "527 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Capital à 15 ans",
+        "valeur": "150 002 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Total versé, capital de départ compris",
+        "valeur": "114 876 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Gains",
+        "valeur": "35 126 €",
+        "sens": 1
+      },
+      {
+        "libelle": "En euros d'aujourd'hui",
+        "valeur": "111 454 €",
+        "sens": 1
+      }
+    ],
+    "lecture": [
+      "Pour atteindre 150 000 € en 15 ans, il faut verser 527 € par mois en plus d'un capital de départ de 20 000 €, à l'hypothèse de 4 % par an.",
+      "À l'hypothèse de 4 % par an, l'épargne atteint 150 002 € au bout de 15 ans.",
+      "Sur ce capital, 114 876 € sont des versements et 35 126 € des gains, avant toute fiscalité : elle dépend de l'enveloppe et se calcule au rachat.",
+      "Les frais prélevés sur la durée : 2 298 € sur les versements et 9 654 € de gestion.",
+      "Avec une inflation de 2 % par an (hypothèse), ce capital vaut 111 454 € d'aujourd'hui.",
+      "Le taux est une hypothèse de projection, pas une promesse : le même effort à un point de moins se lit dans la courbe."
+    ],
+    "hypotheses": [
+      "Le taux est une hypothèse de projection, affichée avec le résultat.",
+      "Frais du contrat déduits : 2 % sur les versements, 0,8 % par an de gestion, prélevés au mois.",
+      "Hors fiscalité : elle dépend de l'enveloppe (assurance-vie, PEA, compte-titres, PER).",
+      "L'inflation de 2 % par an est une hypothèse.",
+      "Capitalisation mensuelle au taux équivalent, versement en début de mois.",
+      "L'illustration présentée ne constitue pas une prévision de la performance future de vos investissements. Elle a seulement pour but d'illustrer les mécanismes de votre investissement sur la durée de placement. L'évolution de la valeur de votre investissement pourra s'écarter de ce qui est affiché, à la hausse comme à la baisse.",
+      "Références : aucun barème fiscal ou social, calcul sur les montants et les taux saisis."
+    ],
+    "tableau": {
+      "titre": "Projection année par année",
+      "colonnes": [
+        "Année",
+        "Capital",
+        "Versé cumulé",
+        "Gains cumulés",
+        "Capital en euros d'aujourd'hui"
+      ],
+      "lignes": [
+        [
+          "1",
+          "26 525 €",
+          "26 325 €",
+          "200 €",
+          "26 005 €"
+        ],
+        [
+          "2",
+          "33 670 €",
+          "32 650 €",
+          "1 020 €",
+          "32 363 €"
+        ],
+        [
+          "3",
+          "41 041 €",
+          "38 975 €",
+          "2 066 €",
+          "38 674 €"
+        ],
+        [
+          "4",
+          "48 646 €",
+          "45 300 €",
+          "3 346 €",
+          "44 941 €"
+        ],
+        [
+          "5",
+          "56 491 €",
+          "51 625 €",
+          "4 866 €",
+          "51 166 €"
+        ],
+        [
+          "6",
+          "64 585 €",
+          "57 950 €",
+          "6 635 €",
+          "57 350 €"
+        ],
+        [
+          "7",
+          "72 936 €",
+          "64 276 €",
+          "8 660 €",
+          "63 495 €"
+        ],
+        [
+          "8",
+          "81 551 €",
+          "70 601 €",
+          "10 950 €",
+          "69 603 €"
+        ],
+        [
+          "9",
+          "90 439 €",
+          "76 926 €",
+          "13 513 €",
+          "75 675 €"
+        ],
+        [
+          "10",
+          "99 609 €",
+          "83 251 €",
+          "16 358 €",
+          "81 714 €"
+        ],
+        [
+          "11",
+          "109 069 €",
+          "89 576 €",
+          "19 493 €",
+          "87 720 €"
+        ],
+        [
+          "12",
+          "118 828 €",
+          "95 901 €",
+          "22 927 €",
+          "93 695 €"
+        ],
+        [
+          "13",
+          "128 897 €",
+          "102 226 €",
+          "26 671 €",
+          "99 642 €"
+        ],
+        [
+          "14",
+          "139 285 €",
+          "108 551 €",
+          "30 734 €",
+          "105 561 €"
+        ],
+        [
+          "15",
+          "150 002 €",
+          "114 876 €",
+          "35 126 €",
+          "111 454 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [
+      {
+        "titre": "Capital et versements cumulés, année par année",
+        "nature": "aire",
+        "abscisses": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        "series": [
+          {
+            "libelle": "Capital",
+            "valeurs": [
+              26525.37,
+              33670.13,
+              41041.24,
+              48645.86,
+              56491.4,
+              64585.49,
+              72936.0,
+              81551.05,
+              90439.03,
+              99608.57,
+              109068.61,
+              118828.35,
+              128897.27,
+              139285.17,
+              150002.17
+            ]
+          },
+          {
+            "libelle": "Versements cumulés",
+            "valeurs": [
+              26325.08,
+              32650.16,
+              38975.24,
+              45300.32,
+              51625.4,
+              57950.48,
+              64275.56,
+              70600.64,
+              76925.72,
+              83250.8,
+              89575.88,
+              95900.96,
+              102226.04,
+              108551.12,
+              114876.2
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Au taux d'hypothèse de 4 % par an, avant fiscalité, frais déduits.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

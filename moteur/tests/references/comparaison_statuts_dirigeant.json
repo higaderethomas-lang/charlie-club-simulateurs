@@ -1,0 +1,350 @@
+{
+  "parametres": {
+    "resultat_avant_remuneration": 160000,
+    "profession": "commerciale",
+    "part_distribuee_pct": 80,
+    "annee": 2025,
+    "base_dividendes": 10000,
+    "benefice_net_precedent": 50000,
+    "anciennete_activite": "quatrieme_annee_et_plus",
+    "statut_actuel": "gerant_majoritaire",
+    "cout_remuneration_actuel": 90000,
+    "reserve_minimum": 5000,
+    "remuneration_minimum": 30000,
+    "trimestres_minimum": 4,
+    "annee_naissance": 1980,
+    "annee_debut_activite": 2004,
+    "revenu_debut_activite": 24000,
+    "evolution_revenu_pct": 1.5,
+    "age_depart": 65,
+    "rendement_epargne_pct": 3,
+    "autres_revenus_imposables": 25000,
+    "situation": "couple",
+    "enfants": 2,
+    "domicile": "metropole"
+  },
+  "attendu": {
+    "calculateur": "comparaison_statuts_dirigeant",
+    "kpis": [
+      {
+        "libelle": "Revenu disponible au meilleur statut",
+        "valeur": "90 383 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Meilleur statut",
+        "valeur": "Gérant majoritaire de SARL ou d'EURL",
+        "sens": 0
+      },
+      {
+        "libelle": "Écart avec la situation actuelle",
+        "valeur": "4 680 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Coût de la rémunération au meilleur partage",
+        "valeur": "131 200 €",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Sur 160 000 € de résultat avant rémunération, le gérant majoritaire de SARL ou d'EURL laisse le plus au dirigeant : 90 383 € de revenu disponible, avec une rémunération qui coûte 131 200 € à l'entreprise et 19 480 € de dividende.",
+      "Par rapport à la situation actuelle (85 703 €), c'est 4 680 € de plus par an ; la pension projetée passe de 2 995 € à 3 093 € nets par mois, soit 98 €.",
+      "Sans les contraintes saisies, le gérant majoritaire de SARL ou d'EURL laisserait 92 701 € : elles coûtent 2 318 € par an.",
+      "Viennent ensuite l'entreprise individuelle à l'IS, 9 € de moins ; le président de SAS ou de SASU, 13 057 € de moins."
+    ],
+    "hypotheses": [
+      "Barèmes et règles de cotisations de 2025, même résultat et même foyer pour chaque statut, chacun à la répartition entre rémunération et dividendes qui lui laisse le revenu disponible le plus haut (partages balayés de 1 en 1 % du résultat).",
+      "Cotisations sociales et droits sociaux calculés par le moteur public de l'URSSAF, exécuté sur cet ordinateur.",
+      "Entreprise individuelle à l'impôt sur les sociétés : sa rémunération est imposée comme celle d'un gérant majoritaire (CGI, art. 1655 sexies et 62) ; la part du dividende au-delà de 10 % du bénéfice net de l'exercice précédent, 50 000 € supporte des cotisations sociales.",
+      "Gérant majoritaire : travailleur indépendant ; la part du dividende au-delà de 10 % du capital, des primes et des comptes courants qu'il détient supporte des cotisations sociales.",
+      "Président : assimilé salarié, régime général et retraite complémentaire Agirc-Arrco (Code de la sécurité sociale, art. L311-3, 23°, qui vise aussi les dirigeants de SELAS).",
+      "Accidents du travail : le taux collectif par défaut du moteur public.",
+      "Complémentaire santé : le contrat par défaut du moteur public.",
+      "Aucune exonération de début d'activité, de zone ou de situation.",
+      "Régime général, hors Alsace-Moselle, sans taux réduit.",
+      "Aucun avantage en nature.",
+      "Société assujettie à la taxe sur la valeur ajoutée (pas de taxe sur les salaires).",
+      "Effectif sous les seuils qui ajoutent des contributions ; aucun versement mobilité, qui dépend de la commune.",
+      "Dirigeant domicilié fiscalement en France.",
+      "Activité ni saisonnière, ni de débit de tabac.",
+      "Pas de conjoint collaborateur.",
+      "Aucune cotisation facultative (contrat Madelin, plan d'épargne retraite).",
+      "Aucun revenu de remplacement ni revenu perçu à l'étranger.",
+      "Dividende soumis au prélèvement forfaitaire unique (PFU), soit 12,8 % d'impôt et 18,6 % de prélèvements sociaux, et versé après l'approbation des comptes ; l'option pour le barème n'est pas comparée.",
+      "La contribution exceptionnelle sur les hauts revenus et la contribution sociale sur l'impôt sur les sociétés ne sont pas calculées.",
+      "Trimestres, points de retraite et indemnité journalière acquis sur une année, calculés par le moteur public, le revenu de l'année tenant lieu de revenu des années de référence.",
+      "Capital décès et pension d'invalidité totale des régimes obligatoires seuls, au revenu que chaque statut cotise ; les contrats de prévoyance collectifs et individuels ne sont pas comptés.",
+      "Meilleur partage retenu sous les contraintes saisies : au moins 5 000 € gardés en réserve, une rémunération qui coûte au moins 30 000 €, au moins 4 trimestres validés dans l'année.",
+      "Pension de retraite projetée sans relevé, de la carrière déclarée : la carrière passée est celle de la situation actuelle, la carrière à venir celle de chaque statut, au revenu qu'il cotise, jusqu'au départ ; montants en euros d'aujourd'hui, nets des prélèvements sociaux au taux normal. Une estimation, que le relevé de carrière remplace."
+    ],
+    "tableau": null,
+    "avertissements": [
+      "Entreprise individuelle à l'IR (BIC) : non calculé. Une entreprise individuelle à l'IR ne met rien en réserve : la réserve minimum ne s'y tient pas."
+    ],
+    "tableaux": [],
+    "graphiques": [
+      {
+        "titre": "Revenu disponible du dirigeant, par statut",
+        "nature": "colonnes",
+        "abscisses": [
+          "Situation actuelle : gérant majoritaire de SARL ou d'EURL",
+          "Entreprise individuelle à l'IS",
+          "Gérant majoritaire de SARL ou d'EURL",
+          "Président de SAS ou de SASU"
+        ],
+        "series": [
+          {
+            "libelle": "Revenu disponible",
+            "valeurs": [
+              85702.8,
+              90373.56,
+              90382.56,
+              77325.99
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Chaque statut à sa meilleure répartition ; le plus haut : 90 383 €.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [
+      "Entreprise individuelle à l'IR (BIC) : non calculé. Une entreprise individuelle à l'IR ne met rien en réserve : la réserve minimum ne s'y tient pas."
+    ],
+    "comparaison": {
+      "scenarios": [
+        {
+          "nom": "Situation actuelle : gérant majoritaire de SARL ou d'EURL",
+          "distinctions": []
+        },
+        {
+          "nom": "Entreprise individuelle à l'IS",
+          "distinctions": []
+        },
+        {
+          "nom": "Gérant majoritaire de SARL ou d'EURL",
+          "distinctions": []
+        },
+        {
+          "nom": "Président de SAS ou de SASU",
+          "distinctions": []
+        }
+      ],
+      "lignes": [
+        {
+          "indicateur": "Revenu disponible du dirigeant",
+          "valeurs": [
+            "85 703 €",
+            "90 374 €",
+            "90 383 €",
+            "77 326 €"
+          ],
+          "ecart": "",
+          "meilleur": 2
+        },
+        {
+          "indicateur": "Écart avec le meilleur statut",
+          "valeurs": [
+            "-4 680 €",
+            "-9 €",
+            "Meilleur",
+            "-13 057 €"
+          ],
+          "ecart": "",
+          "meilleur": null
+        },
+        {
+          "indicateur": "Écart avec la situation actuelle",
+          "valeurs": [
+            "Référence",
+            "4 671 €",
+            "4 680 €",
+            "-8 377 €"
+          ],
+          "ecart": "",
+          "meilleur": null
+        },
+        {
+          "indicateur": "Coût de la rémunération pour l'entreprise",
+          "valeurs": [
+            "90 000 €",
+            "131 200 €",
+            "131 200 €",
+            "116 800 €"
+          ],
+          "ecart": "",
+          "meilleur": null
+        },
+        {
+          "indicateur": "Rémunération nette de cotisations",
+          "valeurs": [
+            "50 922 €",
+            "89 390 €",
+            "88 416 €",
+            "66 043 €"
+          ],
+          "ecart": "",
+          "meilleur": null
+        },
+        {
+          "indicateur": "Dividende",
+          "valeurs": [
+            "45 400 €",
+            "19 480 €",
+            "19 480 €",
+            "29 320 €"
+          ],
+          "ecart": "",
+          "meilleur": null
+        },
+        {
+          "indicateur": "Cotisations sociales",
+          "valeurs": [
+            "39 078 €",
+            "41 810 €",
+            "42 784 €",
+            "50 757 €"
+          ],
+          "ecart": "",
+          "meilleur": 0
+        },
+        {
+          "indicateur": "Impôt sur les sociétés",
+          "valeurs": [
+            "13 250 €",
+            "4 320 €",
+            "4 320 €",
+            "6 550 €"
+          ],
+          "ecart": "",
+          "meilleur": 1
+        },
+        {
+          "indicateur": "Impôt sur le revenu dû à l'activité",
+          "valeurs": [
+            "4 622 €",
+            "15 073 €",
+            "14 834 €",
+            "8 831 €"
+          ],
+          "ecart": "",
+          "meilleur": 0
+        },
+        {
+          "indicateur": "Prélèvements sociaux et impôt sur le dividende",
+          "valeurs": [
+            "5 997 €",
+            "3 423 €",
+            "2 679 €",
+            "9 206 €"
+          ],
+          "ecart": "",
+          "meilleur": 2
+        },
+        {
+          "indicateur": "Mis en réserve",
+          "valeurs": [
+            "11 350 €",
+            "5 000 €",
+            "5 000 €",
+            "7 330 €"
+          ],
+          "ecart": "",
+          "meilleur": null
+        },
+        {
+          "indicateur": "Pension de retraite projetée, nette",
+          "valeurs": [
+            "2 995 € par mois",
+            "3 068 € par mois",
+            "3 093 € par mois",
+            "3 239 € par mois"
+          ],
+          "ecart": "",
+          "meilleur": 3
+        },
+        {
+          "indicateur": "Écart de pension avec la situation actuelle",
+          "valeurs": [
+            "Référence",
+            "72 € par mois",
+            "98 € par mois",
+            "244 € par mois"
+          ],
+          "ecart": "",
+          "meilleur": null
+        },
+        {
+          "indicateur": "Trimestres de retraite validés dans l'année",
+          "valeurs": [
+            "4 trimestres",
+            "4 trimestres",
+            "4 trimestres",
+            "4 trimestres"
+          ],
+          "ecart": "",
+          "meilleur": null
+        },
+        {
+          "indicateur": "Points de retraite complémentaire RCI acquis",
+          "valeurs": [
+            "398 points",
+            "434 points",
+            "446 points",
+            "-"
+          ],
+          "ecart": "",
+          "meilleur": 2
+        },
+        {
+          "indicateur": "Points de retraite complémentaire Agirc-Arrco acquis",
+          "valeurs": [
+            "-",
+            "-",
+            "-",
+            "451 points"
+          ],
+          "ecart": "",
+          "meilleur": null
+        },
+        {
+          "indicateur": "Indemnité journalière maladie",
+          "valeurs": [
+            "65 € par jour",
+            "65 € par jour",
+            "65 € par jour",
+            "53 € par jour"
+          ],
+          "ecart": "",
+          "meilleur": 0
+        },
+        {
+          "indicateur": "Pension d'invalidité totale",
+          "valeurs": [
+            "2 003 € par mois",
+            "2 003 € par mois",
+            "2 003 € par mois",
+            "2 003 € par mois"
+          ],
+          "ecart": "",
+          "meilleur": null
+        },
+        {
+          "indicateur": "Capital décès",
+          "valeurs": [
+            "14 418 €",
+            "14 418 €",
+            "14 418 €",
+            "4 009 €"
+          ],
+          "ecart": "",
+          "meilleur": 0
+        }
+      ],
+      "synthese": [],
+      "titre": "Les statuts côte à côte"
+    }
+  }
+}

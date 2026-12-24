@@ -1,0 +1,4 @@
+#!/bin/sh
+# Lance la garde de confidentialite sur les fichiers indexes.
+racine=$(git rev-parse --show-toplevel)
+exec python3 "$racine/outils/garde_confidentialite.py" "$racine" --indexes

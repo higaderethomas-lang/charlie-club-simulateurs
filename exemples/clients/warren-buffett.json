@@ -1,0 +1,142 @@
+{
+  "id": "a904ca78bca34fe03195de3eb44ed3fa",
+  "nom": "BUFFETT",
+  "prenom": "Warren",
+  "champs": {
+    "civilite": {
+      "valeur": "M.",
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "date_naissance": {
+      "valeur": "1979-05-14",
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "conjoint_date_naissance": {
+      "valeur": "1981-11-02",
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "code_postal": {
+      "valeur": "44000",
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "situation_familiale": {
+      "valeur": "Marié(e)",
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "enfants_a_charge": {
+      "valeur": 2,
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "nombre_parts": {
+      "valeur": 3,
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "annee_revenus": {
+      "valeur": 2025,
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "revenu_salaires": {
+      "valeur": 78000,
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "revenu_salaires_conjoint": {
+      "valeur": 46000,
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "revenu_foncier_net": {
+      "valeur": 7200,
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "revenu_imposable": {
+      "valeur": 118800,
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "revenu_fiscal_reference": {
+      "valeur": 118800,
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "tmi": {
+      "valeur": "30",
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "impot_net": {
+      "valeur": 18234,
+      "statut": "validee",
+      "source": "avis-impot-buffett.pdf, page 1"
+    },
+    "regime_matrimonial": {
+      "valeur": "Communauté réduite aux acquêts",
+      "statut": "saisie",
+      "source": null
+    },
+    "nombre_enfants": {
+      "valeur": 2,
+      "statut": "saisie",
+      "source": null
+    },
+    "enfant_1_date_naissance": {
+      "valeur": "2010-03-08",
+      "statut": "saisie",
+      "source": null
+    },
+    "enfant_2_date_naissance": {
+      "valeur": "2013-10-25",
+      "statut": "saisie",
+      "source": null
+    },
+    "statut_professionnel": {
+      "valeur": "Salarié(e)",
+      "statut": "saisie",
+      "source": null
+    },
+    "conjoint_statut_professionnel": {
+      "valeur": "Fonctionnaire",
+      "statut": "saisie",
+      "source": null
+    },
+    "patrimoine_financier": {
+      "valeur": 145000,
+      "statut": "saisie",
+      "source": null
+    },
+    "patrimoine_liquidites": {
+      "valeur": 32000,
+      "statut": "saisie",
+      "source": null
+    },
+    "patrimoine_immobilier": {
+      "valeur": 610000,
+      "statut": "saisie",
+      "source": null
+    },
+    "dettes": {
+      "valeur": 198000,
+      "statut": "saisie",
+      "source": null
+    },
+    "profil_risque": {
+      "valeur": "dynamique",
+      "statut": "saisie",
+      "source": null
+    },
+    "horizon_placement_ans": {
+      "valeur": 15,
+      "statut": "saisie",
+      "source": null
+    }
+  }
+}

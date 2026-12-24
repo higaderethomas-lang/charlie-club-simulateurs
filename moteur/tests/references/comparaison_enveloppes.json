@@ -1,0 +1,157 @@
+{
+  "parametres": {
+    "capital_initial": 30000,
+    "versement_mensuel": 300,
+    "duree_ans": 12,
+    "rendement_pct": 5,
+    "rendement_fonds_euros_pct": 2.5,
+    "frais_gestion_pct": 0.7,
+    "solde_livret_a": 8000,
+    "verse_pea": 20000,
+    "tmi_pct": "30",
+    "tmi_retraite_pct": "11",
+    "plafond_per": 6000,
+    "revenus_professionnels": 60000,
+    "statut": "salarie",
+    "revenu_imposable_sortie": 32000,
+    "nombre_parts_sortie": 2,
+    "couple": true,
+    "annee": 2026,
+    "inflation_pct": 2
+  },
+  "attendu": {
+    "calculateur": "comparaison_enveloppes",
+    "kpis": [
+      {
+        "libelle": "Total versé, capital de départ compris",
+        "valeur": "73 200 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Le plus net : PEA",
+        "valeur": "105 367 €",
+        "sens": 1
+      }
+    ],
+    "lecture": [
+      "Le même effort (73 200 € versés en 12 ans) laisse le plus dans PEA : 105 367 € nets.",
+      "Les enveloppes de marché sont projetées à l'hypothèse de 5 % par an, sans garantie du capital ; les livrets au taux réglementé en vigueur, garanti mais révisable.",
+      "Livret A : 18 302 € nets, sans impôt ni prélèvements sociaux.",
+      "PER : 88 522 € nets à la sortie en capital, plus 13 680 € d'impôt économisé à l'entrée ; un placement bloqué jusqu'à la retraite, sauf déblocage anticipé."
+    ],
+    "hypotheses": [
+      "Livret A : Taux réglementé de 1,7 % en vigueur depuis le 01/08/2026, supposé maintenu (le LDDS a le même) ; intérêts exonérés d'impôt et de prélèvements sociaux.",
+      "PEA : Plus de cinq ans : gains exonérés d'impôt, prélèvements sociaux seuls.",
+      "Compte-titres : Gains au prélèvement de 12,8 % et aux prélèvements sociaux, à la sortie.",
+      "Assurance-vie : Fonds en euros, frais de gestion déduits, 2 041 € de prélèvements sociaux déjà prélevés au fil de l'eau ; rachat total au terme, abattement après huit ans.",
+      "PER (versements déduits) : 45 600 € déduits sur 73 200 € versés (plafond de 6 000 € par an, le disponible de l'avis), économie à 30 % à l'entrée ; sortie en capital refaite sur le foyer (32 000 € de revenu imposable hors PER, 2 part(s), barème 2025), système du quotient compris ; gains au prélèvement de 12,8 % et aux prélèvements sociaux.",
+      "Législation constante : les taux de 2026 valent pour toute la durée.",
+      "Versements en début de mois, capitalisation mensuelle au taux équivalent ; les frais de gestion retenus s'appliquent à l'assurance-vie et au PER.",
+      "L'économie d'impôt du PER est un ordre de grandeur à la tranche marginale.",
+      "L'inflation de 2 % par an est une hypothèse.",
+      "L'illustration présentée ne constitue pas une prévision de la performance future de vos investissements. Elle a seulement pour but d'illustrer les mécanismes de votre investissement sur la durée de placement. L'évolution de la valeur de votre investissement pourra s'écarter de ce qui est affiché, à la hausse comme à la baisse.",
+      "Références : fiscalité des enveloppes : prélèvement forfaitaire unique (article 200 A du CGI), assurance-vie (article 125-0 A du CGI), PEA (article 157 du CGI), PER (article 163 quatervicies du CGI) et prélèvements sociaux, barèmes en vigueur en 2026."
+    ],
+    "tableau": {
+      "titre": "Le même effort, enveloppe par enveloppe",
+      "colonnes": [
+        "Enveloppe",
+        "Versé",
+        "Capital au terme",
+        "Impôt et prélèvements à la sortie",
+        "Net au terme",
+        "Économie d'impôt à l'entrée",
+        "Net, économie comprise",
+        "En euros d'aujourd'hui"
+      ],
+      "lignes": [
+        [
+          "Livret A",
+          "14 950 €",
+          "18 302 €",
+          "0 €",
+          "18 302 €",
+          "0 €",
+          "18 302 €",
+          "14 431 €"
+        ],
+        [
+          "PEA",
+          "73 200 €",
+          "112 718 €",
+          "7 350 €",
+          "105 367 €",
+          "0 €",
+          "105 367 €",
+          "83 081 €"
+        ],
+        [
+          "Compte-titres",
+          "73 200 €",
+          "112 718 €",
+          "12 409 €",
+          "100 309 €",
+          "0 €",
+          "100 309 €",
+          "79 093 €"
+        ],
+        [
+          "Assurance-vie",
+          "73 200 €",
+          "83 025 €",
+          "47 €",
+          "82 978 €",
+          "0 €",
+          "82 978 €",
+          "65 428 €"
+        ],
+        [
+          "PER (versements déduits)",
+          "73 200 €",
+          "105 704 €",
+          "17 182 €",
+          "88 522 €",
+          "13 680 €",
+          "102 202 €",
+          "80 585 €"
+        ]
+      ]
+    },
+    "avertissements": [
+      "Livret A : 14 950 € placés au plus (plafond de 22 950 €, 8 000 € déjà sur le livret) ; 58 250 € restent hors du livret, il ne se classe pas.",
+      "PER : 27 600 € de versements dépassent le plafond de déduction de 6 000 € par an (le disponible de l'avis) ; ils ne déduisent rien et sortent sans impôt sur le revenu."
+    ],
+    "tableaux": [],
+    "graphiques": [
+      {
+        "titre": "Le net au terme, par enveloppe",
+        "nature": "barres",
+        "abscisses": [
+          "Livret A",
+          "PEA",
+          "Compte-titres",
+          "Assurance-vie",
+          "PER (versements déduits)"
+        ],
+        "series": [
+          {
+            "libelle": "Net, économie comprise",
+            "valeurs": [
+              18301.75,
+              105367.41,
+              100309.14,
+              82978.49,
+              102201.57
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Après impôt et prélèvements sociaux de sortie, aux hypothèses retenues.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

@@ -1,0 +1,732 @@
+{
+  "parametres": {
+    "horizon_ans": 15,
+    "valeur_immobilier": 650000,
+    "valeur_financier": 180000,
+    "valeur_professionnel": 300000,
+    "valeur_autres": 20000,
+    "tresorerie": 40000,
+    "taux_immobilier_pct": 1.5,
+    "taux_financier_pct": 3.5,
+    "taux_professionnel_pct": 2,
+    "taux_tresorerie_pct": 1.5,
+    "revenus_annuels": 120000,
+    "indexation_revenus_pct": 1.5,
+    "depenses_annuelles": 60000,
+    "indexation_depenses_pct": 2,
+    "versements_annuels": 12000,
+    "annee_retraite": 2036,
+    "revenus_retraite_annuels": 58000,
+    "pret_1_capital": 220000,
+    "pret_1_taux_pct": 1.8,
+    "pret_1_annee_fin": 2038,
+    "pret_1_assurance": 40,
+    "pret_2_capital": 90000,
+    "pret_2_taux_pct": 3,
+    "pret_2_annee_fin": 2034,
+    "pret_2_in_fine": true,
+    "apport_annee": 2030,
+    "apport_montant": 50000,
+    "depense_annee": 2031,
+    "depense_montant": 30000,
+    "cession_pro_annee": 2036,
+    "cession_pro_prix": 400000,
+    "acquisition_annee": 2029,
+    "acquisition_prix": 200000,
+    "acquisition_emprunt": 150000,
+    "acquisition_taux_pct": 3.4,
+    "acquisition_duree_ans": 20,
+    "revenu_imposable": 105000,
+    "revenu_imposable_retraite": 52000,
+    "situation": "couple",
+    "enfants": 2,
+    "domicile": "metropole"
+  },
+  "attendu": {
+    "calculateur": "projection_patrimoine",
+    "kpis": [
+      {
+        "libelle": "Patrimoine net en 2041",
+        "valeur": "1 664 911 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Patrimoine net en 2026",
+        "valeur": "880 000 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Capital restant dû en 2041",
+        "valeur": "64 374 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Trésorerie en 2041",
+        "valeur": "116 446 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Impôt sur le revenu en 2041",
+        "valeur": "3 323 €",
+        "sens": -1
+      }
+    ],
+    "lecture": [
+      "Sous ces hypothèses, le patrimoine net passe de 880 000 € en 2026 à 1 664 911 € en 2041 : il progresse de 784 911 €.",
+      "Le capital restant dû passe de 310 000 € à 64 374 € en 2041.",
+      "Le budget devient déficitaire en 2034 : la trésorerie finance l'écart.",
+      "L'impôt sur le revenu, recalculé chaque année, passe de 14 566 € en 2027 à 3 323 € en 2041 (barème des revenus 2025, dernier connu, à partir de 2027).",
+      "Ce sont des hypothèses de projection, pas une promesse : le même patrimoine se relit avec d'autres taux."
+    ],
+    "hypotheses": [
+      "Projection sur 15 ans, de 2026 à 2041. Le point de départ est la situation du jour de l'étude, retenue comme situation de fin 2026.",
+      "Immobilier : revalorisation de 1,5 % par an.",
+      "Financier : revalorisation de 3,5 % par an, versement de 12 000 € par an.",
+      "Professionnel : revalorisation de 2 % par an.",
+      "Autres actifs : revalorisation de 0 % par an.",
+      "Revenus encaissés : 120 000 € par an en euros de 2026, indexation de 1,5 % par an, jusqu'en 2035.",
+      "Revenus de retraite : 58 000 € par an en euros de 2026, indexation de 1,5 % par an, à partir de 2036.",
+      "Dépenses : 60 000 € par an en euros de 2026, indexation de 2 % par an.",
+      "Mensualités de prêt assurance comprise, comme au budget et au bilan : l'assurance s'ajoute à la mensualité, elle n'amortit pas le capital.",
+      "Trésorerie rémunérée à 1,5 % par an ; elle reçoit le solde du budget.",
+      "Impôt sur le revenu recalculé chaque année par le moteur d'impôt (barème, quotient familial, décote, réfaction outre-mer), avant réductions et crédits d'impôt : revenu net imposable de 105 000 € en 2026, indexé de 1,5 % par an comme les revenus, puis 52 000 € (euros de 2026) à partir de 2036 ; foyer constant (couple, 3 parts). L'impôt de l'année porte sur les revenus de l'année et se paie par douzièmes, comme le prélèvement à la source.",
+      "Barème de l'impôt : aucune loi de finances n'est encore connue pour les années projetées ; de 2027 à 2041, le dernier barème connu, celui des revenus 2025, est appliqué tel quel. Ses tranches ne sont pas revalorisées : à revenus indexés, l'impôt est surestimé.",
+      "Les autres impôts et taxes (IFI, taxes foncières) restent la dépense déclarée ; une cession verse son prix entier, sans impôt sur la plus-value.",
+      "Capitalisation mensuelle au taux équivalent ; un événement tombe au 1er janvier de son année.",
+      "L'illustration présentée ne constitue pas une prévision de la performance future de vos investissements. Elle a seulement pour but d'illustrer les mécanismes de votre investissement sur la durée de placement. L'évolution de la valeur de votre investissement pourra s'écarter de ce qui est affiché, à la hausse comme à la baisse.",
+      "Références : aucun barème fiscal ou social, calcul sur les montants et les taux saisis."
+    ],
+    "tableau": {
+      "titre": "Patrimoine au 31 décembre",
+      "colonnes": [
+        "Année",
+        "Immobilier",
+        "Financier",
+        "Professionnel",
+        "Autres actifs",
+        "Trésorerie",
+        "Capital restant dû",
+        "Patrimoine net"
+      ],
+      "lignes": [
+        [
+          "2026",
+          "650 000 €",
+          "180 000 €",
+          "300 000 €",
+          "20 000 €",
+          "40 000 €",
+          "310 000 €",
+          "880 000 €"
+        ],
+        [
+          "2027",
+          "659 750 €",
+          "198 526 €",
+          "306 000 €",
+          "20 000 €",
+          "51 141 €",
+          "293 425 €",
+          "941 991 €"
+        ],
+        [
+          "2028",
+          "669 646 €",
+          "217 701 €",
+          "312 120 €",
+          "20 000 €",
+          "62 572 €",
+          "276 550 €",
+          "1 005 489 €"
+        ],
+        [
+          "2029",
+          "882 691 €",
+          "237 547 €",
+          "318 362 €",
+          "20 000 €",
+          "13 114 €",
+          "404 039 €",
+          "1 067 676 €"
+        ],
+        [
+          "2030",
+          "895 931 €",
+          "258 087 €",
+          "324 730 €",
+          "20 000 €",
+          "64 530 €",
+          "381 032 €",
+          "1 182 247 €"
+        ],
+        [
+          "2031",
+          "909 370 €",
+          "279 347 €",
+          "331 224 €",
+          "20 000 €",
+          "35 629 €",
+          "357 517 €",
+          "1 218 053 €"
+        ],
+        [
+          "2032",
+          "923 011 €",
+          "301 350 €",
+          "337 849 €",
+          "20 000 €",
+          "36 850 €",
+          "333 482 €",
+          "1 285 578 €"
+        ],
+        [
+          "2033",
+          "936 856 €",
+          "324 124 €",
+          "344 606 €",
+          "20 000 €",
+          "38 190 €",
+          "308 913 €",
+          "1 354 862 €"
+        ],
+        [
+          "2034",
+          "950 909 €",
+          "347 694 €",
+          "351 498 €",
+          "20 000 €",
+          "-50 403 €",
+          "193 799 €",
+          "1 425 899 €"
+        ],
+        [
+          "2035",
+          "965 172 €",
+          "372 090 €",
+          "358 528 €",
+          "20 000 €",
+          "-46 738 €",
+          "168 126 €",
+          "1 500 926 €"
+        ],
+        [
+          "2036",
+          "979 650 €",
+          "397 339 €",
+          "0 €",
+          "20 000 €",
+          "306 490 €",
+          "141 880 €",
+          "1 561 599 €"
+        ],
+        [
+          "2037",
+          "994 345 €",
+          "423 473 €",
+          "0 €",
+          "20 000 €",
+          "258 413 €",
+          "115 046 €",
+          "1 581 184 €"
+        ],
+        [
+          "2038",
+          "1 009 260 €",
+          "450 520 €",
+          "0 €",
+          "20 000 €",
+          "208 996 €",
+          "87 611 €",
+          "1 601 166 €"
+        ],
+        [
+          "2039",
+          "1 024 399 €",
+          "478 515 €",
+          "0 €",
+          "20 000 €",
+          "179 250 €",
+          "80 127 €",
+          "1 622 036 €"
+        ],
+        [
+          "2040",
+          "1 039 765 €",
+          "507 489 €",
+          "0 €",
+          "20 000 €",
+          "148 404 €",
+          "72 384 €",
+          "1 643 274 €"
+        ],
+        [
+          "2041",
+          "1 055 361 €",
+          "537 478 €",
+          "0 €",
+          "20 000 €",
+          "116 446 €",
+          "64 374 €",
+          "1 664 911 €"
+        ]
+      ]
+    },
+    "avertissements": [
+      "Prêt 2 : 90 000 € de capital in fine à rembourser en 2034.",
+      "La trésorerie devient négative en 2034 (-50 403 €) : les dépenses, mensualités et versements dépassent les revenus et les apports."
+    ],
+    "tableaux": [
+      {
+        "titre": "Budget de l'année",
+        "colonnes": [
+          "Année",
+          "Revenus",
+          "Dépenses",
+          "Revenu imposable",
+          "Impôt sur le revenu",
+          "Barème",
+          "Mensualités de prêt",
+          "Versements",
+          "Solde",
+          "Événements"
+        ],
+        "lignes": [
+          [
+            "2027",
+            "121 800 €",
+            "61 200 €",
+            "106 575 €",
+            "14 566 €",
+            "2025 (dernier connu)",
+            "23 578 €",
+            "12 000 €",
+            "10 456 €",
+            ""
+          ],
+          [
+            "2028",
+            "123 627 €",
+            "62 424 €",
+            "108 174 €",
+            "15 046 €",
+            "2025 (dernier connu)",
+            "23 578 €",
+            "12 000 €",
+            "10 579 €",
+            ""
+          ],
+          [
+            "2029",
+            "125 481 €",
+            "63 672 €",
+            "109 796 €",
+            "15 533 €",
+            "2025 (dernier connu)",
+            "33 925 €",
+            "12 000 €",
+            "351 €",
+            "Acquisition immobilière"
+          ],
+          [
+            "2030",
+            "127 364 €",
+            "64 946 €",
+            "111 443 €",
+            "16 027 €",
+            "2025 (dernier connu)",
+            "33 925 €",
+            "12 000 €",
+            "465 €",
+            "Apport exceptionnel"
+          ],
+          [
+            "2031",
+            "129 274 €",
+            "66 245 €",
+            "113 115 €",
+            "16 528 €",
+            "2025 (dernier connu)",
+            "33 925 €",
+            "12 000 €",
+            "576 €",
+            "Dépense exceptionnelle"
+          ],
+          [
+            "2032",
+            "131 213 €",
+            "67 570 €",
+            "114 812 €",
+            "17 037 €",
+            "2025 (dernier connu)",
+            "33 925 €",
+            "12 000 €",
+            "681 €",
+            ""
+          ],
+          [
+            "2033",
+            "133 181 €",
+            "68 921 €",
+            "116 534 €",
+            "17 554 €",
+            "2025 (dernier connu)",
+            "33 925 €",
+            "12 000 €",
+            "781 €",
+            ""
+          ],
+          [
+            "2034",
+            "135 179 €",
+            "70 300 €",
+            "118 282 €",
+            "18 078 €",
+            "2025 (dernier connu)",
+            "123 925 €",
+            "12 000 €",
+            "-89 124 €",
+            ""
+          ],
+          [
+            "2035",
+            "137 207 €",
+            "71 706 €",
+            "120 056 €",
+            "18 611 €",
+            "2025 (dernier connu)",
+            "31 225 €",
+            "12 000 €",
+            "3 665 €",
+            ""
+          ],
+          [
+            "2036",
+            "67 311 €",
+            "73 140 €",
+            "60 348 €",
+            "2 599 €",
+            "2025 (dernier connu)",
+            "31 225 €",
+            "12 000 €",
+            "-51 653 €",
+            "Cession du patrimoine professionnel"
+          ],
+          [
+            "2037",
+            "68 321 €",
+            "74 602 €",
+            "61 253 €",
+            "2 744 €",
+            "2025 (dernier connu)",
+            "31 225 €",
+            "12 000 €",
+            "-52 251 €",
+            ""
+          ],
+          [
+            "2038",
+            "69 346 €",
+            "76 095 €",
+            "62 172 €",
+            "2 890 €",
+            "2025 (dernier connu)",
+            "31 225 €",
+            "12 000 €",
+            "-52 864 €",
+            ""
+          ],
+          [
+            "2039",
+            "70 386 €",
+            "77 616 €",
+            "63 105 €",
+            "3 040 €",
+            "2025 (dernier connu)",
+            "10 347 €",
+            "12 000 €",
+            "-32 617 €",
+            ""
+          ],
+          [
+            "2040",
+            "71 442 €",
+            "79 169 €",
+            "64 051 €",
+            "3 191 €",
+            "2025 (dernier connu)",
+            "10 347 €",
+            "12 000 €",
+            "-33 265 €",
+            ""
+          ],
+          [
+            "2041",
+            "72 513 €",
+            "80 752 €",
+            "65 012 €",
+            "3 323 €",
+            "2025 (dernier connu)",
+            "10 347 €",
+            "12 000 €",
+            "-33 909 €",
+            ""
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "Patrimoine net et capital restant dû",
+        "nature": "aire",
+        "abscisses": [
+          "2026",
+          "2027",
+          "2028",
+          "2029",
+          "2030",
+          "2031",
+          "2032",
+          "2033",
+          "2034",
+          "2035",
+          "2036",
+          "2037",
+          "2038",
+          "2039",
+          "2040",
+          "2041"
+        ],
+        "series": [
+          {
+            "libelle": "Patrimoine net",
+            "valeurs": [
+              880000.0,
+              941991.36,
+              1005489.31,
+              1067675.52,
+              1182246.58,
+              1218053.08,
+              1285577.93,
+              1354861.83,
+              1425898.56,
+              1500926.09,
+              1561599.38,
+              1581183.87,
+              1601165.68,
+              1622036.42,
+              1643273.51,
+              1664910.94
+            ]
+          },
+          {
+            "libelle": "Capital restant dû",
+            "valeurs": [
+              310000.0,
+              293425.45,
+              276550.09,
+              404038.89,
+              381031.8,
+              357516.81,
+              333481.57,
+              308913.42,
+              193799.35,
+              168125.99,
+              141879.61,
+              115046.13,
+              87611.06,
+              80126.91,
+              72384.29,
+              64374.28
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Valeurs au 31 décembre de chaque année, sous les hypothèses retenues.",
+        "repere": null,
+        "repere_libelle": ""
+      },
+      {
+        "titre": "Composition du patrimoine au 31 décembre",
+        "nature": "colonnes_empilees",
+        "abscisses": [
+          "2026",
+          "2027",
+          "2028",
+          "2029",
+          "2030",
+          "2031",
+          "2032",
+          "2033",
+          "2034",
+          "2035",
+          "2036",
+          "2037",
+          "2038",
+          "2039",
+          "2040",
+          "2041"
+        ],
+        "series": [
+          {
+            "libelle": "Immobilier",
+            "valeurs": [
+              650000.0,
+              659750.0,
+              669646.25,
+              882690.94,
+              895931.31,
+              909370.28,
+              923010.83,
+              936855.99,
+              950908.83,
+              965172.47,
+              979650.05,
+              994344.8,
+              1009259.98,
+              1024398.88,
+              1039764.86,
+              1055361.33
+            ]
+          },
+          {
+            "libelle": "Financier",
+            "valeurs": [
+              180000.0,
+              198526.3,
+              217701.03,
+              237546.87,
+              258087.31,
+              279346.67,
+              301350.11,
+              324123.67,
+              347694.3,
+              372089.91,
+              397339.36,
+              423472.54,
+              450520.39,
+              478514.9,
+              507489.23,
+              537477.66
+            ]
+          },
+          {
+            "libelle": "Professionnel",
+            "valeurs": [
+              300000.0,
+              306000.0,
+              312120.0,
+              318362.4,
+              324729.65,
+              331224.24,
+              337848.73,
+              344605.7,
+              351497.81,
+              358527.77,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "libelle": "Autres actifs",
+            "valeurs": [
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0,
+              20000.0
+            ]
+          },
+          {
+            "libelle": "Trésorerie",
+            "valeurs": [
+              40000.0,
+              51140.51,
+              62572.12,
+              13114.2,
+              64530.12,
+              35628.7,
+              36849.83,
+              38189.89,
+              -50403.04,
+              -46738.07,
+              306489.58,
+              258412.66,
+              208996.38,
+              179249.54,
+              148403.71,
+              116446.23
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "",
+        "repere": null,
+        "repere_libelle": ""
+      },
+      {
+        "titre": "Impôt sur le revenu recalculé, par année",
+        "nature": "colonnes",
+        "abscisses": [
+          "2027",
+          "2028",
+          "2029",
+          "2030",
+          "2031",
+          "2032",
+          "2033",
+          "2034",
+          "2035",
+          "2036",
+          "2037",
+          "2038",
+          "2039",
+          "2040",
+          "2041"
+        ],
+        "series": [
+          {
+            "libelle": "Impôt sur le revenu",
+            "valeurs": [
+              14566.0,
+              15046.0,
+              15533.0,
+              16027.0,
+              16528.0,
+              17037.0,
+              17554.0,
+              18078.0,
+              18611.0,
+              2599.0,
+              2744.0,
+              2890.0,
+              3040.0,
+              3191.0,
+              3323.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Impôt de chaque année au barème de son millésime, ou au dernier barème connu (colonne « Barème » du budget).",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

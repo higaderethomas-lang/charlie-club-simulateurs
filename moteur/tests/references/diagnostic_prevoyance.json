@@ -1,0 +1,400 @@
+{
+  "parametres": {
+    "statut": "salarie",
+    "cause_arret": "maladie",
+    "annee_naissance": 1982,
+    "anciennete_ans": 8,
+    "revenu_net_annuel": 45000,
+    "revenu_brut_annuel": 58000,
+    "revenu_moyen_invalidite": 50000,
+    "situation_couple": "marie",
+    "revenu_net_conjoint": 28000,
+    "annee_naissance_conjoint": 1984,
+    "enfants_a_charge": 2,
+    "age_plus_jeune_enfant": 6,
+    "age_aine_enfant": 11,
+    "capital_restant_du": 190000,
+    "capital_assure_deces": 150000,
+    "capital_deces_contrats": 80000,
+    "ij_contrats_jour": 30,
+    "franchise_contrats_jours": 30,
+    "rente_invalidite_contrats": 9000,
+    "collectif_assiette": "TA+TB",
+    "collectif_capital_deces_pct": 200,
+    "collectif_ij_pct": 80,
+    "collectif_ij_franchise_jours": 90,
+    "collectif_invalidite_cat2_pct": 80,
+    "collectif_rente_education_pct": 10,
+    "besoin_arret_mensuel": 3600,
+    "assurance_vie": 40000,
+    "trimestres_acquis": 78,
+    "points_retraite_complementaire": 3000,
+    "revenu_fiscal_reference": 66000,
+    "nombre_parts": 3,
+    "domicile": "metropole",
+    "taux_maintien_pct": 100,
+    "age_fin_etudes": 24
+  },
+  "attendu": {
+    "calculateur": "diagnostic_prevoyance",
+    "kpis": [
+      {
+        "libelle": "Revenu net à maintenir par mois",
+        "valeur": "3 600 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Arrêt de travail : manque par mois au 4e mois",
+        "valeur": "couvert",
+        "sens": -1
+      },
+      {
+        "libelle": "Invalidité totale : revenu net par mois",
+        "valeur": "4 434 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Capitaux versés au décès",
+        "valeur": "200 009 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Décès : capital à couvrir",
+        "valeur": "110 072 € à couvrir",
+        "sens": -1
+      }
+    ],
+    "lecture": [
+      "Statut : salarié du privé (régime général). Droits au barème 2026.",
+      "Arrêt de travail : le revenu à maintenir de 3 600 € par mois est couvert au quatrième mois d'arrêt ; le manque se concentre sur les premiers jours.",
+      "Sur trois ans d'arrêt, le revenu manquant cumulé atteint 1 230 €.",
+      "Invalidité totale : le revenu à maintenir est couvert.",
+      "Décès : un besoin en capital de 310 081 €, face à 200 009 € de capitaux versés ; écart : 110 072 € à couvrir."
+    ],
+    "hypotheses": [
+      "Revenu à maintenir : 100 % du revenu net d'activité, frais professionnels fixes en sus s'ils sont indiqués.",
+      "Indemnités journalières nettes de CSG et de CRDS (6,7 %) ; un mois compte 30,4 jours (365/12) ; montants en euros de l'année, sans revalorisation.",
+      "Pension d'invalidité nette de CSG, CRDS et Casa au taux du revenu fiscal de référence (taux normal s'il n'est pas connu : le net est alors un minimum) ; servie jusqu'à l'âge légal de la retraite.",
+      "Indemnités des contrats versées après leur franchise jusqu'au 1 095e jour, ou jusqu'au dernier jour indemnisé saisi.",
+      "Le maintien de salaire, exprimé sur le salaire brut, est rapporté au salaire net au même pourcentage.",
+      "Revenu à maintenir en arrêt de travail : 3 600 € par mois (fixé par le conseiller).",
+      "Contrat collectif : garanties en pourcentage du salaire brut de 58 000 € par an pris sur les tranches A et B du plafond de la sécurité sociale, soit 58 000 € ; indemnités et rentes garanties sécurité sociale comprise.",
+      "Réversion du régime de base : 54 % de la pension acquise au décès (78 trimestres, au taux plein, salaire annuel moyen de 48 060 €), servie au conjoint marié à partir de 55 ans, écrêtée par le plafond de ressources (revenu du conjoint pris pour ses ressources).",
+      "Réversion Agirc-Arrco : 60 % des points acquis au décès (3 000 points à 1,4587 €), au conjoint marié dès 55 ans, ou sans condition d'âge avec deux enfants à charge.",
+      "Rente éducation du contrat collectif : 5 800 € par an et par enfant, jusqu'à 18 ans (26 en cas d'études), l'âge de la garantie type quand le contrat ne le dit pas.",
+      "Maintien du niveau de vie des survivants jusqu'aux 24 ans du plus jeune enfant, soit 18 ans.",
+      "Niveau de vie des survivants : revenu du foyer divisé par ses unités de consommation (2,1 avant, 1,6 après le décès, échelle de l'Insee), maintenu à 100 %.",
+      "Les contrats d'assurance-vie (épargne transmise aux bénéficiaires désignés) ne sont pas comptés dans la couverture : ils restent disponibles au décès, en sus.",
+      "Indemnités journalières de la sécurité sociale : 42,97 € brut par jour (40,09 € net), du 4e au 363e jour ; le salaire retenu est plafonné à 1,4 Smic.",
+      "Maintien de salaire par l'employeur (ancienneté de 8 ans) : 90 % pendant 40 jours puis 66,66 % pendant 40 jours, à partir du 8e jour, indemnités journalières comprises. Une convention collective peut faire mieux.",
+      "Arrêts de travail prescrits pour 31 jours au plus, prolongés par 62 jours au plus, depuis le 1er septembre 2026 (loi n° 2025-1403, art. 81) : la durée d'indemnisation n'est pas changée.",
+      "Invalidité de 2e catégorie (incapacité d'exercer toute activité) : 50 % du salaire annuel moyen ; 1re catégorie (activité réduite possible) : 30 %. La 3e catégorie ajoute 1 298 € par mois pour l'assistance d'une tierce personne.",
+      "Fiscalité : indemnités journalières et pensions d'invalidité imposables (sauf affection de longue durée ; accident du travail : indemnités imposables pour moitié, rentes exonérées) ; capital décès de la sécurité sociale exonéré ; prestations d'un contrat facultatif exonérées, d'un contrat collectif obligatoire ou « Madelin » imposables (art. 80 quinquies, 154 bis et 158 du code général des impôts).",
+      "Mayotte : Smic et règles d'arrêt propres, non distingués.",
+      "Garanties de la convention collective et du contrat collectif de l'entreprise : à saisir comme contrats en place, elles ne se devinent pas.",
+      "Sources : Art. L321-1, L323-1, R323-1 et R323-4 du code de la sécurité sociale ; décret du 20 février 2025 (plafond de 1,4 Smic depuis le 1er avril 2025) ; service-public F3053 ; CSG de 6,2 % et CRDS de 0,5 % sur les indemnités journalières (art. L136-8 CSS ; ameli.fr) ; Décret n° 2025-1228 du 17 décembre 2025 ; arrêté du 22 mai 2026 (Smic au 1er juin 2026) ; décret n° 2026-1082 du 25 novembre 2026 (Smic au 1er décembre 2026) ; Art. L1226-1 et D1226-1 à D1226-8 du code du travail (service-public F3053) ; Art. L341-1 à L341-6 et R341-4 à R341-7 du code de la sécurité sociale ; montants au 1er avril 2026 (ameli.fr, service-public F672) ; Capital décès forfaitaire, art. L361-1 et D361-1 du code de la sécurité sociale (4 009 € depuis le 1er avril 2026 ; service-public F3005) ; Allocation veuvage, art. L356-1 à L356-5 et D356-1 à D356-13 du code de la sécurité sociale (service-public F744) ; Échelle d'équivalence de l'Insee (unités de consommation, OCDE modifiée). Relu le 2026-10-08."
+    ],
+    "tableau": {
+      "titre": "L'arrêt de travail, période par période (net par mois)",
+      "colonnes": [
+        "Période",
+        "Régime obligatoire",
+        "Employeur",
+        "Contrats collectifs",
+        "Contrats individuels",
+        "Total",
+        "Revenu à maintenir",
+        "Écart"
+      ],
+      "lignes": [
+        [
+          "Du 1er au 3e jour",
+          "0 €",
+          "-",
+          "-",
+          "-",
+          "0 €",
+          "3 600 €",
+          "3 600 €"
+        ],
+        [
+          "Du 4e au 7e jour",
+          "1 219 €",
+          "-",
+          "-",
+          "-",
+          "1 219 €",
+          "3 600 €",
+          "2 381 €"
+        ],
+        [
+          "Du 8e au 30e jour",
+          "1 219 €",
+          "2 156 €",
+          "-",
+          "-",
+          "3 375 €",
+          "3 600 €",
+          "225 €"
+        ],
+        [
+          "Du 31e au 47e jour",
+          "1 219 €",
+          "2 156 €",
+          "-",
+          "913 €",
+          "4 288 €",
+          "3 600 €",
+          "couvert"
+        ],
+        [
+          "Du 48e au 87e jour",
+          "1 219 €",
+          "1 281 €",
+          "-",
+          "913 €",
+          "3 412 €",
+          "3 600 €",
+          "188 €"
+        ],
+        [
+          "Du 88e au 90e jour",
+          "1 219 €",
+          "-",
+          "-",
+          "913 €",
+          "2 132 €",
+          "3 600 €",
+          "1 468 €"
+        ],
+        [
+          "Du 91e au 363e jour",
+          "1 219 €",
+          "-",
+          "2 388 €",
+          "913 €",
+          "4 520 €",
+          "3 600 €",
+          "couvert"
+        ],
+        [
+          "Du 364e au 1 095e jour",
+          "0 €",
+          "-",
+          "3 607 €",
+          "913 €",
+          "4 520 €",
+          "3 600 €",
+          "couvert"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "L'invalidité (incapacité d'exercer toute activité)",
+        "colonnes": [
+          "Ligne",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Pension d'invalidité totale, brute par mois",
+            "2 003 €"
+          ],
+          [
+            "Pension d'invalidité partielle, brute par mois",
+            "1 202 €"
+          ],
+          [
+            "Pension d'invalidité totale, nette par mois",
+            "1 820 €"
+          ],
+          [
+            "Rente des contrats, par mois",
+            "2 614 €"
+          ],
+          [
+            "Revenu à maintenir, par mois",
+            "3 750 €"
+          ],
+          [
+            "Écart par mois",
+            "couvert"
+          ]
+        ]
+      },
+      {
+        "titre": "L'invalidité, niveau par niveau (par mois)",
+        "colonnes": [
+          "Niveau",
+          "Régimes obligatoires (net)",
+          "Contrats collectifs",
+          "Contrats individuels",
+          "Total",
+          "Écart"
+        ],
+        "lignes": [
+          [
+            "invalidité supérieure à 66 %",
+            "1 092 €",
+            "-",
+            "-",
+            "1 092 €",
+            "2 658 €"
+          ],
+          [
+            "invalidité égale à 100 %",
+            "1 820 €",
+            "1 864 €",
+            "750 €",
+            "4 434 €",
+            "couvert"
+          ],
+          [
+            "En cas de perte totale et irréversible d'autonomie",
+            "3 119 €",
+            "566 €",
+            "750 €",
+            "4 434 €",
+            "couvert"
+          ]
+        ]
+      },
+      {
+        "titre": "Le décès : besoins et capitaux",
+        "colonnes": [
+          "Ligne",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Crédits restant à rembourser par le foyer",
+            "40 000 €"
+          ],
+          [
+            "Revenus manquants aux survivants sur 18 ans, rentes déduites",
+            "270 081 €"
+          ],
+          [
+            "Besoin en capital",
+            "310 081 €"
+          ],
+          [
+            "Capital décès de la sécurité sociale",
+            "4 009 €"
+          ],
+          [
+            "Capitaux décès des contrats collectifs",
+            "116 000 €"
+          ],
+          [
+            "Capitaux décès des contrats en place",
+            "80 000 €"
+          ],
+          [
+            "Capitaux versés au décès",
+            "200 009 €"
+          ],
+          [
+            "Écart",
+            "110 072 € à couvrir"
+          ]
+        ]
+      },
+      {
+        "titre": "Les rentes des survivants, cumulées sur 18 ans (déjà déduites des revenus manquants)",
+        "colonnes": [
+          "Rente",
+          "Total sur la durée"
+        ],
+        "lignes": [
+          [
+            "Réversion Agirc-Arrco",
+            "47 262 €"
+          ],
+          [
+            "Rentes éducation des contrats collectifs",
+            "179 800 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "Le revenu pendant un arrêt de travail (net par mois)",
+        "nature": "colonnes_empilees",
+        "abscisses": [
+          "Du 1er au 3e jour",
+          "Du 4e au 7e jour",
+          "Du 8e au 30e jour",
+          "Du 31e au 47e jour",
+          "Du 48e au 87e jour",
+          "Du 88e au 90e jour",
+          "Du 91e au 363e jour",
+          "Du 364e au 1 095e jour"
+        ],
+        "series": [
+          {
+            "libelle": "Régime obligatoire",
+            "valeurs": [
+              0.0,
+              1219.4,
+              1219.4,
+              1219.4,
+              1219.4,
+              1219.4,
+              1219.4,
+              0.0
+            ]
+          },
+          {
+            "libelle": "Employeur",
+            "valeurs": [
+              0.0,
+              0.0,
+              2155.63,
+              2155.63,
+              1280.54,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "libelle": "Contrats collectifs",
+            "valeurs": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2388.01,
+              3607.42
+            ]
+          },
+          {
+            "libelle": "Contrats",
+            "valeurs": [
+              0.0,
+              0.0,
+              0.0,
+              912.5,
+              912.5,
+              912.5,
+              912.5,
+              912.5
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "",
+        "repere": 3600.0,
+        "repere_libelle": "Revenu à maintenir"
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

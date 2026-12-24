@@ -1,0 +1,132 @@
+{
+  "parametres": {
+    "montant": 20000,
+    "nature": "dividendes",
+    "revenu_imposable": 30000,
+    "situation": "couple",
+    "enfants": 2,
+    "domicile": "guadeloupe_martinique_reunion",
+    "annee_revenus": 2026
+  },
+  "attendu": {
+    "calculateur": "flat_tax_vs_bareme",
+    "kpis": [
+      {
+        "libelle": "Prélèvement forfaitaire unique (PFU)",
+        "valeur": "6 280 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Option barème",
+        "valeur": "3 720 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Écart",
+        "valeur": "2 560 €",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "L'option barème est la meilleure option : 6 280 € au PFU contre 3 720 € à l'option barème, soit 2 560 € d'écart.",
+      "À l'option barème, le revenu s'ajoute au foyer (tranche marginale 11 %) ; l'impôt est recalculé en entier, pas estimé par la tranche marginale seule.",
+      "Les prélèvements sociaux (18,6 %, soit 3 720 €) sont identiques dans les deux options : ils ne départagent pas.",
+      "À l'option barème, 1 360 € de CSG (6,8 points) se déduisent du revenu de l'année : l'impôt au barème en tient compte."
+    ],
+    "hypotheses": [
+      "Barème des revenus 2025 appliqué, celui de 2026 n'est pas voté (le projet de loi de finances pour 2027 propose +2,1 %) ; prélèvements sociaux des revenus 2026.",
+      "L'option barème est globale : elle emporte tous les revenus mobiliers du foyer de l'année ; la comparaison suppose que ce revenu est le seul.",
+      "Prélèvements sociaux prélevés à la source par l'établissement payeur : la CSG déductible de l'option se déduit l'année même.",
+      "Abattements de durée sur titres acquis avant 2018 non appliqués."
+    ],
+    "tableau": {
+      "titre": "Les deux options, poste par poste",
+      "colonnes": [
+        "Poste",
+        "PFU",
+        "Option barème"
+      ],
+      "lignes": [
+        [
+          "Revenu perçu",
+          "20 000 €",
+          "20 000 €"
+        ],
+        [
+          "Abattement de 40 % des dividendes (option barème seulement)",
+          "-",
+          "-8 000 €"
+        ],
+        [
+          "CSG déductible de l'année (6,8 points, option barème seulement)",
+          "-",
+          "-1 360 €"
+        ],
+        [
+          "Revenu imposé",
+          "20 000 €",
+          "10 640 €"
+        ],
+        [
+          "Taux d'impôt sur le revenu",
+          "12,8 %",
+          "barème du foyer (tranche de 11 %)"
+        ],
+        [
+          "Impôt sur le revenu",
+          "2 560 €",
+          "0 €"
+        ],
+        [
+          "Prélèvements sociaux (18,6 %)",
+          "3 720 €",
+          "3 720 €"
+        ],
+        [
+          "Total prélevé",
+          "6 280 €",
+          "3 720 €"
+        ],
+        [
+          "Net perçu",
+          "13 720 €",
+          "16 280 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [
+      {
+        "titre": "Ce que prélève chaque option",
+        "nature": "colonnes_empilees",
+        "abscisses": [
+          "PFU",
+          "Option barème"
+        ],
+        "series": [
+          {
+            "libelle": "Impôt sur le revenu",
+            "valeurs": [
+              2560.0,
+              0.0
+            ]
+          },
+          {
+            "libelle": "Prélèvements sociaux",
+            "valeurs": [
+              3720.0,
+              3720.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "6 280 € au PFU, 3 720 € à l'option barème.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

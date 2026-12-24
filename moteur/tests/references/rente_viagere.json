@@ -1,0 +1,268 @@
+{
+  "parametres": {
+    "sens": "rente_du_capital",
+    "capital": 300000,
+    "taux_conversion_pct": 4,
+    "age_entree_jouissance": 66,
+    "revenu_imposable": 40000,
+    "situation": "couple",
+    "enfants": 0,
+    "domicile": "metropole",
+    "annee_revenus": 2025,
+    "taux_reversion_pct": 60,
+    "lien_reversataire": "conjoint",
+    "age_conjoint_entree_jouissance": 71,
+    "rente_sans_reversion": 13500,
+    "revenu_imposable_reversataire": 20000
+  },
+  "attendu": {
+    "calculateur": "rente_viagere",
+    "kpis": [
+      {
+        "libelle": "Rente nette par mois",
+        "valeur": "896 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Rente nette par an",
+        "valeur": "10 755 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Part imposable",
+        "valeur": "30 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Impôt dû à la rente",
+        "valeur": "575 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Prélèvements sociaux",
+        "valeur": "670 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Réversion nette par an",
+        "valeur": "6 452 €",
+        "sens": 1
+      }
+    ],
+    "lecture": [
+      "Une rente de 12 000 € par an : 300 000 € convertis au taux de conversion de l'assureur, 4 %.",
+      "Rente réversible au conjoint : l'âge de l'aîné des époux au premier versement, 71 ans, fixe la part imposable. 30 % de la rente est imposable, soit 3 600 € sur 12 000 € par an, pendant toute la durée de la rente.",
+      "L'impôt du foyer passe de 1 201 € à 1 776 € : la rente coûte 575 € d'impôt sur le revenu.",
+      "Prélèvements sociaux : 670 €, soit 18,6 % de la part imposable.",
+      "Il reste 10 755 € par an, 896 € par mois : 10,4 % de la rente brute part en impôt et prélèvements sociaux.",
+      "Au décès du titulaire, le conjoint marié reçoit 60 % de la rente, soit 7 200 € par an.",
+      "La réversion a un prix : la même proposition sans réversion sert 13 500 € par an, 1 500 € de plus (11,1 % de la rente sur une seule tête).",
+      "Part imposable de la réversion : 30 % (celle du titulaire, fixée par l'âge de l'aîné des époux), soit 2 160 € par an ; prélèvements sociaux 402 €.",
+      "Imposé seul, le bénéficiaire paie 346 € d'impôt de plus sur la réversion : il lui reste 6 452 € par an.",
+      "Au décès, la réversion au conjoint marié ne supporte aucun droit de succession (art. 796-0 bis du CGI)."
+    ],
+    "hypotheses": [
+      "Rente viagère à titre onéreux : constituée contre un capital (sortie en rente d'une assurance-vie, d'un contrat de capitalisation, d'un PER de versements non déduits, vente en viager). La rente d'un PER de versements déduits suit le régime des pensions.",
+      "La rente est celle du contrat ou de la proposition de l'assureur, ou le produit du capital par le taux de conversion de l'assureur : aucune table de mortalité, aucun taux technique, aucun frais n'est supposé.",
+      "Part imposable fixée par l'âge au premier versement (art. 158, 6 du CGI, version en vigueur au 01/07/2026).",
+      "Impôt refait sur le foyer entier avec et sans la part imposable (barème, quotient familial, décote, réfaction outre-mer), avant réductions et crédits d'impôt.",
+      "Le revenu du foyer s'entend hors de cette rente.",
+      "Prélèvements sociaux sur la même part imposable, au taux des revenus du patrimoine des revenus 2025 (18,6 %).",
+      "Une année de rente, sans revalorisation : l'impôt des années suivantes suit les barèmes de ces années-là.",
+      "Rente réversible : son montant, et celui de la même rente sans réversion, sont ceux de l'assureur ; aucune table de mortalité n'est supposée.",
+      "Âge qui fixe la part imposable (BOI-RSA-PENS-30-20-20260521, § 70) : entre époux, celui de l'aîné à l'entrée en jouissance, pour toute la vie de la rente, ou l'âge du survivant au premier versement de la réversion s'il est plus favorable ; pour tout autre bénéficiaire, Pacs compris, son âge au premier versement de la réversion.",
+      "Le bénéficiaire de la réversion est imposé seul, sur une part, aux barème et millésime du calcul ; des enfants à charge le réduiraient.",
+      "Civil (art. 1973 du code civil) : entre époux, la réversion est présumée consentie à titre gratuit, sauf volonté contraire ; à titre onéreux, le survivant doit à la communauté ou à la succession une récompense égale à la valeur de la réversion."
+    ],
+    "tableau": {
+      "titre": "De la rente brute à la rente nette",
+      "colonnes": [
+        "Ligne",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Capital converti en rente",
+          "300 000 €"
+        ],
+        [
+          "Taux de conversion de l'assureur",
+          "4 %"
+        ],
+        [
+          "Rente annuelle brute",
+          "12 000 €"
+        ],
+        [
+          "Âge au premier versement",
+          "66 ans"
+        ],
+        [
+          "Âge retenu (aîné des époux)",
+          "71 ans"
+        ],
+        [
+          "Part imposable (art. 158, 6 du CGI)",
+          "30 %"
+        ],
+        [
+          "Montant imposable de la rente",
+          "3 600 €"
+        ],
+        [
+          "Impôt du foyer sans la rente",
+          "1 201 €"
+        ],
+        [
+          "Impôt du foyer avec la rente",
+          "1 776 €"
+        ],
+        [
+          "Impôt sur le revenu dû à la rente",
+          "575 €"
+        ],
+        [
+          "Prélèvements sociaux (18,6 %)",
+          "670 €"
+        ],
+        [
+          "Rente annuelle nette",
+          "10 755 €"
+        ],
+        [
+          "Rente mensuelle nette",
+          "896 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "La réversion",
+        "colonnes": [
+          "Ligne",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Bénéficiaire",
+            "Conjoint marié"
+          ],
+          [
+            "Taux de réversion",
+            "60 %"
+          ],
+          [
+            "Rente de réversion brute (par an)",
+            "7 200 €"
+          ],
+          [
+            "Rente sans réversion (même proposition)",
+            "13 500 €"
+          ],
+          [
+            "Coût annuel de la réversion",
+            "1 500 €"
+          ],
+          [
+            "Part imposable de la réversion",
+            "30 %"
+          ],
+          [
+            "Montant imposable",
+            "2 160 €"
+          ],
+          [
+            "Prélèvements sociaux",
+            "402 €"
+          ],
+          [
+            "Impôt dû à la réversion (bénéficiaire seul)",
+            "346 €"
+          ],
+          [
+            "Réversion nette par an",
+            "6 452 €"
+          ],
+          [
+            "Droits de succession",
+            "aucun (art. 796-0 bis du CGI)"
+          ]
+        ]
+      },
+      {
+        "titre": "Part imposable selon l'âge au premier versement",
+        "colonnes": [
+          "Âge au premier versement",
+          "Part imposable"
+        ],
+        "lignes": [
+          [
+            "Moins de 50 ans",
+            "70 %"
+          ],
+          [
+            "De 50 à 59 ans",
+            "50 %"
+          ],
+          [
+            "De 60 à 69 ans",
+            "40 %"
+          ],
+          [
+            "70 ans et plus (cette rente)",
+            "30 %"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "L'impôt du foyer, sans et avec la rente",
+        "nature": "colonnes",
+        "abscisses": [
+          "Sans la rente",
+          "Avec la rente"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              1201.0,
+              1776.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "L'écart entre les deux colonnes est l'impôt dû à la rente : 575 €.",
+        "repere": null,
+        "repere_libelle": ""
+      },
+      {
+        "titre": "Ce que devient la rente brute, par an",
+        "nature": "barres",
+        "abscisses": [
+          "Rente nette",
+          "Prélèvements sociaux",
+          "Impôt sur le revenu"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              10755.0,
+              670.0,
+              575.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

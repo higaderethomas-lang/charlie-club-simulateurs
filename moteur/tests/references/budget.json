@@ -1,0 +1,329 @@
+{
+  "parametres": {
+    "salaires": 6200,
+    "revenus_fonciers": 800,
+    "prestations_sociales": 140,
+    "impot_revenu": 620,
+    "taxe_fonciere": 120,
+    "credit_residence_principale": 1450,
+    "energie": 180,
+    "eau": 40,
+    "assurance_habitation": 35,
+    "alimentation": 900,
+    "telecoms": 80,
+    "sante": 60,
+    "scolarite_garde": 250,
+    "loisirs": 200,
+    "vacances": 250,
+    "credit_vehicule": 290,
+    "assurance_auto": 75,
+    "carburant": 160,
+    "credit_immobilier_locatif": 640,
+    "epargne_livrets": 200,
+    "epargne_assurance_vie": 300,
+    "personnes_foyer": 4,
+    "epargne_disponible": 25000,
+    "revenu_annuel_foyer": 84000
+  },
+  "attendu": {
+    "calculateur": "budget",
+    "kpis": [
+      {
+        "libelle": "Reste à vivre",
+        "valeur": "3 300 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Capacité d'épargne",
+        "valeur": "1 790 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Capacité d'épargne, part des revenus",
+        "valeur": "25,1 %",
+        "sens": 1
+      },
+      {
+        "libelle": "Taux d'épargne programmée",
+        "valeur": "7 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Taux d'endettement",
+        "valeur": "34 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Reste à vivre par personne",
+        "valeur": "825 €",
+        "sens": 1
+      }
+    ],
+    "lecture": [
+      "Sur 7 140 € de revenus mensuels, 3 840 € partent en dépenses contraintes (impôts, logement, assurances, crédits) : il reste 3 300 € pour vivre et épargner.",
+      "Une fois la vie courante payée (1 510 €), le foyer dégage 1 790 € par mois, soit 25,1 % de ses revenus et 21 480 € par an.",
+      "Il épargne déjà 500 € par mois (7 % des revenus) : 1 290 € restent disponibles chaque mois sans affectation.",
+      "Les remboursements de crédit pèsent 34 % du revenu annuel du foyer (84 000 €), sous le repère de 35 %.",
+      "L'épargne disponible (25 000 €) représente 3,5 mois de revenus, dans le repère de deux à six mois."
+    ],
+    "hypotheses": [
+      "Montants mensuels déclarés ; une dépense annuelle se divise par douze.",
+      "Revenus encaissés : les postes déclarés, avant impôt (salaires nets, pensions, loyers encaissés). Ce n'est pas le revenu brut global de l'avis d'imposition, qui retient les salaires après l'abattement de 10 % et les revenus fonciers nets de charges.",
+      "Dépenses contraintes : impôts, logement, énergie, assurances, abonnements, crédits, pensions versées, scolarité.",
+      "Reste à vivre : revenus moins dépenses contraintes. Capacité d'épargne : revenus moins toutes les dépenses.",
+      "Taux d'endettement : remboursements de crédit, assurance comprise, rapportés au revenu annuel du foyer (84 000 €), comme au bilan patrimonial.",
+      "Références : aucun barème fiscal ou social, calcul sur les montants et les taux saisis."
+    ],
+    "tableau": {
+      "titre": "Budget mensuel",
+      "colonnes": [
+        "Bloc",
+        "Par mois",
+        "Par an",
+        "Part des revenus"
+      ],
+      "lignes": [
+        [
+          "Revenus encaissés",
+          "7 140 €",
+          "85 680 €",
+          "100 %"
+        ],
+        [
+          "Fiscalité et logement",
+          "2 445 €",
+          "29 340 €",
+          "34,2 %"
+        ],
+        [
+          "Vie courante et famille",
+          "1 740 €",
+          "20 880 €",
+          "24,4 %"
+        ],
+        [
+          "Véhicules, crédits et engagements",
+          "1 165 €",
+          "13 980 €",
+          "16,3 %"
+        ],
+        [
+          "Épargne et projets",
+          "500 €",
+          "6 000 €",
+          "7 %"
+        ],
+        [
+          "Reste à vivre",
+          "3 300 €",
+          "39 600 €",
+          ""
+        ],
+        [
+          "Capacité d'épargne",
+          "1 790 €",
+          "21 480 €",
+          ""
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "Détail des postes",
+        "colonnes": [
+          "Bloc",
+          "Poste",
+          "Par mois"
+        ],
+        "lignes": [
+          [
+            "Revenus encaissés",
+            "Salaires et traitements nets",
+            "6 200 €"
+          ],
+          [
+            "Revenus encaissés",
+            "Loyers encaissés (revenus fonciers)",
+            "800 €"
+          ],
+          [
+            "Revenus encaissés",
+            "Allocations et prestations sociales",
+            "140 €"
+          ],
+          [
+            "Fiscalité et logement",
+            "Impôt sur le revenu",
+            "620 €"
+          ],
+          [
+            "Fiscalité et logement",
+            "Taxes foncières",
+            "120 €"
+          ],
+          [
+            "Fiscalité et logement",
+            "Crédit de la résidence principale",
+            "1 450 €"
+          ],
+          [
+            "Fiscalité et logement",
+            "Électricité, gaz",
+            "180 €"
+          ],
+          [
+            "Fiscalité et logement",
+            "Eau",
+            "40 €"
+          ],
+          [
+            "Fiscalité et logement",
+            "Assurance habitation",
+            "35 €"
+          ],
+          [
+            "Vie courante et famille",
+            "Alimentation et produits courants",
+            "900 €"
+          ],
+          [
+            "Vie courante et famille",
+            "Téléphonie et Internet",
+            "80 €"
+          ],
+          [
+            "Vie courante et famille",
+            "Complémentaire santé et dépenses médicales",
+            "60 €"
+          ],
+          [
+            "Vie courante et famille",
+            "Scolarité, garde d'enfants, études",
+            "250 €"
+          ],
+          [
+            "Vie courante et famille",
+            "Sports, loisirs et sorties",
+            "200 €"
+          ],
+          [
+            "Vie courante et famille",
+            "Vacances et voyages",
+            "250 €"
+          ],
+          [
+            "Véhicules, crédits et engagements",
+            "Crédits ou locations de véhicules",
+            "290 €"
+          ],
+          [
+            "Véhicules, crédits et engagements",
+            "Assurances automobiles",
+            "75 €"
+          ],
+          [
+            "Véhicules, crédits et engagements",
+            "Carburant, recharge",
+            "160 €"
+          ],
+          [
+            "Véhicules, crédits et engagements",
+            "Crédits immobiliers locatifs ou de résidence secondaire",
+            "640 €"
+          ],
+          [
+            "Épargne et projets",
+            "Versements sur livrets et placements",
+            "200 €"
+          ],
+          [
+            "Épargne et projets",
+            "Assurance-vie, contrat de capitalisation",
+            "300 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "Revenus, dépenses et capacité d'épargne, par mois",
+        "nature": "colonnes",
+        "abscisses": [
+          "Revenus",
+          "Dépenses contraintes",
+          "Autres dépenses",
+          "Capacité d'épargne",
+          "Épargne déjà programmée"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              7140.0,
+              3840.0,
+              1510.0,
+              1790.0,
+              500.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "",
+        "repere": null,
+        "repere_libelle": ""
+      },
+      {
+        "titre": "Dépenses du mois, poste par poste",
+        "nature": "barres",
+        "abscisses": [
+          "Crédit de la résidence principale",
+          "Alimentation et produits courants",
+          "Crédits immobiliers locatifs ou de résidence secondaire",
+          "Impôt sur le revenu",
+          "Crédits ou locations de véhicules",
+          "Scolarité, garde d'enfants, études",
+          "Vacances et voyages",
+          "Sports, loisirs et sorties",
+          "Électricité, gaz",
+          "Carburant, recharge",
+          "Taxes foncières",
+          "Téléphonie et Internet",
+          "Assurances automobiles",
+          "Complémentaire santé et dépenses médicales",
+          "Eau",
+          "Assurance habitation"
+        ],
+        "series": [
+          {
+            "libelle": "Par mois",
+            "valeurs": [
+              1450.0,
+              900.0,
+              640.0,
+              620.0,
+              290.0,
+              250.0,
+              250.0,
+              200.0,
+              180.0,
+              160.0,
+              120.0,
+              80.0,
+              75.0,
+              60.0,
+              40.0,
+              35.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

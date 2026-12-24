@@ -1,0 +1,108 @@
+{
+  "parametres": {
+    "prix": 320000,
+    "type_bien": "ancien",
+    "departement": 972,
+    "premiere_propriete": true,
+    "avec_formalites": true,
+    "formalites_et_debours": 1400
+  },
+  "attendu": {
+    "calculateur": "frais_notaire",
+    "kpis": [
+      {
+        "libelle": "Frais d'acquisition",
+        "valeur": "24 276 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Part du prix",
+        "valeur": "7,59 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Droits de mutation",
+        "valeur": "18 581 €",
+        "sens": -1
+      }
+    ],
+    "lecture": [
+      "Pour 320 000 € dans l'ancien (Martinique), les frais ressortent à 24 276 €, soit 7,59 % du prix.",
+      "Le détail : 18 581 € de droits de mutation (taux départemental 4,5 %, première propriété), 3 975 € d'émoluments du notaire (barème tarifé, majoré de 24 % outre-mer), 1 400 € de formalités et débours et 320 € de contribution de sécurité immobilière.",
+      "L'essentiel de ces frais est de l'impôt (18 901 €), pas la rémunération du notaire."
+    ],
+    "hypotheses": [
+      "Taux du département lu au tableau DGFiP des taux au 1er juin 2026.",
+      "La faculté de porter le droit départemental à 5 % (loi de finances 2025, jusqu'au 31/03/2028) ne s'applique pas à une première propriété destinée à la résidence principale : elle garde le taux de l'art. 1594 D (4,50 % en général).",
+      "Hors frais de garantie et de dossier du prêt, et hors remise éventuelle du notaire sur la part du prix au-delà de 100 000 €."
+    ],
+    "tableau": {
+      "titre": "Les frais, composante par composante",
+      "colonnes": [
+        "Composante",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Droits de mutation (taux départemental 4,5 %, première propriété)",
+          "18 581 €"
+        ],
+        [
+          "Émoluments du notaire, hors taxe",
+          "3 663 €"
+        ],
+        [
+          "TVA sur les émoluments (8,5 %)",
+          "312 €"
+        ],
+        [
+          "Formalités et débours",
+          "1 400 €"
+        ],
+        [
+          "Contribution de sécurité immobilière",
+          "320 €"
+        ],
+        [
+          "Frais d'acquisition",
+          "24 276 €"
+        ],
+        [
+          "Part du prix",
+          "7,59 %"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [
+      {
+        "titre": "Les frais d'acquisition, composante par composante",
+        "nature": "barres",
+        "abscisses": [
+          "Droits de mutation",
+          "Émoluments du notaire",
+          "Formalités et débours",
+          "Contribution de sécurité immobilière"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              18581.0,
+              3975.0,
+              1400.0,
+              320.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Émoluments du notaire toutes taxes comprises.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

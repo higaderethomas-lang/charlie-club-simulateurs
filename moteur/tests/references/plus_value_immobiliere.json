@@ -1,0 +1,143 @@
+{
+  "parametres": {
+    "prix_achat": 180000,
+    "prix_vente": 390000,
+    "duree_detention_ans": 12,
+    "annee_cession": 2026,
+    "forfait_frais_acquisition": false,
+    "forfait_travaux": false,
+    "nombre_cedants": 2,
+    "frais_acquisition_reels": 14500,
+    "travaux_reels": 22000,
+    "amortissements_deduits": 18000,
+    "exoneration": "aucune"
+  },
+  "attendu": {
+    "calculateur": "plus_value_immobiliere",
+    "kpis": [
+      {
+        "libelle": "Imposition totale",
+        "valeur": "52 012 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Net vendeur",
+        "valeur": "337 988 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Plus-value brute",
+        "valeur": "191 500 €",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "La plus-value brute est de 191 500 € (prix d'acquisition corrigé : 198 500 €).",
+      "Les 18 000 € d'amortissements déduits en location meublée minorent le prix d'acquisition (cessions depuis le 15 février 2025) : la plus-value en est majorée d'autant.",
+      "Après 12 ans de détention, l'abattement atteint 42 % pour l'impôt et 11,55 % pour les prélèvements sociaux : 21 103 € d'impôt (19 %), 1 775 € de surtaxe, 29 134 € de prélèvements sociaux (17,2 %).",
+      "L'exonération d'impôt est acquise après 22 ans de détention, celle des prélèvements sociaux après 30 ans."
+    ],
+    "hypotheses": [
+      "Les exonérations (résidence principale, première cession avec remploi, cession de moins de 15 000 €, retraités à faibles ressources) relèvent d'une qualification juridique : elles ne s'appliquent que retenues au dossier.",
+      "Frais d'acquisition retenus pour leur montant réel.",
+      "Travaux retenus pour leur montant réel, hors de ceux déjà déduits des revenus.",
+      "La surtaxe sur les plus-values élevées (art. 1609 nonies G du CGI) est calculée pour un immeuble bâti : la cession d'un terrain à bâtir n'y est pas soumise.",
+      "Les forfaits se calculent sur le prix d'acquisition de l'acte, avant la minoration des amortissements : aucun texte lu ne tranche ce point. Les résidences étudiantes, seniors et les établissements médico-sociaux sont hors de la minoration (art. 150 VB, III).",
+      "Références : plus-values immobilières des particuliers (articles 150 U à 150 VH et 1609 nonies G du CGI) et prélèvements sociaux, barèmes en vigueur en 2026."
+    ],
+    "tableau": {
+      "titre": "De la plus-value à l'imposition",
+      "colonnes": [
+        "Étape",
+        "Impôt sur le revenu",
+        "Prélèvements sociaux"
+      ],
+      "lignes": [
+        [
+          "Prix de cession",
+          "390 000 €",
+          "390 000 €"
+        ],
+        [
+          "Prix d'acquisition",
+          "-180 000 €",
+          "-180 000 €"
+        ],
+        [
+          "Amortissements déduits, réintégrés",
+          "18 000 €",
+          "18 000 €"
+        ],
+        [
+          "Frais d'acquisition (réels)",
+          "-14 500 €",
+          "-14 500 €"
+        ],
+        [
+          "Travaux (réels)",
+          "-22 000 €",
+          "-22 000 €"
+        ],
+        [
+          "Plus-value brute",
+          "191 500 €",
+          "191 500 €"
+        ],
+        [
+          "Abattement pour 12 ans de détention",
+          "42 %",
+          "11,55 %"
+        ],
+        [
+          "Plus-value imposable",
+          "111 070 €",
+          "169 382 €"
+        ],
+        [
+          "Taux",
+          "19 %",
+          "17,2 %"
+        ],
+        [
+          "Impôt et prélèvements",
+          "21 103 €",
+          "29 134 €"
+        ],
+        [
+          "Surtaxe des plus-values élevées",
+          "1 775 €",
+          "-"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [
+      {
+        "titre": "La plus-value, avant et après l'abattement pour durée de détention",
+        "nature": "colonnes",
+        "abscisses": [
+          "Plus-value brute",
+          "Imposable à l'impôt",
+          "Imposable aux prélèvements sociaux"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              191500.0,
+              111070.0,
+              169382.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Après 12 ans de détention : abattement de 42 % pour l'impôt, de 11,55 % pour les prélèvements sociaux.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

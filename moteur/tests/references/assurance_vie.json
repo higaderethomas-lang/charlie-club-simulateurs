@@ -1,0 +1,436 @@
+{
+  "parametres": {
+    "valeur_initiale": 120000,
+    "primes_initiales": 95000,
+    "anciennete_initiale_ans": 10,
+    "primes_avant_2017": 60000,
+    "produits_deja_soumis_ps": 4000,
+    "versement_mensuel": 250,
+    "duree_ans": 15,
+    "part_unites_compte_pct": 40,
+    "rendement_fonds_euros_pct": 2.5,
+    "rendement_unites_compte_pct": 5,
+    "frais_entree_pct": 1,
+    "frais_gestion_fonds_euros_pct": 0.6,
+    "frais_gestion_unites_compte_pct": 0.9,
+    "frais_arbitrage_pct": 0.5,
+    "reequilibrage_annuel": true,
+    "mode_rachat": "montant_fixe",
+    "rachat_annuel": 8000,
+    "rachats_a_partir_de_annee": 6,
+    "couple": true,
+    "annee_depart": 2026,
+    "taux_conversion_pct": 3.8,
+    "age_au_terme": 70,
+    "revenu_imposable": 60000,
+    "situation": "couple",
+    "enfants": 0,
+    "domicile": "metropole",
+    "annee_revenus": 2025
+  },
+  "attendu": {
+    "calculateur": "assurance_vie",
+    "kpis": [
+      {
+        "libelle": "Valeur au terme (15 ans)",
+        "valeur": "139 566 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Total versé, primes déjà versées comprises",
+        "valeur": "140 000 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Net d'un rachat total au terme",
+        "valeur": "130 066 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Rachats nets perçus",
+        "valeur": "76 711 €",
+        "sens": 1
+      }
+    ],
+    "lecture": [
+      "Aux hypothèses de 2,5 % sur le fonds en euros et 5 % sur les unités de compte (40 % des versements), le contrat vaut 139 566 € au bout de 15 ans.",
+      "Les frais prélevés sur la durée : 16 328 € ; les prélèvements sociaux du fonds en euros, au fil de l'eau : 4 188 €.",
+      "Le total versé compte les 95 000 € de primes déjà versées sur le contrat et les 45 000 € versés sur la durée ; sa valeur au départ est de 120 000 €.",
+      "Avec un rachat programmé chaque année, le client perçoit 80 000 € bruts, 76 711 € nets d'impôt et de prélèvements sociaux.",
+      "Un rachat total au terme laisserait 130 066 € nets : 52 677 € de produits, 9 501 € d'impôt et de prélèvements sociaux.",
+      "Converti en rente viagère au taux de 3,8 % de l'assureur, le capital sert 5 066 € par an, 4 327 € nets (361 € par mois), une part seulement étant imposable selon l'âge au premier versement.",
+      "Les rendements sont des hypothèses de projection, pas des promesses : les unités de compte ne garantissent pas le capital."
+    ],
+    "hypotheses": [
+      "Capitalisation mensuelle, versements en début de mois ; intérêts du fonds en euros et prélèvements sociaux inscrits en fin d'année ; rachats en fin d'année.",
+      "Législation constante : les taux de 2026 (prélèvements sociaux de 17,2 % sur l'assurance-vie, impôt) valent pour toute la durée.",
+      "Un rachat se prend sur les deux poches au prorata de leur valeur.",
+      "L'abattement après huit ans est supposé entier pour ce contrat (il est commun à tous les contrats de l'assuré).",
+      "Les versements projetés sont postérieurs au 27/09/2017.",
+      "La rente est celle du taux de conversion lu sur la proposition de l'assureur : aucune table de mortalité n'est supposée ici. Le dénouement en rente exonère les produits d'impôt sur le revenu (art. 125-0 A, I du CGI) ; les prélèvements sociaux restent dus sur ceux qui ne les ont pas encore supportés.",
+      "L'illustration présentée ne constitue pas une prévision de la performance future de vos investissements. Elle a seulement pour but d'illustrer les mécanismes de votre investissement sur la durée de placement. L'évolution de la valeur de votre investissement pourra s'écarter de ce qui est affiché, à la hausse comme à la baisse.",
+      "Références : fiscalité des rachats (article 125-0 A du CGI) et prélèvements sociaux (article L136-7 du code de la sécurité sociale), barèmes en vigueur en 2026."
+    ],
+    "tableau": {
+      "titre": "Le contrat année par année",
+      "colonnes": [
+        "Année",
+        "Versé cumulé",
+        "Frais",
+        "Prélèvements sociaux",
+        "Fonds en euros",
+        "Unités de compte",
+        "Valeur",
+        "Rachat brut",
+        "Rachat net"
+      ],
+      "lignes": [
+        [
+          "1",
+          "98 000 €",
+          "927 €",
+          "237 €",
+          "75 646 €",
+          "50 431 €",
+          "126 077 €",
+          "0 €",
+          "0 €"
+        ],
+        [
+          "2",
+          "101 000 €",
+          "972 €",
+          "248 €",
+          "79 386 €",
+          "52 924 €",
+          "132 310 €",
+          "0 €",
+          "0 €"
+        ],
+        [
+          "3",
+          "104 000 €",
+          "1 018 €",
+          "261 €",
+          "83 221 €",
+          "55 481 €",
+          "138 702 €",
+          "0 €",
+          "0 €"
+        ],
+        [
+          "4",
+          "107 000 €",
+          "1 065 €",
+          "273 €",
+          "87 155 €",
+          "58 103 €",
+          "145 258 €",
+          "0 €",
+          "0 €"
+        ],
+        [
+          "5",
+          "110 000 €",
+          "1 113 €",
+          "286 €",
+          "91 188 €",
+          "60 792 €",
+          "151 981 €",
+          "0 €",
+          "0 €"
+        ],
+        [
+          "6",
+          "113 000 €",
+          "1 163 €",
+          "299 €",
+          "90 525 €",
+          "60 350 €",
+          "150 875 €",
+          "8 000 €",
+          "7 704 €"
+        ],
+        [
+          "7",
+          "116 000 €",
+          "1 155 €",
+          "297 €",
+          "89 845 €",
+          "59 897 €",
+          "149 742 €",
+          "8 000 €",
+          "7 696 €"
+        ],
+        [
+          "8",
+          "119 000 €",
+          "1 146 €",
+          "294 €",
+          "89 148 €",
+          "59 432 €",
+          "148 579 €",
+          "8 000 €",
+          "7 688 €"
+        ],
+        [
+          "9",
+          "122 000 €",
+          "1 138 €",
+          "292 €",
+          "88 432 €",
+          "58 955 €",
+          "147 387 €",
+          "8 000 €",
+          "7 680 €"
+        ],
+        [
+          "10",
+          "125 000 €",
+          "1 129 €",
+          "290 €",
+          "87 699 €",
+          "58 466 €",
+          "146 165 €",
+          "8 000 €",
+          "7 673 €"
+        ],
+        [
+          "11",
+          "128 000 €",
+          "1 120 €",
+          "287 €",
+          "86 946 €",
+          "57 964 €",
+          "144 911 €",
+          "8 000 €",
+          "7 666 €"
+        ],
+        [
+          "12",
+          "131 000 €",
+          "1 111 €",
+          "285 €",
+          "86 175 €",
+          "57 450 €",
+          "143 625 €",
+          "8 000 €",
+          "7 660 €"
+        ],
+        [
+          "13",
+          "134 000 €",
+          "1 101 €",
+          "283 €",
+          "85 384 €",
+          "56 922 €",
+          "142 306 €",
+          "8 000 €",
+          "7 654 €"
+        ],
+        [
+          "14",
+          "137 000 €",
+          "1 091 €",
+          "280 €",
+          "84 572 €",
+          "56 381 €",
+          "140 954 €",
+          "8 000 €",
+          "7 648 €"
+        ],
+        [
+          "15",
+          "140 000 €",
+          "1 081 €",
+          "277 €",
+          "83 740 €",
+          "55 827 €",
+          "139 566 €",
+          "8 000 €",
+          "7 642 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "Un rachat total au terme",
+        "colonnes": [
+          "Ligne",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Montant du rachat",
+            "139 566 €"
+          ],
+          [
+            "dont capital versé, non imposé",
+            "86 889 €"
+          ],
+          [
+            "dont produits",
+            "52 677 €"
+          ],
+          [
+            "Produits des primes versées avant le 27/09/2017",
+            "21 286 €"
+          ],
+          [
+            "Produits des primes versées depuis le 27/09/2017",
+            "31 392 €"
+          ],
+          [
+            "Abattement annuel sur les produits",
+            "-9 200 €"
+          ],
+          [
+            "Produits imposables des primes anciennes (prélèvement libératoire de 7,5 %, sur option)",
+            "12 086 €"
+          ],
+          [
+            "Produits imposables à 7,5 %",
+            "31 392 €"
+          ],
+          [
+            "Impôt, voie forfaitaire",
+            "-3 261 €"
+          ],
+          [
+            "Impôt, option pour le barème",
+            "-13 043 €"
+          ],
+          [
+            "Produits déjà soumis aux prélèvements sociaux (fonds en euros)",
+            "-16 399 €"
+          ],
+          [
+            "Prélèvements sociaux (17,2 % de 36 278 €)",
+            "-6 240 €"
+          ],
+          [
+            "Net perçu",
+            "130 066 €"
+          ]
+        ]
+      },
+      {
+        "titre": "La sortie en rente viagère au terme",
+        "colonnes": [
+          "Ligne",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Valeur du contrat au terme",
+            "139 566 €"
+          ],
+          [
+            "Prélèvements sociaux dus au dénouement (produits non encore soumis)",
+            "-6 240 €"
+          ],
+          [
+            "Capital converti",
+            "133 327 €"
+          ],
+          [
+            "Taux de conversion de l'assureur",
+            "3,8 %"
+          ],
+          [
+            "Rente annuelle brute",
+            "5 066 €"
+          ],
+          [
+            "Part imposable (30 %, art. 158, 6 du CGI)",
+            "1 520 €"
+          ],
+          [
+            "Impôt du foyer sur la rente",
+            "-456 €"
+          ],
+          [
+            "Prélèvements sociaux (18,6 %)",
+            "-283 €"
+          ],
+          [
+            "Rente annuelle nette",
+            "4 327 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "La valeur du contrat, par poche",
+        "nature": "colonnes_empilees",
+        "abscisses": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        "series": [
+          {
+            "libelle": "Fonds en euros",
+            "valeurs": [
+              75646.49,
+              79386.16,
+              83221.4,
+              87154.65,
+              91188.41,
+              90525.25,
+              89845.15,
+              89147.67,
+              88432.36,
+              87698.77,
+              86946.44,
+              86174.88,
+              85383.6,
+              84572.1,
+              83739.87
+            ]
+          },
+          {
+            "libelle": "Unités de compte",
+            "valeurs": [
+              50430.99,
+              52924.11,
+              55480.93,
+              58103.1,
+              60792.27,
+              60350.17,
+              59896.77,
+              59431.78,
+              58954.91,
+              58465.85,
+              57964.29,
+              57449.92,
+              56922.4,
+              56381.4,
+              55826.58
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Valeur en fin d'année, après rachat, aux hypothèses de rendement retenues.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

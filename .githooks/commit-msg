@@ -1,0 +1,4 @@
+#!/bin/sh
+# Verifie le message de commit (les messages sont publics aussi).
+racine=$(git rev-parse --show-toplevel)
+exec python3 "$racine/outils/garde_confidentialite.py" --message "$1"

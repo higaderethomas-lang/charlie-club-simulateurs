@@ -1,0 +1,305 @@
+{
+  "parametres": {
+    "situation": "couple",
+    "enfants": 3,
+    "naissance_1": 1978,
+    "naissance_2": 1980,
+    "domicile": "metropole",
+    "annee_revenus": 2025,
+    "salaires_1": 78000,
+    "frais_reels_1": 9500,
+    "salaires_2": 42000,
+    "revenus_fonciers": 8000,
+    "dividendes": 12000,
+    "autres_revenus_mobiliers": 1500,
+    "plus_values_mobilieres": 5000,
+    "pensions_enfants_majeurs": 4000,
+    "enfants_majeurs_aides": 1,
+    "versements_per": 5000,
+    "plafond_per": 9000,
+    "csg_deductible": 500,
+    "dons_aide": 600,
+    "dons": 1000,
+    "emploi_domicile": 6000,
+    "frais_garde_1": 3000,
+    "enfants_college": 1,
+    "enfants_lycee": 1,
+    "fcpi": 4000,
+    "pme": 5000,
+    "pinel": 3500,
+    "prelevement_verse": 9000,
+    "versement_per_envisage": 4000,
+    "revenu_fiscal_reference": 115000
+  },
+  "attendu": {
+    "calculateur": "diagnostic_ir",
+    "kpis": [
+      {
+        "libelle": "Impôt sur le revenu net",
+        "valeur": "1 844 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Tranche marginale",
+        "valeur": "30 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Taux moyen",
+        "valeur": "5,1 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Marge avant 41 %",
+        "valeur": "64 354 €",
+        "sens": 0
+      },
+      {
+        "libelle": "Solde à recevoir",
+        "valeur": "7 156 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Économie du versement PER",
+        "valeur": "1 200 €",
+        "sens": 1
+      }
+    ],
+    "lecture": [
+      "Revenus 2025 : 104 800 € de revenu net imposable pour 4 parts. L'impôt sur le revenu net ressort à 1 844 €, soit un taux moyen de 5,1 %.",
+      "Tranche marginale : 30 %. Encore 64 354 € de revenu imposable avant la tranche à 41 %.",
+      "Le plafonnement du quotient familial joue : les demi-parts au-delà de 2 parts réduisent l'impôt de 7 228 € au plus, et l'euro suivant se taxe à la tranche du foyer sans elles.",
+      "Réductions d'impôt : 6 444 € imputées.",
+      "Prélèvement forfaitaire unique (PFU) de 12,8 % sur 18 500 € de revenus mobiliers : 2 368 €.",
+      "Crédits d'impôt : 4 500 €, restitués s'ils dépassent l'impôt.",
+      "Après 9 000 € de prélèvement à la source et d'acomptes, 7 156 € reviennent au foyer.",
+      "Un versement PER de 4 000 € (4 000 € déductibles) réduit l'impôt de 1 200 € : effort net d'épargne de 2 800 €.",
+      "Sous les plafonds des niches, il reste 380 € (plafond de 10 000 €) et 8 380 € (plafond de 18 000 €, outre-mer et Sofica). Une réduction Girardin industriel à 56 % de rétrocession de 3 976 € au plus s'imputerait cette année sans perte ni plafonnement."
+    ],
+    "hypotheses": [
+      "Barème, décote, quotient familial et niches des revenus 2025 (loi de finances pour 2026), recoupés au calcul officiel de l'administration.",
+      "Revenus déclarés nets dans leur catégorie (bénéfices, fonciers) ; les déductions forfaitaires et abattements sont appliqués par le calcul.",
+      "Réductions Pinel, Girardin et logement social : montant de l'année déclaré, investissements réalisés depuis 2015 (plafond propre outre-mer de 40 000 € et 30 600 €, ou 15 % et 11 % du revenu sur option).",
+      "Revenus de source étrangère et plus-values à abattement pour durée de détention non calculés."
+    ],
+    "tableau": {
+      "titre": "Du revenu à l'impôt",
+      "colonnes": [
+        "Ligne",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Revenu brut global",
+          "114 300 €"
+        ],
+        [
+          "Charges déductibles",
+          "-9 500 €"
+        ],
+        [
+          "Revenu net imposable",
+          "104 800 €"
+        ],
+        [
+          "Nombre de parts",
+          "4"
+        ],
+        [
+          "Droits simples (quotient familial plafonné)",
+          "10 420 €"
+        ],
+        [
+          "Réductions d'impôt imputées",
+          "-6 444 €"
+        ],
+        [
+          "PFU (12,8 %)",
+          "2 368 €"
+        ],
+        [
+          "Impôt avant crédits",
+          "6 344 €"
+        ],
+        [
+          "Crédits d'impôt",
+          "-4 500 €"
+        ],
+        [
+          "Impôt sur le revenu net",
+          "1 844 €"
+        ],
+        [
+          "Prélèvement déjà versé",
+          "-9 000 €"
+        ],
+        [
+          "Solde à recevoir",
+          "7 156 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "Les revenus du foyer",
+        "colonnes": [
+          "Revenu",
+          "Déclaré",
+          "Déduction ou abattement",
+          "Net imposable"
+        ],
+        "lignes": [
+          [
+            "Salaires du déclarant 1, frais réels",
+            "78 000 €",
+            "-9 500 €",
+            "68 500 €"
+          ],
+          [
+            "Salaires du déclarant 2, déduction forfaitaire de 10 %",
+            "42 000 €",
+            "-4 200 €",
+            "37 800 €"
+          ],
+          [
+            "Revenus fonciers nets",
+            "8 000 €",
+            "",
+            "8 000 €"
+          ]
+        ]
+      },
+      {
+        "titre": "Réductions et crédits d'impôt",
+        "colonnes": [
+          "Dispositif",
+          "Base retenue",
+          "Avantage",
+          "Imputé ou restitué",
+          "Plafond global"
+        ],
+        "lignes": [
+          [
+            "Dons aux organismes d'aide aux personnes en difficulté (75 %)",
+            "600 €",
+            "450 €",
+            "450 €",
+            "Hors plafond"
+          ],
+          [
+            "Dons aux œuvres d'intérêt général (66 %)",
+            "1 000 €",
+            "660 €",
+            "660 €",
+            "Hors plafond"
+          ],
+          [
+            "Frais de scolarité des enfants",
+            "214 €",
+            "214 €",
+            "214 €",
+            "Hors plafond"
+          ],
+          [
+            "FCPI (18 %)",
+            "4 000 €",
+            "720 €",
+            "720 €",
+            "10 000 €"
+          ],
+          [
+            "Souscription au capital de PME (18 %)",
+            "5 000 €",
+            "900 €",
+            "900 €",
+            "10 000 €"
+          ],
+          [
+            "Pinel ou Denormandie (réduction de l'année)",
+            "3 500 €",
+            "3 500 €",
+            "3 500 €",
+            "10 000 €"
+          ],
+          [
+            "Emploi d'un salarié à domicile (crédit, 50 %), plafond de dépenses 15 000 €",
+            "6 000 €",
+            "3 000 €",
+            "3 000 €",
+            "10 000 €"
+          ],
+          [
+            "Garde d'enfants de moins de 6 ans (crédit, 50 %)",
+            "3 000 €",
+            "1 500 €",
+            "1 500 €",
+            "10 000 €"
+          ]
+        ]
+      },
+      {
+        "titre": "Le barème, tranche par tranche",
+        "colonnes": [
+          "Tranche",
+          "Revenu imposé à ce taux",
+          "Impôt"
+        ],
+        "lignes": [
+          [
+            "Tranche à 0 %",
+            "23 200 €",
+            "0 €"
+          ],
+          [
+            "Tranche à 11 %",
+            "35 958 €",
+            "3 955 €"
+          ],
+          [
+            "Tranche à 30 %",
+            "45 642 €",
+            "13 693 €"
+          ],
+          [
+            "Avantage du quotient familial, plafonné",
+            "",
+            "-7 228 €"
+          ],
+          [
+            "Droits simples (revenu ordinaire)",
+            "104 800 €",
+            "10 420 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "Impôt au barème, tranche par tranche",
+        "nature": "colonnes",
+        "abscisses": [
+          "Tranche à 0 %",
+          "Tranche à 11 %",
+          "Tranche à 30 %"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              0.0,
+              3955.0,
+              13693.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Revenu net imposable de 104 800 € réparti entre les tranches du barème des revenus 2025, sur les parts de base (quotient plafonné).",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

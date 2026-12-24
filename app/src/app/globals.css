@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* Les couleurs, les tailles et les espacements de l'application.
+   Une seule couleur vive, le vert : elle signale une action ou un choix, jamais un décor. */
+@theme {
+  /* Surfaces */
+  --color-cream: oklch(0.979 0.002 248); /* fond de page */
+  --color-paper: oklch(0.996 0.001 197); /* cartes et champs */
+  --color-paper-2: oklch(0.955 0.003 248); /* survol */
+  --color-paper-3: oklch(0.925 0.004 248); /* attente de chargement */
+
+  /* Texte : chaque gris garde un contraste d'au moins 4,5 sur 1 sur toutes les surfaces. */
+  --color-ink: oklch(0.145 0 0);
+  --color-ink-strong: oklch(0.205 0 0);
+  --color-ink-2: oklch(0.371 0 0);
+  --color-muted: oklch(0.51 0.02 264);
+
+  /* Bordures : `line-field` est plus foncée, le contour d'un champ dit où cliquer. */
+  --color-line: oklch(0.87 0 0);
+  --color-line-soft: oklch(0.922 0 0);
+  --color-line-field: oklch(0.62 0.005 248);
+
+  /* Vert */
+  --color-accent: oklch(0.491 0.09 171);
+  --color-accent-soft: oklch(0.922 0.025 168);
+  --color-accent-ink: oklch(0.419 0.076 172);
+  --color-accent-tint: oklch(0.962 0.007 165);
+
+  /* États */
+  --color-warn-soft: oklch(0.94 0.06 75);
+  --color-danger: oklch(0.52 0.18 27);
+
+  /* Séries d'un graphique, dans cet ordre. Chacune garde 3 sur 1 de contraste avec la carte et reste
+     distincte des quatre autres, y compris pour un lecteur daltonien (écarts mesurés deux à deux). */
+  --color-serie-1: var(--color-accent);
+  --color-serie-2: oklch(0.661 0.013 252);
+  --color-serie-3: oklch(0.519 0.144 265);
+  --color-serie-4: oklch(0.608 0.133 65);
+  --color-serie-5: oklch(0.301 0.012 264);
+
+  --font-sans: var(--police-inter), system-ui, sans-serif;
+
+  /* Tailles de texte */
+  --text-caption: 0.625rem;
+  --text-label: 0.6875rem;
+  --text-meta: 0.75rem;
+  --text-body: 0.8125rem;
+  --text-body-lg: 0.875rem;
+  --text-subhead: 1rem;
+  --text-title: 1.125rem;
+  --text-title--line-height: 1.3;
+  --text-title-lg: 1.375rem;
+  --text-title-lg--line-height: 1.2;
+  --text-title-lg--letter-spacing: -0.01em;
+  --text-title-lg--font-weight: 500;
+  --text-display: 1.75rem;
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.015em;
+  --text-display--font-weight: 500;
+}
+
+/* Agrandit la zone cliquable d'un petit lien à 32 px, sans déplacer le texte. */
+@utility tap-32 {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 32px;
+    transform: translateY(-50%);
+  }
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Un élément atteint au clavier ne se cache ni sous la barre du haut, ni sous celles du bas. */
+html {
+  scroll-padding-block: 4.5rem calc(9rem + env(safe-area-inset-bottom));
+}
+@media (width >= 48rem) {
+  html {
+    scroll-padding-block-end: 6rem;
+  }
+}
+
+/* Pas de mot seul sur la dernière ligne. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+/* L'élément actif au clavier est toujours entouré. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* La synthèse remplace tout l'écran à l'impression. */
+@page {
+  size: A4;
+  margin: 14mm 15mm 16mm;
+  /* Un contenu, même vide, remplace la date et le titre que le navigateur ajoute en haut. */
+  @top-left {
+    content: " ";
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 8pt system-ui, sans-serif;
+    color: #666;
+  }
+}
+@media print {
+  body:has(> [data-synthese]) {
+    background: none;
+    > :not([data-synthese]) {
+      display: none;
+    }
+  }
+  [data-synthese] {
+    print-color-adjust: exact;
+    figure,
+    tr,
+    dl.grid,
+    dl > div,
+    li {
+      break-inside: avoid;
+    }
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+    /* Une feuille ne défile pas : tout le tableau tient dans la largeur. */
+    .overflow-x-auto {
+      overflow: visible;
+    }
+    table {
+      font-size: 8pt;
+    }
+    th,
+    td {
+      position: static;
+      min-width: 0;
+      padding: 3px 2px 3px 4px;
+      font-size: inherit;
+    }
+  }
+}
+
+/* Un curseur : la partie déjà parcourue est verte. La poignée fait 24 px, assez pour un doigt. */
+.curseur {
+  appearance: none;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.curseur::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--color-accent) var(--part), var(--color-line) var(--part));
+}
+.curseur::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--color-accent) var(--part), var(--color-line) var(--part));
+}
+.curseur::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  background: var(--color-paper);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.2);
+}
+.curseur::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  background: var(--color-paper);
+}

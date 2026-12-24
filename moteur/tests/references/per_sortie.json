@@ -1,0 +1,401 @@
+{
+  "parametres": {
+    "valeur_per": 60000,
+    "versements_deduits": 45000,
+    "versements_non_deduits": 5000,
+    "enveloppe": "assurance",
+    "versement_annuel": 4000,
+    "duree_ans": 12,
+    "rendement_pct": 3.5,
+    "frais_gestion_pct": 0.7,
+    "cas": "retraite",
+    "fractionnement_ans": 5,
+    "taux_conversion_pct": 3.8,
+    "age_liquidation": 65,
+    "part_capital_mixte_pct": 50,
+    "age_au_deces": 85,
+    "revenu_imposable": 42000,
+    "situation": "couple",
+    "enfants": 0,
+    "domicile": "metropole",
+    "annee_revenus": 2025
+  },
+  "attendu": {
+    "calculateur": "per_sortie",
+    "kpis": [
+      {
+        "libelle": "Capital net",
+        "valeur": "113 122 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Imposition du capital",
+        "valeur": "27 818 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Rente mensuelle nette",
+        "valeur": "351 €",
+        "sens": 1
+      }
+    ],
+    "lecture": [
+      "Le PER vaut 140 940 € : 93 000 € de versements déduits, 5 000 € de versements non déduits, 42 940 € de gains.",
+      "En capital à la retraite, pris en 5 fois : 14 335 € d'impôt au barème sur la part versements, 13 483 € sur les gains ; net 113 122 €.",
+      "En rente viagère, au taux de conversion de 3,8 % : 5 356 € bruts par an, 4 209 € nets, soit 351 € par mois.",
+      "La rente nette rejoint le capital net au bout d'environ 26,9 ans de service : le repère pour arbitrer.",
+      "En mixte (50 % en capital) : 56 298 € nets en capital, puis 178 € nets par mois.",
+      "PER assurantiel, décès à 85 ans (70 ans ou plus) : droits de succession sur le montant total du contrat, versements et gains, au-delà d'un abattement global de 30 500 € (art. 757 B du CGI) ; le conjoint et le partenaire de Pacs sont exonérés."
+    ],
+    "hypotheses": [
+      "Législation constante : le barème des revenus 2025 et les prélèvements sociaux de 18,6 % sur les gains valent l'année de la sortie.",
+      "Le revenu du foyer hors PER (42 000 €) est celui de l'année de la sortie ; il se répète chaque année d'un capital fractionné.",
+      "Les gains sont au prélèvement forfaitaire unique (PFU) de 12,8 % ; l'option pour le barème, globale, n'est pas chiffrée ici.",
+      "Le système du quotient suppose qu'aucun capital de même nature n'a été perçu dans les trois années précédentes (BOI-RSA-PENS-30-10-20, § 160) ; il ne s'applique pas à un capital fractionné.",
+      "Les versements qui ont dépassé le plafond sont traités comme déduits, sauf option pour la non-déduction lors du versement (BOI-RSA-PENS-30-10-20, § 110).",
+      "La rente est celle du taux de conversion lu sur la proposition de l'assureur : aucune table de mortalité n'est supposée. L'abattement de 10 % est plafonné par foyer, sur toutes ses pensions.",
+      "Sources : art. 158, 5 b quinquies et 200 A du CGI ; art. L224-5 du code monétaire et financier ; art. L224-4 du code monétaire et financier ; art. 81, 4° bis a du CGI ; art. L136-7, II, 7° bis du code de la sécurité sociale.",
+      "Mixte : la rente est chiffrée sur une année pleine sans la part en capital (les années qui suivent la sortie en capital).",
+      "L'illustration présentée ne constitue pas une prévision de la performance future de vos investissements. Elle a seulement pour but d'illustrer les mécanismes de votre investissement sur la durée de placement. L'évolution de la valeur de votre investissement pourra s'écarter de ce qui est affiché, à la hausse comme à la baisse."
+    ],
+    "tableau": {
+      "titre": "La sortie en capital",
+      "colonnes": [
+        "Ligne",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Capital",
+          "140 940 €"
+        ],
+        [
+          "dont versements déduits (au barème)",
+          "93 000 €"
+        ],
+        [
+          "dont versements non déduits (non imposés)",
+          "5 000 €"
+        ],
+        [
+          "dont gains",
+          "42 940 €"
+        ],
+        [
+          "Impôt au barème de la part versements, sur 5 années",
+          "-14 335 €"
+        ],
+        [
+          "PFU de 12,8 % sur les gains",
+          "-5 496 €"
+        ],
+        [
+          "Prélèvements sociaux sur les gains",
+          "-7 987 €"
+        ],
+        [
+          "Capital net",
+          "113 122 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "La sortie en rente viagère",
+        "colonnes": [
+          "Ligne",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Capital converti",
+            "140 940 €"
+          ],
+          [
+            "Taux de conversion de l'assureur",
+            "3,8 %"
+          ],
+          [
+            "Rente annuelle brute",
+            "5 356 €"
+          ],
+          [
+            "dont rente des versements déduits (régime des pensions)",
+            "5 082 €"
+          ],
+          [
+            "dont rente des versements non déduits (titre onéreux)",
+            "273 €"
+          ],
+          [
+            "Abattement de 10 % des pensions",
+            "-508 €"
+          ],
+          [
+            "Base imposable au barème",
+            "4 684 €"
+          ],
+          [
+            "Impôt du foyer sur la rente",
+            "-748 €"
+          ],
+          [
+            "Prélèvements sociaux (18,6 % de la fraction de 40 %)",
+            "-398 €"
+          ],
+          [
+            "Rente annuelle nette",
+            "4 209 €"
+          ],
+          [
+            "Rente mensuelle nette",
+            "351 €"
+          ]
+        ]
+      },
+      {
+        "titre": "Mixte : la part en capital",
+        "colonnes": [
+          "Ligne",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Capital",
+            "70 470 €"
+          ],
+          [
+            "dont versements déduits (au barème)",
+            "46 500 €"
+          ],
+          [
+            "dont versements non déduits (non imposés)",
+            "2 500 €"
+          ],
+          [
+            "dont gains",
+            "21 470 €"
+          ],
+          [
+            "Impôt au barème de la part versements, sur 5 années",
+            "-7 430 €"
+          ],
+          [
+            "PFU de 12,8 % sur les gains",
+            "-2 748 €"
+          ],
+          [
+            "Prélèvements sociaux sur les gains",
+            "-3 993 €"
+          ],
+          [
+            "Capital net",
+            "56 298 €"
+          ]
+        ]
+      },
+      {
+        "titre": "Mixte : la part en rente",
+        "colonnes": [
+          "Ligne",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Capital converti",
+            "70 470 €"
+          ],
+          [
+            "Taux de conversion de l'assureur",
+            "3,8 %"
+          ],
+          [
+            "Rente annuelle brute",
+            "2 678 €"
+          ],
+          [
+            "dont rente des versements déduits (régime des pensions)",
+            "2 541 €"
+          ],
+          [
+            "dont rente des versements non déduits (titre onéreux)",
+            "137 €"
+          ],
+          [
+            "Abattement de 10 % des pensions",
+            "-454 €"
+          ],
+          [
+            "Base imposable au barème",
+            "2 142 €"
+          ],
+          [
+            "Impôt du foyer sur la rente",
+            "-343 €"
+          ],
+          [
+            "Prélèvements sociaux (18,6 % de la fraction de 40 %)",
+            "-199 €"
+          ],
+          [
+            "Rente annuelle nette",
+            "2 136 €"
+          ],
+          [
+            "Rente mensuelle nette",
+            "178 €"
+          ]
+        ]
+      },
+      {
+        "titre": "Le capital fractionné, année par année",
+        "colonnes": [
+          "Année",
+          "Capital brut",
+          "Impôt au barème",
+          "Impôt sur les gains",
+          "Prélèvements sociaux",
+          "Net"
+        ],
+        "lignes": [
+          [
+            "1",
+            "28 188 €",
+            "2 867 €",
+            "1 099 €",
+            "1 597 €",
+            "22 624 €"
+          ],
+          [
+            "2",
+            "28 188 €",
+            "2 867 €",
+            "1 099 €",
+            "1 597 €",
+            "22 624 €"
+          ],
+          [
+            "3",
+            "28 188 €",
+            "2 867 €",
+            "1 099 €",
+            "1 597 €",
+            "22 624 €"
+          ],
+          [
+            "4",
+            "28 188 €",
+            "2 867 €",
+            "1 099 €",
+            "1 597 €",
+            "22 624 €"
+          ],
+          [
+            "5",
+            "28 188 €",
+            "2 867 €",
+            "1 099 €",
+            "1 597 €",
+            "22 624 €"
+          ]
+        ]
+      },
+      {
+        "titre": "L'épargne jusqu'à la sortie",
+        "colonnes": [
+          "Année",
+          "Valeur",
+          "Versé cumulé"
+        ],
+        "lignes": [
+          [
+            "1",
+            "65 776 €",
+            "54 000 €"
+          ],
+          [
+            "2",
+            "71 713 €",
+            "58 000 €"
+          ],
+          [
+            "3",
+            "77 814 €",
+            "62 000 €"
+          ],
+          [
+            "4",
+            "84 085 €",
+            "66 000 €"
+          ],
+          [
+            "5",
+            "90 530 €",
+            "70 000 €"
+          ],
+          [
+            "6",
+            "97 154 €",
+            "74 000 €"
+          ],
+          [
+            "7",
+            "103 961 €",
+            "78 000 €"
+          ],
+          [
+            "8",
+            "110 958 €",
+            "82 000 €"
+          ],
+          [
+            "9",
+            "118 148 €",
+            "86 000 €"
+          ],
+          [
+            "10",
+            "125 538 €",
+            "90 000 €"
+          ],
+          [
+            "11",
+            "133 134 €",
+            "94 000 €"
+          ],
+          [
+            "12",
+            "140 940 €",
+            "98 000 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "Le net du capital et dix ans de rente",
+        "nature": "colonnes",
+        "abscisses": [
+          "Capital",
+          "Rente, sur dix ans"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              113122.0,
+              42090.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Dix années de rente nette, sans actualisation, pour situer le capital.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

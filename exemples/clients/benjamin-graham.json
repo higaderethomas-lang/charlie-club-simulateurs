@@ -1,0 +1,77 @@
+{
+  "id": "2b0824552b0f502a8f361ac1674ada06",
+  "nom": "GRAHAM",
+  "prenom": "Benjamin",
+  "champs": {
+    "civilite": {
+      "valeur": "M.",
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "date_naissance": {
+      "valeur": "1968-09-03",
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "code_postal": {
+      "valeur": "69002",
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "situation_familiale": {
+      "valeur": "Divorcé(e)",
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "nombre_enfants": {
+      "valeur": 1,
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "statut_professionnel": {
+      "valeur": "Profession libérale",
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "revenu_independant": {
+      "valeur": 92000,
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "tmi": {
+      "valeur": "41",
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "patrimoine_financier": {
+      "valeur": 310000,
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "patrimoine_liquidites": {
+      "valeur": 45000,
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "horizon_placement_ans": {
+      "valeur": 10,
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "profil_risque": {
+      "valeur": "equilibre",
+      "statut": "validee",
+      "source": "questionnaire-investisseur-graham.pdf, page 1"
+    },
+    "annee_revenus": {
+      "valeur": 2025,
+      "statut": "saisie",
+      "source": null
+    },
+    "patrimoine_immobilier": {
+      "valeur": 380000,
+      "statut": "saisie",
+      "source": null
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "parametres": {
+    "versement": 12000,
+    "revenus_professionnels": 87000,
+    "revenu_imposable": 95000,
+    "situation": "couple",
+    "enfants": 1,
+    "domicile": "metropole",
+    "annee_revenus": 2025,
+    "plafonds_reportes": 3000,
+    "statut": "salarie",
+    "cotisations_deja_deduites": 1000,
+    "plafond_conjoint": 4000,
+    "age_souscripteur": 52,
+    "age_conjoint": 50
+  },
+  "attendu": {
+    "calculateur": "per_deduction",
+    "kpis": [
+      {
+        "libelle": "Économie d'impôt",
+        "valeur": "3 600 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Effort net d'épargne",
+        "valeur": "8 400 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Plafond disponible",
+        "valeur": "13 830 €",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Sur un versement de 12 000 €, 12 000 € sont déductibles (plafond disponible : 13 830 €).",
+      "L'économie d'impôt est de 3 600 € : l'effort net d'épargne est de 8 400 €, l'impôt finance 30 % du versement.",
+      "Économie calculée en refaisant l'impôt du foyer avec et sans le versement, pas en « TMI x versement ».",
+      "Plafond de 7 830 € : 10 % des revenus de 2024 nets de frais professionnels (87 000 € déclarés, 78 300 € après la déduction forfaitaire de 10 %), 10 % du PASS au moins.",
+      "2 170 € du versement utilisent le plafond du conjoint (mutualisation, à cocher sur la déclaration)."
+    ],
+    "hypotheses": [
+      "Les cotisations déjà prises sur le plafond (article 83, abondement, Madelin) viennent en moins quand elles sont indiquées.",
+      "Le plafond du conjoint ne s'ajoute que pour un couple soumis à imposition commune, sur option de la déclaration.",
+      "La sortie du PER est imposée à son tour : l'avantage d'entrée se rejoue en partie à la sortie."
+    ],
+    "tableau": {
+      "titre": "Du versement à l'économie d'impôt",
+      "colonnes": [
+        "Ligne",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Versement",
+          "12 000 €"
+        ],
+        [
+          "Cotisations déjà prises sur le plafond",
+          "-1 000 €"
+        ],
+        [
+          "Plafond du conjoint (mutualisation)",
+          "4 000 €"
+        ],
+        [
+          "Plafond de déduction disponible",
+          "13 830 €"
+        ],
+        [
+          "Part déductible du versement",
+          "12 000 €"
+        ],
+        [
+          "Impôt du foyer sans le versement",
+          "12 901 €"
+        ],
+        [
+          "Impôt du foyer avec le versement",
+          "9 301 €"
+        ],
+        [
+          "Économie d'impôt",
+          "3 600 €"
+        ],
+        [
+          "Effort net d'épargne (versement moins économie d'impôt)",
+          "8 400 €"
+        ],
+        [
+          "Part du versement financée par l'impôt",
+          "30 %"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [
+      {
+        "titre": "L'impôt du foyer, sans et avec le versement",
+        "nature": "colonnes",
+        "abscisses": [
+          "Sans le versement",
+          "Avec le versement"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              12901.0,
+              9301.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "L'écart entre les deux colonnes est l'économie d'impôt : 3 600 €.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

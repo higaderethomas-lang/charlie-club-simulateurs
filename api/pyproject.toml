@@ -1,0 +1,30 @@
+[project]
+name = "club-api"
+version = "1.0.0"
+description = "API locale : fiche client simplifiée, lecture de documents et préremplissage des calculateurs"
+requires-python = ">=3.12"
+# Le moteur de calcul (calculateurs_charlie) est le dossier voisin ../moteur, ajouté au chemin Python.
+dependencies = [
+    "fastapi>=0.115",
+    # La page /docs avec ses fichiers : elle se lit sans internet.
+    "fastapi-offline>=1.7.7",
+    "pydantic>=2.10",
+    "pdfplumber>=0.11",
+    "httpx>=0.27",
+    "python-multipart>=0.0.18",
+    "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["club_api*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "../moteur"]

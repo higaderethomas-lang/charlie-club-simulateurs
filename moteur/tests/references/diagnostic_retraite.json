@@ -1,0 +1,370 @@
+{
+  "parametres": {
+    "annee_naissance": 1968,
+    "mois_naissance": 3,
+    "statut": "salarie",
+    "enfants_eleves": 2,
+    "trimestres_acquis": 142,
+    "annee_trimestres": 2025,
+    "trimestres_cotises": 138,
+    "activite_jusqu_au_depart": true,
+    "sam": 40000,
+    "points_agirc_arrco": 8200,
+    "age_depart_envisage": 65,
+    "mois_depart_envisage": 6,
+    "taux_incapacite_pct": 25,
+    "points_c2p": 60,
+    "derive_regimes_pct": 0.5,
+    "revenu_brut_annuel": 62000,
+    "revenu_net_annuel": 48000,
+    "revenu_fiscal_reference": 70000,
+    "nombre_parts": 2,
+    "domicile": "metropole",
+    "ressources_conjoint": 24000,
+    "age_horizon": 90,
+    "rendement_pct": 2.0
+  },
+  "attendu": {
+    "calculateur": "diagnostic_retraite",
+    "kpis": [
+      {
+        "libelle": "Départ retenu",
+        "valeur": "01/10/2033, 65 ans et 6 mois",
+        "sens": 0
+      },
+      {
+        "libelle": "Pension nette par mois",
+        "valeur": "2 638 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Pension brute par mois",
+        "valeur": "2 916 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Taux de remplacement",
+        "valeur": "66 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Écart net par mois",
+        "valeur": "1 362 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Capital à constituer",
+        "valeur": "315 246 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Épargne mensuelle à constituer",
+        "valeur": "3 587 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Taux de la pension de base",
+        "valeur": "50 %",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Génération 1968 : âge légal de 63 ans et 9 mois, soit un premier départ possible le 01/01/2032, et 172 trimestres pour le taux plein, droit en vigueur après la suspension de la réforme de 2023 par la loi de financement de la sécurité sociale pour 2026.",
+      "142 trimestres acquis au relevé (fin 2025) ; en activité continue, la durée requise est atteinte vers le 01/07/2032.",
+      "Départ retenu : départ envisagé, le 01/10/2033 à 65 ans et 6 mois, au taux plein et une surcote de 6,25 %.",
+      "Pension brute de 2 916 € par mois (base 1 711 €, complémentaire 1 204 €), soit 2 638 € net par mois après CSG, CRDS et CASA.",
+      "Prélèvements sociaux au taux normal (8,3 % de CSG), seuils 2026 de métropole appliqués au revenu fiscal de référence déclaré.",
+      "Taux de remplacement : 66 % du revenu net actuel, un écart de 1 362 € net par mois.",
+      "Combler cet écart pendant 24 ans demande un capital de 315 246 € au départ (à 2 % par an), soit une épargne de 3 587 € par mois à constituer pendant 82 mois. Le plan d'épargne retraite en est le support naturel."
+    ],
+    "hypotheses": [
+      "Statut : salarié du privé (régime général et Agirc-Arrco).",
+      "Date de naissance au mois près : la pension prend effet le premier jour du mois qui suit l'âge atteint ; un assuré né le 1er du mois part un mois plus tôt.",
+      "Âge légal et durée requise : Art. L161-17-2 et L161-17-3 du code de la sécurité sociale, modifiés par l'art. 105 de la loi n° 2025-1403 du 30 décembre 2025 (LFSS pour 2026) ; circulaire Cnav n° 2026-07 du 5 mars 2026 (pensions prenant effet à compter du 1er septembre 2026).",
+      "Décote et surcote : Art. R351-27 (décote), L351-1-2 et D351-1-4 (surcote) du code de la sécurité sociale ; circulaire Cnav n° 2026-07, points 4.1 et 4.2.",
+      "Montants en euros 2026 : coefficients de revalorisation des salaires (Circulaire Cnav n° 2025-29 du 22 décembre 2025), plafond de la sécurité sociale, valeurs de point en vigueur ; aucune inflation ni revalorisation future supposée.",
+      "Trimestres futurs : activité continue jusqu'au départ, quatre trimestres par année civile et, l'année du départ, les trimestres civils écoulés (un salaire au-dessus de 600 heures de SMIC par an en valide davantage).",
+      "Salaire annuel moyen déclaré, réputé plafonné et revalorisé ; il ne change pas d'un âge de départ à l'autre.",
+      "Agirc-Arrco : valeur de service du point 1,4587 € au 1er novembre 2026 (service-public F15396) ; circulaire Agirc-Arrco 2025-15-DT du 23 octobre 2025 (prix d'achat 20,1877 € en 2026) ; circulaire 2025-16 SG-DRJ (taux 2026) ; coefficients de minoration, document de septembre 2026. Points futurs au taux contractuel (6,20 % jusqu'au plafond, 17 % au-delà) divisé par le prix d'achat du point de l'année, sur le revenu brut déclaré. Coefficient de solidarité supprimé depuis le 1er décembre 2023 ; minoration définitive en cas de départ avant le taux plein.",
+      "Majoration Agirc-Arrco pour trois enfants : comptée sur les seuls points projetés (elle porte sur les points acquis depuis 2012, que le relevé ne distingue pas), plafond de 2 367,48 € par an (valeur de 2025, celle de novembre 2026 reste à charger).",
+      "CSG, CRDS, CASA : Art. L136-8 III du code de la sécurité sociale ; instruction DSS du 11 décembre 2025 (seuils 2026, revenu fiscal de référence 2024) ; service-public.gouv.fr, F2971. Le passage au taux supérieur exige deux années de revenu au-dessus du seuil : non calculé.",
+      "Minimum contributif et plafond tous régimes : Circulaire Cnav n° 2025-33 du 23 décembre 2025, point 2.4 (minimum) ; circulaire Cnav n° 2026-38 du 4 décembre 2026 (plafond tous régimes de 1 468 € par mois au 1er décembre 2026).",
+      "Régime de base : 54 % de la pension du défunt, à partir de 55 ans, sous plafond de ressources (25 001,60 € par an pour une personne seule en 2026, 40 002,56 € pour un ménage) ; minimum 4 019,13 € et maximum 12 976,20 € par an en 2026 (art. L353-1 et D353-1-1 CSS, circulaires Cnav n° 2025-29 et 2025-33).",
+      "Agirc-Arrco : 60 % des points du défunt, à partir de 55 ans (sans condition d'âge avec deux enfants à charge), sans condition de ressources, perdue en cas de remariage (accord national interprofessionnel, art. 109 à 113).",
+      "Incapacité permanente de 25 % (accident du travail ou maladie professionnelle) : départ possible dès 60 ans, au taux plein quelle que soit la durée (Art. L351-1-4 du code de la sécurité sociale (version du 31 décembre 2025) ; L'Assurance retraite, « La retraite pour incapacité permanente », lus le 2026-10-29).",
+      "Compte professionnel de prévention : 60 points, les 20 premiers réservés à la formation, le reste tout entier affecté à la retraite : 4 trimestres de majoration (10 points chacun, 8 au plus), comptés dans la durée et qui avancent l'âge légal à 62 ans et 9 mois ; la décote se calcule sur la durée ainsi majorée (Art. L4163-7 et L4163-13 du code du travail, art. L351-6-1 du code de la sécurité sociale ; Carsat, « Le compte professionnel de prévention (C2P) », lus le 2026-10-29).",
+      "Dérive des régimes de 0,5 % par an retenue : chaque pension est réduite d'autant chaque année d'ici le départ.",
+      "Retraite anticipée pour carrière longue : ses conditions (trimestres cotisés à la fin de l'année des 16, 18, 20 ou 21 ans, durée cotisée) se lisent sur les trimestres de chaque année du relevé de carrière, absents ici : non calculée.",
+      "Majorations de durée d'assurance pour enfants (jusqu'à 8 trimestres par enfant), cumul emploi retraite et retraite progressive : non calculés.",
+      "Rachat de trimestres (versement pour la retraite : années d'études supérieures et années validées par moins de quatre trimestres, 12 trimestres au plus) : la projection retient les trimestres déjà validés ; le coût et le gain d'un rachat se chiffrent à part, au calcul « Rachat de trimestres ».",
+      "Régimes de la fonction publique (État, territoriale, hospitalière), régimes spéciaux et régime agricole : non couverts.",
+      "Besoin d'épargne : l'écart net comblé du départ jusqu'à 90 ans (24 ans), capital consommé en entier, rendement de 2 % ; épargne versée en début de mois jusqu'au départ ; aucune fiscalité ni aucun frais de l'enveloppe.",
+      "L'illustration présentée ne constitue pas une prévision de la performance future de vos investissements. Elle a seulement pour but d'illustrer les mécanismes de votre investissement sur la durée de placement. L'évolution de la valeur de votre investissement pourra s'écarter de ce qui est affiché, à la hausse comme à la baisse."
+    ],
+    "tableau": {
+      "titre": "Les âges de départ comparés",
+      "colonnes": [
+        "Départ",
+        "Date d'effet",
+        "Âge",
+        "Trimestres",
+        "Taux de base",
+        "Base brute par an",
+        "Complémentaire brute par an",
+        "Total brut par mois",
+        "Total net par mois",
+        "Taux de remplacement"
+      ],
+      "lignes": [
+        [
+          "Incapacité permanente",
+          "01/04/2028",
+          "60 ans",
+          "155",
+          "50 %",
+          "17 903 €",
+          "12 746 €",
+          "2 554 €",
+          "2 311 €",
+          "57,8 %"
+        ],
+        [
+          "Compte professionnel de prévention",
+          "01/01/2031",
+          "62 ans et 9 mois",
+          "166",
+          "50 %",
+          "18 911 €",
+          "13 613 €",
+          "2 710 €",
+          "2 452 €",
+          "61,3 %"
+        ],
+        [
+          "Âge légal",
+          "01/01/2032",
+          "63 ans et 9 mois",
+          "170",
+          "50 %",
+          "19 270 €",
+          "13 921 €",
+          "2 766 €",
+          "2 503 €",
+          "62,6 %"
+        ],
+        [
+          "Taux plein par la durée",
+          "01/07/2032",
+          "64 ans et 3 mois",
+          "172",
+          "50 %",
+          "19 448 €",
+          "14 074 €",
+          "2 794 €",
+          "2 528 €",
+          "63,2 %"
+        ],
+        [
+          "Départ envisagé (retenu)",
+          "01/10/2033",
+          "65 ans et 6 mois",
+          "177",
+          "50 %",
+          "20 534 €",
+          "14 453 €",
+          "2 916 €",
+          "2 638 €",
+          "66 %"
+        ],
+        [
+          "Taux plein automatique",
+          "01/04/2035",
+          "67 ans",
+          "183",
+          "50 %",
+          "21 819 €",
+          "14 901 €",
+          "3 060 €",
+          "2 769 €",
+          "69,2 %"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "Le détail de la pension retenue (départ envisagé)",
+        "colonnes": [
+          "Ligne",
+          "Valeur"
+        ],
+        "lignes": [
+          [
+            "Salaire annuel moyen (déclaré)",
+            "40 000 €"
+          ],
+          [
+            "Taux de la pension de base",
+            "50 %"
+          ],
+          [
+            "Prorata de durée",
+            "172 / 172"
+          ],
+          [
+            "Surcote (5 trimestres)",
+            "6,25 %"
+          ],
+          [
+            "Pension de base brute par an",
+            "20 534 €"
+          ],
+          [
+            "Points Agirc-Arrco acquis (relevé)",
+            "8 200"
+          ],
+          [
+            "Points Agirc-Arrco projetés d'ici au départ",
+            "2 053,67"
+          ],
+          [
+            "Valeur de service du point Agirc-Arrco",
+            "1,4587 €"
+          ],
+          [
+            "Complémentaire Agirc-Arrco brute par an",
+            "14 453 €"
+          ],
+          [
+            "Total brut par an",
+            "34 988 €"
+          ],
+          [
+            "CSG (taux normal), CRDS et CASA",
+            "9,1 %"
+          ],
+          [
+            "Cotisation maladie sur la complémentaire",
+            "1 %"
+          ],
+          [
+            "Total net par an",
+            "31 659 €"
+          ],
+          [
+            "Total net par mois",
+            "2 638 €"
+          ]
+        ]
+      },
+      {
+        "titre": "Les paramètres de la génération",
+        "colonnes": [
+          "Paramètre",
+          "Valeur"
+        ],
+        "lignes": [
+          [
+            "Génération",
+            "1968"
+          ],
+          [
+            "Âge légal de départ",
+            "63 ans et 9 mois"
+          ],
+          [
+            "Premier départ possible",
+            "01/01/2032"
+          ],
+          [
+            "Durée requise pour le taux plein",
+            "172 trimestres"
+          ],
+          [
+            "Âge du taux plein automatique",
+            "67 ans"
+          ],
+          [
+            "Date du taux plein automatique",
+            "01/04/2035"
+          ],
+          [
+            "Durée requise atteinte (activité continue)",
+            "01/07/2032"
+          ]
+        ]
+      },
+      {
+        "titre": "La réversion au conjoint survivant, indicative (brut par an)",
+        "colonnes": [
+          "Part",
+          "Montant"
+        ],
+        "lignes": [
+          [
+            "Base (54 %), réduite par le plafond de ressources",
+            "1 002 €"
+          ],
+          [
+            "Complémentaire (60 %)",
+            "8 672 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "La pension par mois selon l'âge de départ (net)",
+        "nature": "colonnes",
+        "abscisses": [
+          "Incapacité permanente (60 ans)",
+          "Compte professionnel de prévention (62 ans et 9 mois)",
+          "Âge légal (63 ans et 9 mois)",
+          "Taux plein par la durée (64 ans et 3 mois)",
+          "Départ envisagé (65 ans et 6 mois)",
+          "Taux plein automatique (67 ans)"
+        ],
+        "series": [
+          {
+            "libelle": "Pension par mois",
+            "valeurs": [
+              2311.02,
+              2452.34,
+              2502.65,
+              2527.59,
+              2638.28,
+              2769.16
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Chaque trimestre de plus réduit la décote, puis ouvre la surcote.",
+        "repere": null,
+        "repere_libelle": ""
+      },
+      {
+        "titre": "Le revenu d'aujourd'hui et la pension retenue (net par mois)",
+        "nature": "colonnes",
+        "abscisses": [
+          "Revenu actuel",
+          "Pension retenue"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              4000.0,
+              2638.28
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "L'écart est de 1 362 € par mois.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

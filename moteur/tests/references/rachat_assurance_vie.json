@@ -1,0 +1,151 @@
+{
+  "parametres": {
+    "valeur_contrat": 240000,
+    "primes_versees": 180000,
+    "montant_rachat": 60000,
+    "primes_tous_contrats": 200000,
+    "duree_contrat": "plus_de_8_ans",
+    "primes_apres_septembre_2017": "oui",
+    "couple": true,
+    "annee_rachat": 2026,
+    "mode": "montant",
+    "primes_avant_2017": 80000,
+    "produits_avant_2017_contrat": 30000,
+    "primes_avant_2017_tous_contrats": 80000,
+    "produits_deja_soumis_ps": 5000,
+    "abattement_deja_utilise": 1200,
+    "revenu_imposable": 70000,
+    "situation": "couple",
+    "enfants": 1,
+    "domicile": "metropole",
+    "annee_revenus": 2025
+  },
+  "attendu": {
+    "calculateur": "rachat_assurance_vie",
+    "kpis": [
+      {
+        "libelle": "Net perçu",
+        "valeur": "56 944 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Imposition totale",
+        "valeur": "3 056 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Taux effectif sur le rachat",
+        "valeur": "5,1 %",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Sur un rachat de 60 000 €, 15 000 € sont des produits : seuls eux sont imposés, jamais le capital versé.",
+      "Le contrat a plus de huit ans : l'abattement annuel efface 8 000 € de produits à l'impôt (pas aux prélèvements sociaux).",
+      "Les primes dépassent 150 000 € : 58,33 % des produits des primes récentes restent à 7,5 %, le reste à 12,8 % (art. 200 A du CGI).",
+      "Prélèvements sociaux : 2 365 € (17,2 %), impôt par la voie forfaitaire : 691 €.",
+      "Au barème du foyer, l'impôt serait de 2 100 € : la voie la moins chère est le prélèvement forfaitaire unique (PFU), net perçu 56 944 €.",
+      "Au rachat, l'assureur retient 563 € d'acompte d'impôt ; la déclaration de revenus régularise."
+    ],
+    "hypotheses": [
+      "Les produits du rachat sont ceux du contrat au jour du rachat (règle de proportion de l'art. 125-0 A du CGI) ; entre primes anciennes et récentes, ils suivent le relevé de l'assureur quand il est connu, sinon le prorata des primes.",
+      "Les primes s'apprécient au 31 décembre de l'année qui précède le rachat, nettes des remboursements (art. 200 A, 1 B du CGI).",
+      "Le seuil de 150 000 € s'apprécie sur les primes de tous les contrats de l'assuré ; à défaut d'indication, celles de ce contrat servent de référence.",
+      "L'abattement est annuel et commun à tous les contrats de l'assuré : celui déjà utilisé cette année vient en moins.",
+      "L'option pour le barème est globale (tous les revenus de capitaux mobiliers du foyer) : le calcul suppose ce rachat seul ; la CSG déductible l'année suivante n'est pas chiffrée.",
+      "Pour les primes d'avant le 27/09/2017, la voie forfaitaire est le prélèvement libératoire, sur option ; à défaut, le barème."
+    ],
+    "tableau": {
+      "titre": "Du rachat au net perçu",
+      "colonnes": [
+        "Ligne",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Montant du rachat",
+          "60 000 €"
+        ],
+        [
+          "dont capital versé, non imposé",
+          "45 000 €"
+        ],
+        [
+          "dont produits",
+          "15 000 €"
+        ],
+        [
+          "Produits des primes versées avant le 27/09/2017",
+          "7 500 €"
+        ],
+        [
+          "Produits des primes versées depuis le 27/09/2017",
+          "7 500 €"
+        ],
+        [
+          "Abattement annuel sur les produits",
+          "-8 000 €"
+        ],
+        [
+          "Produits imposables des primes anciennes (prélèvement libératoire de 7,5 %, sur option)",
+          "0 €"
+        ],
+        [
+          "Produits imposables à 7,5 %",
+          "3 875 €"
+        ],
+        [
+          "Produits imposables à 12,8 %",
+          "3 125 €"
+        ],
+        [
+          "Impôt, voie forfaitaire",
+          "-691 €"
+        ],
+        [
+          "Impôt, option pour le barème",
+          "-2 100 €"
+        ],
+        [
+          "Produits déjà soumis aux prélèvements sociaux (fonds en euros)",
+          "-1 250 €"
+        ],
+        [
+          "Prélèvements sociaux (17,2 % de 13 750 €)",
+          "-2 365 €"
+        ],
+        [
+          "Net perçu",
+          "56 944 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [
+      {
+        "titre": "Imposition du rachat : voie forfaitaire et barème",
+        "nature": "colonnes",
+        "abscisses": [
+          "Voie forfaitaire",
+          "Option pour le barème"
+        ],
+        "series": [
+          {
+            "libelle": "Montant",
+            "valeurs": [
+              3056.0,
+              4465.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "Prélèvements sociaux compris, identiques dans les deux voies.",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

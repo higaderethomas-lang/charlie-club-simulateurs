@@ -1,0 +1,1922 @@
+[
+ {
+  "calculateur": "impot_revenu",
+  "titre": "Une personne seule sans enfant",
+  "enonce": "Une personne seule a 30 000 € de revenu imposable en 2025.",
+  "parametres": {
+   "situation": "celibataire",
+   "annee_revenus": 2025,
+   "revenu_imposable": 30000
+  },
+  "attendus": [
+   {
+    "libelle": "Impôt au barème",
+    "valeur": 2103.99,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Tranche marginale",
+    "valeur": 30.0,
+    "tolerance": 0
+   },
+   {
+    "libelle": "Taux moyen",
+    "valeur": 7.01,
+    "tolerance": 0.1
+   }
+  ],
+  "source": "Service-Public, fiche F1419, calcul de l'impôt sur le revenu",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
+  "annee": 2025
+ },
+ {
+  "calculateur": "impot_revenu",
+  "titre": "Un couple avec deux enfants, avantage plafonné",
+  "enonce": "Un couple avec deux enfants a 90 000 € de revenu imposable en 2025.",
+  "parametres": {
+   "situation": "couple",
+   "annee_revenus": 2025,
+   "enfants": 2,
+   "revenu_imposable": 90000
+  },
+  "attendus": [
+   {
+    "libelle": "Impôt au barème",
+    "valeur": 9593.98,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Tranche marginale",
+    "valeur": 30.0,
+    "tolerance": 0
+   },
+   {
+    "libelle": "Taux moyen",
+    "valeur": 10.66,
+    "tolerance": 0.1
+   }
+  ],
+  "source": "Service-Public, fiche F1419, calcul de l'impôt sur le revenu",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
+  "annee": 2025
+ },
+ {
+  "calculateur": "impot_revenu",
+  "titre": "Un couple avec quatre enfants",
+  "enonce": "Un couple avec quatre enfants a 130 000 € de revenu imposable.",
+  "parametres": {
+   "situation": "couple",
+   "annee_revenus": 2025,
+   "enfants": 4,
+   "revenu_imposable": 130000
+  },
+  "attendus": [
+   {
+    "libelle": "Impôt au barème",
+    "valeur": 14366.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-IR-LIQ-20-20-20, plafonnement du quotient familial",
+  "url": "https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant=BOI-IR-LIQ-20-20-20-20260407",
+  "annee": 2025
+ },
+ {
+  "calculateur": "impot_revenu",
+  "titre": "Un couple dont l'impôt est réduit par la décote",
+  "enonce": "Un couple sans enfant doit 2 140 € avant la décote sur ses revenus de 2025.",
+  "parametres": {
+   "situation": "couple",
+   "annee_revenus": 2025,
+   "revenu_imposable": 42655
+  },
+  "attendus": [
+   {
+    "libelle": "Impôt au barème",
+    "valeur": 1625.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Direction générale des finances publiques, brochure pratique impôt sur le revenu 2026",
+  "url": "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_integral/Brochure-IR-2026.pdf",
+  "annee": 2025,
+  "note": "La brochure donne l'impôt avant décote (2 140 €) et après (1 625 €), pas le revenu. Le revenu de 42 655 € est retrouvé à partir du barème à deux parts."
+ },
+ {
+  "calculateur": "impot_revenu",
+  "titre": "Un couple avec deux enfants, page publiée sans décote",
+  "enonce": "Un couple avec deux enfants a 60 000 € de revenu imposable en 2025.",
+  "parametres": {
+   "situation": "couple",
+   "annee_revenus": 2025,
+   "enfants": 2,
+   "revenu_imposable": 60000
+  },
+  "attendus": [
+   {
+    "libelle": "Impôt au barème",
+    "valeur": 2772.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, fiche F1419, calcul de l'impôt sur le revenu",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
+  "annee": 2025,
+  "accord": false,
+  "note": "La page donne l'impôt avant la décote, sans le signaler. Le calculateur retrouve 2 772 € de droits simples dans son tableau puis retire la décote due aux couples sous 3 277 € d'impôt (BOI-IR-LIQ-20-20-30). L'écart vient de la page, pas du calculateur."
+ },
+ {
+  "calculateur": "diagnostic_ir",
+  "titre": "Un couple avec 60 000 € de salaires",
+  "enonce": "Un couple sans enfant déclare 60 000 € de salaires et garde la déduction de 10 %.",
+  "parametres": {
+   "situation": "couple",
+   "annee_revenus": 2025,
+   "salaires_1": 60000
+  },
+  "attendus": [
+   {
+    "libelle": "Impôt sur le revenu net",
+    "valeur": 3388.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Direction générale des finances publiques, brochure pratique impôt sur le revenu 2026",
+  "url": "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_integral/Brochure-IR-2026.pdf",
+  "annee": 2025
+ },
+ {
+  "calculateur": "diagnostic_ir",
+  "titre": "La même famille avec une prime exceptionnelle",
+  "enonce": "Le couple reçoit en plus une prime de 16 000 €, imposée avec le système du quotient.",
+  "parametres": {
+   "situation": "couple",
+   "annee_revenus": 2025,
+   "salaires_1": 60000,
+   "revenus_exceptionnels": 14400
+  },
+  "attendus": [
+   {
+    "libelle": "Impôt sur le revenu net",
+    "valeur": 4972.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Direction générale des finances publiques, brochure pratique impôt sur le revenu 2026",
+  "url": "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_integral/Brochure-IR-2026.pdf",
+  "annee": 2025,
+  "note": "Le calculateur attend la prime après la déduction de 10 %, soit 14 400 €. C'est quatre fois le quart publié de 3 600 €. L'énoncé de la brochure dit 2024, mais ses calculs suivent le barème des revenus 2025."
+ },
+ {
+  "calculateur": "diagnostic_ir",
+  "titre": "Quatre enfants dont un invalide",
+  "enonce": "Un couple a 130 000 € de revenu imposable et quatre enfants, dont un titulaire de la carte d'invalidité.",
+  "parametres": {
+   "situation": "couple",
+   "annee_revenus": 2025,
+   "enfants": 4,
+   "enfants_invalides": 1,
+   "autres_revenus": 130000
+  },
+  "attendus": [
+   {
+    "libelle": "Impôt sur le revenu net",
+    "valeur": 10758.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-IR-LIQ-20-20-20, plafonnement du quotient familial",
+  "url": "https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant=BOI-IR-LIQ-20-20-20-20260407",
+  "annee": 2025
+ },
+ {
+  "calculateur": "ifi",
+  "titre": "Un patrimoine net de 1 350 000 €",
+  "enonce": "Un foyer a 1 350 000 € de patrimoine immobilier net taxable au 1er janvier 2026.",
+  "parametres": {
+   "annee": 2026,
+   "patrimoine_net_taxable": 1350000
+  },
+  "attendus": [
+   {
+    "libelle": "IFI à payer",
+    "valeur": 2225.0,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Décote",
+    "valeur": 625.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, fiche F138, impôt sur la fortune immobilière",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F138",
+  "annee": 2026
+ },
+ {
+  "calculateur": "ifi",
+  "titre": "Un patrimoine net de 1 374 000 €",
+  "enonce": "Un foyer a 1 374 000 € de patrimoine immobilier net taxable.",
+  "parametres": {
+   "annee": 2026,
+   "patrimoine_net_taxable": 1374000
+  },
+  "attendus": [
+   {
+    "libelle": "IFI à payer",
+    "valeur": 2693.0,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Décote",
+    "valeur": 325.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-PAT-IFI-40-10, tarif de l'impôt",
+  "url": "https://bofip.impots.gouv.fr/bofip/11319-PGP.html/identifiant=BOI-PAT-IFI-40-10-20180608",
+  "annee": 2026,
+  "note": "Exemple publié pour 2018. Le barème et la décote sont les mêmes en 2026."
+ },
+ {
+  "calculateur": "ifi",
+  "titre": "Un patrimoine de près de 8 millions avec un impôt payé à l'étranger",
+  "enonce": "Le patrimoine net taxable est de 7 931 810 € et 5 000 € d'impôt sur la fortune ont été payés à l'étranger.",
+  "parametres": {
+   "annee": 2026,
+   "patrimoine_net_taxable": 7931810,
+   "impots_etrangers": 5000
+  },
+  "attendus": [
+   {
+    "libelle": "IFI à payer",
+    "valeur": 67338.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-PAT-IFI-20-40-10, déduction des dettes",
+  "url": "https://bofip.impots.gouv.fr/bofip/11364-PGP.html/identifiant=BOI-PAT-IFI-20-40-10-20240605",
+  "annee": 2026,
+  "note": "Exemple publié pour 2018, au même barème. La base est celle de la page, après déduction de l'IFI théorique."
+ },
+ {
+  "calculateur": "revenus_fonciers",
+  "titre": "Un déficit foncier de 13 000 €",
+  "enonce": "Un bailleur encaisse 5 000 € de loyers et paie 12 000 € de charges et 6 000 € d'intérêts.",
+  "parametres": {
+   "loyers_annuels": 5000,
+   "charges_reelles": 18000,
+   "tmi_pct": "30",
+   "annee_revenus": 2025
+  },
+  "attendus": [
+   {
+    "libelle": "Déficit foncier",
+    "valeur": 13000,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, fiche F1991, revenus fonciers",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1991",
+  "annee": 2025,
+  "note": "La tranche de 30 % est une hypothèse sans effet sur ce résultat."
+ },
+ {
+  "calculateur": "revenus_fonciers",
+  "titre": "Un déficit foncier de 23 000 €",
+  "enonce": "Un bailleur encaisse 15 000 € de loyers et paie 20 000 € de charges et 18 000 € d'intérêts.",
+  "parametres": {
+   "loyers_annuels": 15000,
+   "charges_reelles": 38000,
+   "tmi_pct": "30",
+   "annee_revenus": 2025
+  },
+  "attendus": [
+   {
+    "libelle": "Déficit foncier",
+    "valeur": 23000,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-RFPI-BASE-30-20, déficits fonciers",
+  "url": "https://bofip.impots.gouv.fr/bofip/4142-PGP.html/identifiant=BOI-RFPI-BASE-30-20-20250916",
+  "annee": 2025,
+  "note": "La tranche de 30 % est une hypothèse sans effet sur ce résultat."
+ },
+ {
+  "calculateur": "lmnp",
+  "titre": "Un amortissement limité par les loyers",
+  "enonce": "Un logement meublé rapporte 10 000 € de loyers, avec 8 000 € de charges et 3 000 € d'amortissement.",
+  "parametres": {
+   "recettes_annuelles": 10000,
+   "charges_reelles": 8000,
+   "amortissement_declare": 3000,
+   "tmi_pct": "30",
+   "annee_revenus": 2025
+  },
+  "attendus": [
+   {
+    "libelle": "Amortissement reporté (art. 39 C)",
+    "valeur": 1000,
+    "tolerance": 1
+   }
+  ],
+  "source": "impots.gouv.fr, les régimes d'imposition de la location meublée",
+  "url": "https://www.impots.gouv.fr/particulier/les-regimes-dimposition",
+  "annee": 2025
+ },
+ {
+  "calculateur": "lmnp",
+  "titre": "Un amortissement élevé en partie reporté",
+  "enonce": "Des locations rapportent 100 000 € de loyers, avec 60 000 € de charges et 85 000 € d'amortissement.",
+  "parametres": {
+   "recettes_annuelles": 100000,
+   "charges_reelles": 60000,
+   "amortissement_declare": 85000,
+   "tmi_pct": "30",
+   "annee_revenus": 2025
+  },
+  "attendus": [
+   {
+    "libelle": "Amortissement reporté (art. 39 C)",
+    "valeur": 45000,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-BIC-AMT-20-40-10-30, report de l'amortissement des biens loués",
+  "url": "https://bofip.impots.gouv.fr/bofip/4555-PGP.html/identifiant=BOI-BIC-AMT-20-40-10-30-20120912",
+  "annee": 2025,
+  "note": "L'exemple porte sur l'année 2003 et sur un immeuble loué. La règle de l'article 39 C est la même."
+ },
+ {
+  "calculateur": "plus_value_immobiliere",
+  "titre": "Une plus-value imposable de 20 000 €",
+  "enonce": "Un logement détenu depuis 3 ans est vendu avec 20 000 € de plus-value imposable.",
+  "parametres": {
+   "forfait_frais_acquisition": false,
+   "annee_cession": 2026,
+   "prix_achat": 100000,
+   "prix_vente": 120000,
+   "duree_detention_ans": 3
+  },
+  "attendus": [
+   {
+    "libelle": "Imposition totale",
+    "valeur": 7240.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, fiche F10864, plus-value immobilière",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10864",
+  "annee": 2026,
+  "note": "Le prix d'achat et le prix de vente sont choisis pour obtenir la plus-value publiée. La durée de 3 ans ne donne aucun abattement."
+ },
+ {
+  "calculateur": "plus_value_immobiliere",
+  "titre": "Une plus-value de 10 000 € après 10 ans",
+  "enonce": "Un logement détenu depuis 10 ans est vendu avec 10 000 € de plus-value.",
+  "parametres": {
+   "forfait_frais_acquisition": false,
+   "annee_cession": 2026,
+   "prix_achat": 100000,
+   "prix_vente": 110000,
+   "duree_detention_ans": 10
+  },
+  "attendus": [
+   {
+    "libelle": "Plus-value brute",
+    "valeur": 10000.0,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Imposition totale",
+    "valeur": 2908.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, fiche F10864, plus-value immobilière",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10864",
+  "annee": 2026,
+  "note": "Le prix d'achat et le prix de vente sont choisis pour obtenir la plus-value publiée. Le total est déduit des deux bases publiées : 7 000 € à 19 % et 9 175 € à 17,2 %."
+ },
+ {
+  "calculateur": "plus_value_immobiliere",
+  "titre": "Une plus-value de 10 000 € après 25 ans",
+  "enonce": "Un logement détenu depuis 25 ans est vendu avec 10 000 € de plus-value.",
+  "parametres": {
+   "forfait_frais_acquisition": false,
+   "annee_cession": 2026,
+   "prix_achat": 100000,
+   "prix_vente": 110000,
+   "duree_detention_ans": 25
+  },
+  "attendus": [
+   {
+    "libelle": "Plus-value brute",
+    "valeur": 10000.0,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Imposition totale",
+    "valeur": 774.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, fiche F10864, plus-value immobilière",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10864",
+  "annee": 2026,
+  "note": "Le prix d'achat et le prix de vente sont choisis pour obtenir la plus-value publiée. Le total est déduit de la base publiée : 4 500 € à 17,2 %, sans impôt sur le revenu."
+ },
+ {
+  "calculateur": "plus_value_immobiliere",
+  "titre": "Une vente soumise à la taxe sur les plus-values élevées",
+  "enonce": "Un bien acheté 90 000 € est vendu 200 000 € après une année au-delà de la cinquième.",
+  "parametres": {
+   "forfait_frais_acquisition": false,
+   "annee_cession": 2026,
+   "prix_achat": 90000,
+   "prix_vente": 200000,
+   "duree_detention_ans": 6
+  },
+  "attendus": [
+   {
+    "libelle": "Plus-value brute",
+    "valeur": 110000.0,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Surtaxe des plus-values élevées",
+    "valeur": 2442,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-RFPI-TPVIE-20, taxe sur les plus-values immobilières élevées",
+  "url": "https://bofip.impots.gouv.fr/bofip/8597-PGP.html/identifiant=BOI-RFPI-TPVIE-20-20230718",
+  "annee": 2026
+ },
+ {
+  "calculateur": "cession_titres",
+  "titre": "La vente de 400 parts sur 1 000",
+  "enonce": "Un associé vend 400 parts d'une SARL qui en compte 1 000, pour 150 000 €.",
+  "parametres": {
+   "annee_cession": 2025,
+   "revenu_imposable": 30000,
+   "situation": "celibataire",
+   "prix_cession": 150000,
+   "prix_acquisition": 40000,
+   "nature_titres": "parts_sociales",
+   "parts_cedees": 400,
+   "parts_totales": 1000
+  },
+  "attendus": [
+   {
+    "libelle": "Droits d'enregistrement (acquéreur)",
+    "valeur": 4224.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-ENR-DMTOM-40-10-20, cessions de droits sociaux",
+  "url": "https://bofip.impots.gouv.fr/bofip/3262-PGP.html/identifiant=BOI-ENR-DMTOM-40-10-20-20240424",
+  "annee": 2025,
+  "note": "Le prix d'achat des parts et le revenu du foyer ne sont pas dans l'exemple et ne changent pas les droits."
+ },
+ {
+  "calculateur": "cession_titres",
+  "titre": "La vente de la moitié des parts",
+  "enonce": "Un associé vend 500 parts d'une SARL qui en compte 1 000, pour 50 000 €.",
+  "parametres": {
+   "annee_cession": 2025,
+   "revenu_imposable": 30000,
+   "situation": "celibataire",
+   "prix_cession": 50000,
+   "prix_acquisition": 20000,
+   "nature_titres": "parts_sociales",
+   "parts_cedees": 500,
+   "parts_totales": 1000
+  },
+  "attendus": [
+   {
+    "libelle": "Droits d'enregistrement (acquéreur)",
+    "valeur": 1155.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-ENR-DMTOM-40-10-20, cessions de droits sociaux",
+  "url": "https://bofip.impots.gouv.fr/bofip/3262-PGP.html/identifiant=BOI-ENR-DMTOM-40-10-20-20240424",
+  "annee": 2025,
+  "note": "Le prix d'achat des parts et le revenu du foyer ne sont pas dans l'exemple et ne changent pas les droits."
+ },
+ {
+  "calculateur": "cession_titres",
+  "titre": "La vente d'actions",
+  "enonce": "Un actionnaire vend des actions pour 400 000 €.",
+  "parametres": {
+   "annee_cession": 2025,
+   "revenu_imposable": 30000,
+   "situation": "celibataire",
+   "prix_cession": 400000,
+   "prix_acquisition": 200000,
+   "nature_titres": "actions"
+  },
+  "attendus": [
+   {
+    "libelle": "Droits d'enregistrement (acquéreur)",
+    "valeur": 400.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-ENR-DMTOM-40-10-20, cessions de droits sociaux",
+  "url": "https://bofip.impots.gouv.fr/bofip/3262-PGP.html/identifiant=BOI-ENR-DMTOM-40-10-20-20240424",
+  "annee": 2025,
+  "note": "Le prix d'achat des parts et le revenu du foyer ne sont pas dans l'exemple et ne changent pas les droits."
+ },
+ {
+  "calculateur": "rachat_assurance_vie",
+  "titre": "Un couple qui rachète tout son contrat",
+  "enonce": "Un couple rachète en entier un contrat de plus de huit ans qui a produit 10 000 €, dont 4 000 € sur des primes anciennes.",
+  "parametres": {
+   "valeur_contrat": 210000,
+   "primes_versees": 200000,
+   "montant_rachat": 210000,
+   "primes_tous_contrats": 200000,
+   "duree_contrat": "plus_de_8_ans",
+   "primes_apres_septembre_2017": "oui",
+   "couple": true,
+   "annee_rachat": 2025,
+   "primes_avant_2017": 50000,
+   "produits_avant_2017_contrat": 4000,
+   "primes_avant_2017_tous_contrats": 50000
+  },
+  "attendus": [
+   {
+    "libelle": "Imposition totale",
+    "valeur": 1822.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-RPPM-RCM-20-10-20-50, produits des contrats d'assurance-vie",
+  "url": "https://bofip.impots.gouv.fr/bofip/3951-PGP.html/identifiant=BOI-RPPM-RCM-20-10-20-50-20220630",
+  "annee": 2025,
+  "note": "Le BOFiP publie 102 € d'impôt pour 2019. Le total ajoute les prélèvements sociaux : 17,2 % de 10 000 €, soit 1 720 €. Les primes sont choisies pour obtenir la répartition publiée, deux tiers à 7,5 % et un tiers à 12,8 %."
+ },
+ {
+  "calculateur": "rachat_assurance_vie",
+  "titre": "Un rachat total avec des primes au-delà de 150 000 €",
+  "enonce": "En 2025, un contrat de plus de huit ans est racheté en entier pour 240 000 €, dont 40 000 € de produits.",
+  "parametres": {
+   "valeur_contrat": 240000,
+   "primes_versees": 200000,
+   "montant_rachat": 240000,
+   "primes_tous_contrats": 200000,
+   "duree_contrat": "plus_de_8_ans",
+   "primes_apres_septembre_2017": "oui",
+   "annee_rachat": 2025,
+   "primes_avant_2017": 113333,
+   "produits_avant_2017_contrat": 25000,
+   "primes_avant_2017_tous_contrats": 113333
+  },
+  "attendus": [
+   {
+    "libelle": "Imposition totale",
+    "valeur": 9994.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-RPPM-RCM-20-15, imposition forfaitaire des produits",
+  "url": "https://bofip.impots.gouv.fr/bofip/11224-PGP.html/identifiant=BOI-RPPM-RCM-20-15-20210621",
+  "annee": 2025,
+  "note": "La page publie le partage des produits récents : 6 346 € à 7,5 % et 8 654 € à 12,8 %, retrouvé dans le tableau du calculateur. Le total est déduit, pour une personne seule : 7,5 % de 20 400 € et de 6 346 €, 12,8 % de 8 654 €, et 17,2 % de 40 000 €."
+ },
+ {
+  "calculateur": "rente_viagere",
+  "titre": "Une rente commencée à 65 ans",
+  "enonce": "Une personne touche 2 000 € de rente par an depuis ses 65 ans.",
+  "parametres": {
+   "situation": "celibataire",
+   "annee_revenus": 2025,
+   "revenu_imposable": 30000,
+   "rente_annuelle": 2000,
+   "age_entree_jouissance": 65
+  },
+  "attendus": [
+   {
+    "libelle": "Part imposable",
+    "valeur": 40.0,
+    "tolerance": 0
+   },
+   {
+    "libelle": "Montant imposable de la rente",
+    "valeur": 800,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, fiche F3173, rente viagère à titre onéreux",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F3173",
+  "annee": 2025,
+  "note": "Le revenu du foyer n'est pas dans l'exemple et ne change pas la part imposable."
+ },
+ {
+  "calculateur": "rente_viagere",
+  "titre": "Une rente commencée à 42 ans",
+  "enonce": "Une personne touche 5 500 € de rente par an depuis ses 42 ans.",
+  "parametres": {
+   "situation": "celibataire",
+   "annee_revenus": 2025,
+   "revenu_imposable": 30000,
+   "rente_annuelle": 5500,
+   "age_entree_jouissance": 42
+  },
+  "attendus": [
+   {
+    "libelle": "Part imposable",
+    "valeur": 70.0,
+    "tolerance": 0
+   },
+   {
+    "libelle": "Montant imposable de la rente",
+    "valeur": 3850,
+    "tolerance": 1
+   }
+  ],
+  "source": "Direction générale des finances publiques, brochure pratique impôt sur le revenu 2026",
+  "url": "https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_integral/Brochure-IR-2026.pdf",
+  "annee": 2025,
+  "note": "Le revenu du foyer n'est pas dans l'exemple et ne change pas la part imposable."
+ },
+ {
+  "calculateur": "succession",
+  "titre": "Enfant qui reçoit 150 000 €",
+  "enonce": "Un enfant recueille 150 000 € nets dans la succession d'un parent. Son abattement est entier.",
+  "parametres": {
+   "part_taxable": 150000,
+   "lien": "enfant"
+  },
+  "attendus": [
+   {
+    "libelle": "Droits et prélèvements",
+    "valeur": 8194.35,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, droits de succession",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35794",
+  "annee": 2026
+ },
+ {
+  "calculateur": "succession",
+  "titre": "Enfant en situation de handicap qui reçoit 300 000 €",
+  "enonce": "Un enfant en situation de handicap hérite de 300 000 € d'un parent. Il cumule son abattement personnel et celui du handicap.",
+  "parametres": {
+   "part_taxable": 300000,
+   "lien": "enfant",
+   "handicap": true
+  },
+  "attendus": [
+   {
+    "libelle": "Droits et prélèvements",
+    "valeur": 6329.35,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, droits de succession",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35794",
+  "annee": 2026
+ },
+ {
+  "calculateur": "succession",
+  "titre": "Frère en situation de handicap qui reçoit 200 000 €",
+  "enonce": "Une personne en situation de handicap hérite de 200 000 € de son frère, sans remplir les conditions de l'exonération entre frères et soeurs.",
+  "parametres": {
+   "part_taxable": 200000,
+   "lien": "frere_soeur",
+   "handicap": true
+  },
+  "attendus": [
+   {
+    "libelle": "Droits et prélèvements",
+    "valeur": 8691.35,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, droits de succession",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35794",
+  "annee": 2026
+ },
+ {
+  "calculateur": "succession",
+  "titre": "Abattement déjà entamé par une donation",
+  "enonce": "Un enfant reçoit 250 000 € au décès d'un parent. Une donation récente a déjà utilisé 30 000 € de son abattement.",
+  "parametres": {
+   "part_taxable": 250000,
+   "lien": "enfant",
+   "abattement_consomme": 30000
+  },
+  "attendus": [
+   {
+    "libelle": "Droits et prélèvements",
+    "valeur": 34194,
+    "tolerance": 1
+   }
+  ],
+  "source": "Notice 2705-NOT-SD de la déclaration de succession, DGFiP",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2705-sd/2025/2705-sd_5193.pdf",
+  "annee": 2026
+ },
+ {
+  "calculateur": "succession",
+  "titre": "Assurance-vie de 2 300 000 € au profit d'un neveu",
+  "enonce": "Un neveu est seul bénéficiaire d'un contrat alimenté avant les 70 ans de l'assuré. Il reçoit 2 300 000 €.",
+  "parametres": {
+   "part_taxable": 0,
+   "lien": "neveu_niece",
+   "capitaux_avant_70": 2300000
+  },
+  "attendus": [
+   {
+    "libelle": "Droits et prélèvements",
+    "valeur": 592344,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-TCAS-AUT-60",
+  "url": "https://bofip.impots.gouv.fr/bofip/1335-PGP.html/identifiant=BOI-TCAS-AUT-60-20230330",
+  "annee": 2026
+ },
+ {
+  "calculateur": "donation",
+  "titre": "Donation de 200 000 € à un enfant",
+  "enonce": "Le bénéficiaire reçoit 200 000 € et n'a rien reçu du même donateur au cours des quinze dernières années.",
+  "parametres": {
+   "montant": 200000,
+   "lien": "enfant"
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de donation",
+    "valeur": 18194,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, droits de donation",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14203",
+  "annee": 2026
+ },
+ {
+  "calculateur": "donation",
+  "titre": "Donation de 200 000 € entre époux",
+  "enonce": "Le bénéficiaire reçoit 200 000 € et n'a rien reçu du même donateur au cours des quinze dernières années.",
+  "parametres": {
+   "montant": 200000,
+   "lien": "epoux_pacs"
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de donation",
+    "valeur": 21061,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, droits de donation",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14203",
+  "annee": 2026,
+  "note": "La page tronque le total ; la somme de ses propres tranches donne 21 061,75 €."
+ },
+ {
+  "calculateur": "donation",
+  "titre": "Donation de 100 000 € à un petit-enfant",
+  "enonce": "Le bénéficiaire reçoit 100 000 € et n'a rien reçu du même donateur au cours des quinze dernières années.",
+  "parametres": {
+   "montant": 100000,
+   "lien": "petit_enfant"
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de donation",
+    "valeur": 11821,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, droits de donation",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14203",
+  "annee": 2026
+ },
+ {
+  "calculateur": "donation",
+  "titre": "Donation de 20 000 € à un arrière-petit-enfant",
+  "enonce": "Le bénéficiaire reçoit 20 000 € et n'a rien reçu du même donateur au cours des quinze dernières années.",
+  "parametres": {
+   "montant": 20000,
+   "lien": "arriere_petit_enfant"
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de donation",
+    "valeur": 1194,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, droits de donation",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14203",
+  "annee": 2026
+ },
+ {
+  "calculateur": "donation",
+  "titre": "Donation de 50 000 € entre frères et soeurs",
+  "enonce": "Le bénéficiaire reçoit 50 000 € et n'a rien reçu du même donateur au cours des quinze dernières années.",
+  "parametres": {
+   "montant": 50000,
+   "lien": "frere_soeur"
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de donation",
+    "valeur": 12887,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, droits de donation",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14203",
+  "annee": 2026,
+  "note": "La page tronque le total ; la somme de ses propres tranches donne 12 887,60 €."
+ },
+ {
+  "calculateur": "donation",
+  "titre": "Donation de 20 000 € à un neveu",
+  "enonce": "Le bénéficiaire reçoit 20 000 € et n'a rien reçu du même donateur au cours des quinze dernières années.",
+  "parametres": {
+   "montant": 20000,
+   "lien": "neveu_niece"
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de donation",
+    "valeur": 6618,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, droits de donation",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14203",
+  "annee": 2026
+ },
+ {
+  "calculateur": "donation",
+  "titre": "Donation de 20 000 € entre cousins germains",
+  "enonce": "Le bénéficiaire reçoit 20 000 € et n'a rien reçu du même donateur au cours des quinze dernières années.",
+  "parametres": {
+   "montant": 20000,
+   "lien": "parent_4e_degre"
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de donation",
+    "valeur": 11000,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, droits de donation",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14203",
+  "annee": 2026
+ },
+ {
+  "calculateur": "donation",
+  "titre": "Donation de 20 000 € à un ami",
+  "enonce": "Le bénéficiaire reçoit 20 000 € et n'a rien reçu du même donateur au cours des quinze dernières années.",
+  "parametres": {
+   "montant": 20000,
+   "lien": "autre"
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de donation",
+    "valeur": 12000,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, droits de donation",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14203",
+  "annee": 2026
+ },
+ {
+  "calculateur": "diagnostic_succession",
+  "titre": "Conjoint usufruitier et enfants, avec représentation",
+  "enonce": "Une personne mariée laisse 600 000 € nets. Le conjoint, 69 ans, garde l'usufruit de tout ; un enfant et les deux enfants d'un autre enfant décédé se partagent le reste.",
+  "parametres": {
+   "statut": "marie",
+   "regime_matrimonial": "separation_biens",
+   "age_client": 69,
+   "age_conjoint": 69,
+   "enfants_communs": 2,
+   "enfants_predecedes": 1,
+   "petits_enfants_par_souche": 2,
+   "biens_propres_client": 600000,
+   "frais_funeraires": false,
+   "option_conjoint": "usufruit_total",
+   "delai_premier_deces_ans": 0
+  },
+  "attendus": [
+   {
+    "libelle": "Droits au premier décès",
+    "valeur": 26582,
+    "tolerance": 1
+   }
+  ],
+  "source": "Notice 2705-NOT-SD de la déclaration de succession, DGFiP",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2705-sd/2025/2705-sd_5193.pdf",
+  "annee": 2026
+ },
+ {
+  "calculateur": "diagnostic_succession",
+  "titre": "Parent seul, un enfant et une donation passée",
+  "enonce": "Une personne seule laisse 250 000 € à son unique enfant, à qui elle avait déjà donné 30 000 € il y a moins de quinze ans.",
+  "parametres": {
+   "statut": "seul",
+   "age_client": 70,
+   "enfants_communs": 0,
+   "enfants_client_autre_union": 1,
+   "biens_propres_client": 250000,
+   "frais_funeraires": false,
+   "donations_client_par_enfant": 30000
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de succession",
+    "valeur": 34194,
+    "tolerance": 1
+   }
+  ],
+  "source": "Notice 2705-NOT-SD de la déclaration de succession, DGFiP",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2705-sd/2025/2705-sd_5193.pdf",
+  "annee": 2026
+ },
+ {
+  "calculateur": "demembrement",
+  "titre": "Bien de 2 000 000 €, usufruitier de 69 ans",
+  "enonce": "Un parent de 69 ans donne la nue-propriété d'un bien de 2 000 000 € et conserve l'usufruit.",
+  "parametres": {
+   "valeur_pleine_propriete": 2000000,
+   "age_usufruitier": 69
+  },
+  "attendus": [
+   {
+    "libelle": "Usufruit",
+    "valeur": 800000,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Nue-propriété",
+    "valeur": 1200000,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-ENR-DMTG-20-30-20-50",
+  "url": "https://bofip.impots.gouv.fr/bofip/3347-PGP.html/identifiant=BOI-ENR-DMTG-20-30-20-50-20170213",
+  "annee": 2026
+ },
+ {
+  "calculateur": "demembrement",
+  "titre": "Succession de 600 000 €, usufruitier de 69 ans",
+  "enonce": "Le conjoint survivant a 69 ans et reçoit l'usufruit d'un actif de 600 000 €.",
+  "parametres": {
+   "valeur_pleine_propriete": 600000,
+   "age_usufruitier": 69
+  },
+  "attendus": [
+   {
+    "libelle": "Usufruit",
+    "valeur": 240000,
+    "tolerance": 1
+   }
+  ],
+  "source": "Notice 2705-NOT-SD de la déclaration de succession, DGFiP",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2705-sd/2025/2705-sd_5193.pdf",
+  "annee": 2026
+ },
+ {
+  "calculateur": "demembrement",
+  "titre": "Succession de 60 000 €, usufruitier de 85 ans",
+  "enonce": "Le conjoint survivant a 85 ans et reçoit l'usufruit d'un actif de 60 000 €.",
+  "parametres": {
+   "valeur_pleine_propriete": 60000,
+   "age_usufruitier": 85
+  },
+  "attendus": [
+   {
+    "libelle": "Usufruit",
+    "valeur": 12000,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Nue-propriété",
+    "valeur": 48000,
+    "tolerance": 1
+   }
+  ],
+  "source": "Notice 2705-NOT-SD de la déclaration de succession, DGFiP",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2705-sd/2025/2705-sd_5193.pdf",
+  "annee": 2026
+ },
+ {
+  "calculateur": "droit_partage",
+  "titre": "Divorce, 200 000 € nets à partager",
+  "enonce": "Deux époux divorcent. Leur maison vaut 300 000 € et il reste 100 000 € de prêt, soit 200 000 € nets.",
+  "parametres": {
+   "actif_net_partage": 200000,
+   "nature": "divorce_pacs"
+  },
+  "attendus": [
+   {
+    "libelle": "Droit de partage",
+    "valeur": 2200,
+    "tolerance": 1
+   }
+  ],
+  "source": "Office notarial, divorce et liquidation (carnot.notaires.fr)",
+  "url": "https://www.carnot.notaires.fr/domaine.php?d=divorce-liquidation",
+  "annee": 2026
+ },
+ {
+  "calculateur": "droit_partage",
+  "titre": "Divorce, 220 000 € nets à partager",
+  "enonce": "Deux époux partagent une maison et de l'épargne : 310 000 € de biens, 90 000 € de dettes.",
+  "parametres": {
+   "actif_net_partage": 220000,
+   "nature": "divorce_pacs"
+  },
+  "attendus": [
+   {
+    "libelle": "Droit de partage",
+    "valeur": 2420,
+    "tolerance": 1
+   }
+  ],
+  "source": "Office notarial, coût total d'un divorce (vianney-coudiere.notaires.fr)",
+  "url": "https://vianney-coudiere.notaires.fr/guides/cout-total-divorce-notaire-avocat",
+  "annee": 2026
+ },
+ {
+  "calculateur": "droit_partage",
+  "titre": "Partage d'un terrain hérité de 170 000 €",
+  "enonce": "Deux héritiers partagent un terrain reçu d'une succession, évalué 170 000 € au jour du partage.",
+  "parametres": {
+   "actif_net_partage": 170000,
+   "nature": "autre"
+  },
+  "attendus": [
+   {
+    "libelle": "Droit de partage",
+    "valeur": 4250,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-ENR-PTG-10-30",
+  "url": "https://bofip.impots.gouv.fr/bofip/1502-PGP.html/identifiant=BOI-ENR-PTG-10-30-20200630",
+  "annee": 2026
+ },
+ {
+  "calculateur": "droit_partage",
+  "titre": "Partage de 450 000 € venus d'une succession",
+  "enonce": "Deux héritiers se répartissent deux logements valant ensemble 450 000 €.",
+  "parametres": {
+   "actif_net_partage": 450000,
+   "nature": "autre"
+  },
+  "attendus": [
+   {
+    "libelle": "Droit de partage",
+    "valeur": 11250,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOFiP, BOI-ENR-PTG-10-30",
+  "url": "https://bofip.impots.gouv.fr/bofip/1502-PGP.html/identifiant=BOI-ENR-PTG-10-30-20200630",
+  "annee": 2026
+ },
+ {
+  "calculateur": "frais_notaire",
+  "titre": "Appartement ancien de 300 000 € dans le Val-de-Marne",
+  "enonce": "Des acheteurs déjà propriétaires achètent un appartement ancien 300 000 € dans le Val-de-Marne.",
+  "parametres": {
+   "prix": 300000,
+   "type_bien": "ancien",
+   "departement": 94
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de mutation",
+    "valeur": 18956,
+    "tolerance": 1
+   }
+  ],
+  "source": "Office notarial, achat immobilier 2026 (jbbullet.notaires.fr)",
+  "url": "https://jbbullet.notaires.fr/achat-immobilier-2026-ce-qui-change/",
+  "annee": 2026
+ },
+ {
+  "calculateur": "frais_notaire",
+  "titre": "Même achat, première résidence principale",
+  "enonce": "Des primo-accédants achètent leur résidence principale, un appartement ancien à 300 000 € dans le Val-de-Marne.",
+  "parametres": {
+   "prix": 300000,
+   "type_bien": "ancien",
+   "departement": 94,
+   "premiere_propriete": true
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de mutation",
+    "valeur": 17420,
+    "tolerance": 1
+   }
+  ],
+  "source": "Office notarial, achat immobilier 2026 (jbbullet.notaires.fr)",
+  "url": "https://jbbullet.notaires.fr/achat-immobilier-2026-ce-qui-change/",
+  "annee": 2026
+ },
+ {
+  "calculateur": "frais_notaire",
+  "titre": "Maison ancienne de 240 000 € en Eure-et-Loir",
+  "enonce": "Une maison ancienne est achetée 240 000 € en Eure-et-Loir, au taux normal des droits.",
+  "parametres": {
+   "prix": 240000,
+   "type_bien": "ancien",
+   "departement": 28
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de mutation",
+    "valeur": 15164.4,
+    "tolerance": 1
+   }
+  ],
+  "source": "Office notarial, prix net vendeur et frais inclus (vianney-coudiere.notaires.fr)",
+  "url": "https://vianney-coudiere.notaires.fr/guides/prix-net-vendeur-frais-inclus-annonce",
+  "annee": 2026
+ },
+ {
+  "calculateur": "frais_notaire",
+  "titre": "Logement neuf de 100 000 € hors taxes",
+  "enonce": "Un logement neuf est vendu 100 000 € hors taxes, soit 120 000 € TVA comprise.",
+  "parametres": {
+   "prix": 120000,
+   "type_bien": "neuf",
+   "departement": 75
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de mutation",
+    "valeur": 715,
+    "tolerance": 1
+   }
+  ],
+  "source": "impots.gouv.fr, frais au notaire lors d'un achat",
+  "url": "https://www.impots.gouv.fr/particulier/questions/jachete-un-bien-immobilier-quaurai-je-payer-comme-frais-au-notaire",
+  "annee": 2026,
+  "note": "715 € est l'addition des 700 € de taxe et des 15 € de frais d'assiette publiés. Le prix TTC de 120 000 € est déduit du prix hors taxes de la page. La contribution de sécurité immobilière (100 € sur la page, 120 € dans le calculateur qui part du prix TTC) n'est pas comparée ici."
+ },
+ {
+  "calculateur": "credit",
+  "titre": "250 000 € sur 20 ans à 3,25 %",
+  "enonce": "Un ménage emprunte 250 000 € sur 20 ans à 3,25 %, hors assurance.",
+  "parametres": {
+   "capital": 250000,
+   "taux_annuel_pct": 3.25,
+   "duree_ans": 20
+  },
+  "attendus": [
+   {
+    "libelle": "Mensualité",
+    "valeur": 1418,
+    "tolerance": 1
+   }
+  ],
+  "source": "Les clés de la banque, taux de crédit immobilier 2026",
+  "url": "https://www.lesclesdelabanque.com/particulier/taux-credit-immobilier-2026-projet/",
+  "annee": 2026,
+  "note": "Montant arrondi à l'euro par la page. Elle annonce aussi environ 90 300 € d'intérêts."
+ },
+ {
+  "calculateur": "credit",
+  "titre": "200 000 € sur 16 ans à 3,8 %",
+  "enonce": "Un ménage emprunte 200 000 € sur 16 ans à 3,8 %, hors assurance.",
+  "parametres": {
+   "capital": 200000,
+   "taux_annuel_pct": 3.8,
+   "duree_ans": 16
+  },
+  "attendus": [
+   {
+    "libelle": "Coût total du crédit",
+    "valeur": 67230,
+    "tolerance": 1
+   }
+  ],
+  "source": "La finance pour tous, livret crédit immobilier",
+  "url": "https://www.lafinancepourtous.com/html/IMG/pdf/Credit-immo_WEB.pdf",
+  "annee": 2026
+ },
+ {
+  "calculateur": "tableau_amortissement",
+  "titre": "200 000 € à 3,5 % avec assurance",
+  "enonce": "Un ménage emprunte 200 000 € sur 20 ans à 3,5 %, avec une assurance de 0,30 % calculée sur le capital de départ.",
+  "parametres": {
+   "capital": 200000,
+   "taux_annuel_pct": 3.5,
+   "duree_ans": 20,
+   "taux_assurance_pct": 0.3
+  },
+  "attendus": [
+   {
+    "libelle": "Mensualité",
+    "valeur": 1210,
+    "tolerance": 1
+   }
+  ],
+  "source": "Les clés de la banque, remboursement du crédit immobilier",
+  "url": "https://www.lesclesdelabanque.com/particulier/remboursement-credit-immobilier/",
+  "annee": 2026,
+  "note": "Montant arrondi à l'euro par la page. La première et la dernière lignes annuelles publiées (7 031 / 6 888 / 600 et 13 659 / 260 / 600) sont celles du calculateur."
+ },
+ {
+  "calculateur": "tableau_amortissement",
+  "titre": "200 000 € sur 19 ans à 3,8 %",
+  "enonce": "Un ménage emprunte 200 000 € sur 19 ans à 3,8 %, hors assurance.",
+  "parametres": {
+   "capital": 200000,
+   "taux_annuel_pct": 3.8,
+   "duree_ans": 19
+  },
+  "attendus": [
+   {
+    "libelle": "Coût total",
+    "valeur": 81117,
+    "tolerance": 1
+   }
+  ],
+  "source": "La finance pour tous, livret crédit immobilier",
+  "url": "https://www.lafinancepourtous.com/html/IMG/pdf/Credit-immo_WEB.pdf",
+  "annee": 2026
+ },
+ {
+  "calculateur": "pret_relais",
+  "titre": "Relais à 80 % sur un bien de 200 000 €",
+  "enonce": "Un bien de 200 000 €, sans prêt en cours, est mis en vente. La banque avance 80 % de sa valeur à 5 % pendant un an.",
+  "parametres": {
+   "valeur_bien_vendu": 200000,
+   "capital_restant_du": 0,
+   "quotite_pct": 80,
+   "taux_relais_pct": 5,
+   "duree_relais_mois": 12,
+   "prix_achat": 300000,
+   "frais_acquisition": 0,
+   "taux_complementaire_pct": 3.5,
+   "duree_complementaire_ans": 20
+  },
+  "attendus": [
+   {
+    "libelle": "Relais disponible",
+    "valeur": 160000,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Coût du relais",
+    "valeur": 8000,
+    "tolerance": 1
+   }
+  ],
+  "source": "ANIL, étude sur les prêts relais (2008)",
+  "url": "https://www.anil.org/documentation/etudes-eclairages/2008/prets-relais-faut-il-etre-inquiet/prets-relais-faut-il-etre-inquiet/",
+  "annee": 2008,
+  "note": "L'achat de 300 000 € et le prêt complémentaire sont ajoutés pour faire tourner le calculateur ; ils ne changent pas les deux montants comparés."
+ },
+ {
+  "calculateur": "pret_relais",
+  "titre": "Relais à 50 % et prêt complémentaire",
+  "enonce": "Un ménage vend une maison estimée 220 000 € et en achète une à 300 000 €. La banque avance la moitié de l'estimation.",
+  "parametres": {
+   "valeur_bien_vendu": 220000,
+   "capital_restant_du": 0,
+   "quotite_pct": 50,
+   "taux_relais_pct": 4,
+   "duree_relais_mois": 24,
+   "prix_achat": 300000,
+   "frais_acquisition": 0,
+   "taux_complementaire_pct": 3.5,
+   "duree_complementaire_ans": 20
+  },
+  "attendus": [
+   {
+    "libelle": "Relais disponible",
+    "valeur": 110000,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Prêt complémentaire",
+    "valeur": 190000,
+    "tolerance": 1
+   }
+  ],
+  "source": "Les clés de la banque, mini-guide du crédit relais",
+  "url": "https://www.lesclesdelabanque.com/uploads/2020/12/Mini-Guide-31-credit-relais-immobilier.pdf",
+  "annee": 2020,
+  "note": "Les taux ne figurent pas dans l'exemple ; ils ne changent pas les deux montants comparés."
+ },
+ {
+  "calculateur": "pret_relais",
+  "titre": "Relais avec un prêt encore en cours",
+  "enonce": "Un appartement estimé 520 000 € supporte encore 120 000 € de prêt. La banque retient 70 % de sa valeur.",
+  "parametres": {
+   "valeur_bien_vendu": 520000,
+   "capital_restant_du": 120000,
+   "quotite_pct": 70,
+   "taux_relais_pct": 4,
+   "prix_achat": 600000,
+   "frais_acquisition": 0,
+   "taux_complementaire_pct": 3.5,
+   "duree_complementaire_ans": 20
+  },
+  "attendus": [
+   {
+    "libelle": "Relais disponible",
+    "valeur": 244000,
+    "tolerance": 1
+   }
+  ],
+  "source": "CIC, fonctionnement du prêt relais",
+  "url": "https://www.cic.fr/fr/particuliers/credits/fonctionnement-pret-relais.html",
+  "annee": 2026,
+  "note": "Source bancaire. L'achat et les taux sont ajoutés et ne changent pas le montant comparé."
+ },
+ {
+  "calculateur": "pret_relais",
+  "titre": "Relais et prêt long, achat de 250 000 €",
+  "enonce": "Un bien de 150 000 € avec 60 000 € de prêt restant est vendu pour en acheter un à 250 000 €, plus 19 000 € de frais. Relais à 70 %.",
+  "parametres": {
+   "valeur_bien_vendu": 150000,
+   "capital_restant_du": 60000,
+   "quotite_pct": 70,
+   "taux_relais_pct": 3.96,
+   "prix_achat": 250000,
+   "frais_acquisition": 19000,
+   "apport": 0,
+   "taux_complementaire_pct": 3.96,
+   "duree_complementaire_ans": 20
+  },
+  "attendus": [
+   {
+    "libelle": "Relais disponible",
+    "valeur": 45000,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Prêt complémentaire",
+    "valeur": 224000,
+    "tolerance": 1
+   }
+  ],
+  "source": "Empruntis, exemple de prêt relais",
+  "url": "https://www.empruntis.com/financement/prets-bancaires/pret-relais/pret-relais-exemple/",
+  "annee": 2026,
+  "note": "Source d'un courtier. Le coût du relais publié (4 535 €) n'est pas comparé : il paraît comprendre une assurance que la page ne chiffre pas."
+ },
+ {
+  "calculateur": "lissage_prets",
+  "titre": "Prêt principal et prêt à taux zéro différé",
+  "enonce": "Un ménage emprunte 170 000 € sur 20 ans à 3,5 % et 120 000 € à taux zéro, remboursés sur 15 ans après 10 ans de différé.",
+  "parametres": {
+   "capital": 170000,
+   "taux_annuel_pct": 3.5,
+   "duree_ans": 20,
+   "pret_2_capital": 120000,
+   "pret_2_taux_pct": 0,
+   "pret_2_duree_ans": 15,
+   "pret_2_differe_mois": 120
+  },
+  "attendus": [
+   {
+    "libelle": "Sans lissage, au départ",
+    "valeur": 986,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Sans lissage, au plus lourd",
+    "valeur": 1653,
+    "tolerance": 1
+   }
+  ],
+  "source": "Crédit Agricole, lissage de prêt",
+  "url": "https://e-immobilier.credit-agricole.fr/conseils/financement/lissage-pret",
+  "annee": 2026,
+  "note": "Source bancaire. Seules les échéances sans lissage sont comparées : le lissage publié suit deux paliers (1 209 € puis 1 126 €), le calculateur en calcule un seul, constant."
+ },
+ {
+  "calculateur": "lissage_prets",
+  "titre": "Prêt sur 25 ans lissé avec un prêt à taux zéro",
+  "enonce": "Un ménage emprunte 200 000 € sur 25 ans à 3,5 %. Un prêt à taux zéro s'y ajoute : 500 € par mois pendant 12 ans après 8 ans de différé.",
+  "parametres": {
+   "capital": 200000,
+   "taux_annuel_pct": 3.5,
+   "duree_ans": 25,
+   "pret_2_capital": 72000,
+   "pret_2_taux_pct": 0,
+   "pret_2_duree_ans": 12,
+   "pret_2_differe_mois": 96
+  },
+  "attendus": [
+   {
+    "libelle": "Mensualité lissée",
+    "valeur": 1223,
+    "tolerance": 1
+   }
+  ],
+  "source": "Crédit Agricole, prêt lissé",
+  "url": "https://e-immobilier.credit-agricole.fr/conseils/financement/pret-lisse",
+  "annee": 2026,
+  "note": "Source bancaire. Le capital de 72 000 € est déduit de 144 mensualités de 500 €."
+ },
+ {
+  "calculateur": "lissage_prets",
+  "titre": "Prêt sur 20 ans lissé avec un prêt court",
+  "enonce": "Un ménage emprunte 200 000 € sur 20 ans à 3,5 %. Un autre prêt demande 300 € par mois pendant les 8 premières années.",
+  "parametres": {
+   "capital": 200000,
+   "taux_annuel_pct": 3.5,
+   "duree_ans": 20,
+   "pret_2_capital": 28800,
+   "pret_2_taux_pct": 0,
+   "pret_2_duree_ans": 8
+  },
+  "attendus": [
+   {
+    "libelle": "Mensualité lissée",
+    "valeur": 1308,
+    "tolerance": 1
+   }
+  ],
+  "source": "Crédit Agricole, prêt lissé",
+  "url": "https://e-immobilier.credit-agricole.fr/conseils/financement/pret-lisse",
+  "annee": 2026,
+  "accord": false,
+  "note": "Source bancaire. Le capital de 28 800 € est déduit de 96 mensualités de 300 €. Au taux de 3,5 %, les échéances publiées (1 008 € puis 1 308 €) rembourseraient environ 200 450 € et non 200 000 € : la formule exacte donne 1 305 €, comme le calculateur."
+ },
+ {
+  "calculateur": "capacite_acquisition",
+  "titre": "Prêt à taux zéro pour un appartement neuf en zone C",
+  "enonce": "Deux personnes achètent leur premier logement, un appartement neuf en zone C. Leur revenu fiscal de référence est de 30 000 €.",
+  "parametres": {
+   "revenus_mensuels": 3000,
+   "taux_annuel_pct": 3.5,
+   "duree_ans": 20,
+   "apport": 10000,
+   "departement": 23,
+   "zone_ptz": "c",
+   "type_bien": "neuf",
+   "personnes": 2,
+   "revenu_fiscal_reference": 30000,
+   "premiere_propriete": true,
+   "operation_ptz": "neuf_collectif"
+  },
+  "attendus": [
+   {
+    "libelle": "Prêt à taux zéro",
+    "valeur": 60000,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, prêt à taux zéro",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10871",
+  "annee": 2026,
+  "note": "Le salaire, le taux, la durée et l'apport sont ajoutés pour que l'opération dépasse le plafond de 150 000 € ; ils ne changent pas le montant du prêt à taux zéro."
+ },
+ {
+  "calculateur": "capacite_acquisition",
+  "titre": "Prêt à taux zéro pour une maison neuve en zone C",
+  "enonce": "Deux personnes achètent leur premier logement, une maison neuve en zone C. Leur revenu fiscal de référence est de 30 000 €.",
+  "parametres": {
+   "revenus_mensuels": 3000,
+   "taux_annuel_pct": 3.5,
+   "duree_ans": 20,
+   "apport": 10000,
+   "departement": 23,
+   "zone_ptz": "c",
+   "type_bien": "neuf",
+   "personnes": 2,
+   "revenu_fiscal_reference": 30000,
+   "premiere_propriete": true,
+   "operation_ptz": "neuf_individuel"
+  },
+  "attendus": [
+   {
+    "libelle": "Prêt à taux zéro",
+    "valeur": 30000,
+    "tolerance": 1
+   }
+  ],
+  "source": "Service-Public, prêt à taux zéro",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10871",
+  "annee": 2026,
+  "note": "Le salaire, le taux, la durée et l'apport sont ajoutés pour que l'opération dépasse le plafond de 150 000 € ; ils ne changent pas le montant du prêt à taux zéro."
+ },
+ {
+  "calculateur": "capacite_acquisition",
+  "titre": "Emprunter avec 3 000 € de revenus",
+  "enonce": "Un ménage gagne 3 000 € nets par mois et n'a pas d'autre crédit. Il emprunte sur 20 ans à 3,25 %, hors assurance.",
+  "parametres": {
+   "revenus_mensuels": 3000,
+   "taux_annuel_pct": 3.25,
+   "duree_ans": 20,
+   "apport": 0,
+   "departement": 75,
+   "type_bien": "ancien"
+  },
+  "attendus": [
+   {
+    "libelle": "Mensualité maximale",
+    "valeur": 1050,
+    "tolerance": 1
+   },
+   {
+    "libelle": "Capital empruntable",
+    "valeur": 185000,
+    "tolerance": 500
+   }
+  ],
+  "source": "Les clés de la banque, taux de crédit immobilier 2026",
+  "url": "https://www.lesclesdelabanque.com/particulier/taux-credit-immobilier-2026-projet/",
+  "annee": 2026,
+  "note": "La page arrondit le capital au millier d'euros, d'où la tolérance de 500 €."
+ },
+ {
+  "calculateur": "investissement_locatif",
+  "titre": "Rendement brut d'un appartement de 100 000 €",
+  "enonce": "Un appartement acheté 100 000 € est loué 600 € par mois.",
+  "parametres": {
+   "prix": 100000,
+   "type_bien": "ancien",
+   "departement": 35,
+   "apport": 20000,
+   "taux_annuel_pct": 3,
+   "duree_ans": 20,
+   "loyer_mensuel": 600,
+   "charges_annuelles": 1500,
+   "vacance_pct": 0,
+   "tmi_pct": "30",
+   "annee_revenus": 2026
+  },
+  "attendus": [
+   {
+    "libelle": "Rendement brut",
+    "valeur": 7.2,
+    "tolerance": 0.01
+   }
+  ],
+  "source": "Office notarial, investissement locatif (officeduparlement.notaires.fr)",
+  "url": "https://officeduparlement.notaires.fr/glossaire/notaire-investissement-locatif-rennes/",
+  "annee": 2026,
+  "note": "Valeur en pourcentage. Le financement, le département et la tranche d'imposition sont ajoutés et ne changent pas ce rendement."
+ },
+ {
+  "calculateur": "investissement_locatif",
+  "titre": "Rendement net d'un appartement de 100 000 €",
+  "enonce": "Un appartement acheté 100 000 € est loué 600 € par mois et coûte 1 500 € par an.",
+  "parametres": {
+   "prix": 100000,
+   "type_bien": "ancien",
+   "departement": 35,
+   "apport": 20000,
+   "taux_annuel_pct": 3,
+   "duree_ans": 20,
+   "loyer_mensuel": 600,
+   "charges_annuelles": 1500,
+   "vacance_pct": 0,
+   "tmi_pct": "30",
+   "annee_revenus": 2026
+  },
+  "attendus": [
+   {
+    "libelle": "Rendement net de charges",
+    "valeur": 5.7,
+    "tolerance": 0.01
+   }
+  ],
+  "source": "Office notarial, investissement locatif (officeduparlement.notaires.fr)",
+  "url": "https://officeduparlement.notaires.fr/glossaire/notaire-investissement-locatif-rennes/",
+  "annee": 2026,
+  "accord": false,
+  "note": "Valeur en pourcentage. Définitions différentes : la page divise par le prix seul, le calculateur par le prix augmenté des frais d'acquisition. Ce n'est pas une erreur de calcul."
+ },
+ {
+  "calculateur": "diagnostic_retraite",
+  "titre": "Carrière complète au taux plein",
+  "enonce": "Salarié né en 1964, 170 trimestres tous au régime général, revenu annuel moyen de 38 400 €, départ à 63 ans.",
+  "parametres": {
+   "annee_naissance": 1964,
+   "mois_naissance": 1,
+   "statut": "salarie",
+   "trimestres_acquis": 170,
+   "trimestres_regime": 170,
+   "annee_trimestres": 2026,
+   "sam": 38400,
+   "activite_jusqu_au_depart": false,
+   "age_depart_envisage": 63
+  },
+  "attendus": [
+   {
+    "libelle": "Pension brute par mois",
+    "valeur": 1600.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Montant de la retraite du salarié du secteur privé",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552",
+  "annee": 2026
+ },
+ {
+  "calculateur": "diagnostic_retraite",
+  "titre": "Carrière partagée entre deux régimes",
+  "enonce": "Salarié né en 1964, 170 trimestres dont 120 au régime général, revenu annuel moyen de 38 400 €, départ à 63 ans.",
+  "parametres": {
+   "annee_naissance": 1964,
+   "mois_naissance": 1,
+   "statut": "salarie",
+   "trimestres_acquis": 170,
+   "trimestres_regime": 120,
+   "annee_trimestres": 2026,
+   "sam": 38400,
+   "activite_jusqu_au_depart": false,
+   "age_depart_envisage": 63
+  },
+  "attendus": [
+   {
+    "libelle": "Pension brute par mois",
+    "valeur": 1129.41,
+    "tolerance": 1
+   }
+  ],
+  "source": "Montant de la retraite du salarié du secteur privé",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552",
+  "annee": 2026,
+  "note": "La source publie 13 552,94 € par an ; divisé par 12."
+ },
+ {
+  "calculateur": "diagnostic_retraite",
+  "titre": "Taux plein automatique à 67 ans",
+  "enonce": "Salarié né en 1964, 158 trimestres tous au régime général, revenu annuel moyen de 38 400 €, départ à 67 ans.",
+  "parametres": {
+   "annee_naissance": 1964,
+   "mois_naissance": 1,
+   "statut": "salarie",
+   "trimestres_acquis": 158,
+   "trimestres_regime": 158,
+   "annee_trimestres": 2026,
+   "sam": 38400,
+   "activite_jusqu_au_depart": false,
+   "age_depart_envisage": 67
+  },
+  "attendus": [
+   {
+    "libelle": "Pension brute par mois",
+    "valeur": 1487.06,
+    "tolerance": 1
+   }
+  ],
+  "source": "Montant de la retraite du salarié du secteur privé",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552",
+  "annee": 2026
+ },
+ {
+  "calculateur": "diagnostic_retraite",
+  "titre": "Décote sur la durée manquante à 65 ans",
+  "enonce": "Même assuré avec 158 trimestres, mais départ à 65 ans.",
+  "parametres": {
+   "annee_naissance": 1964,
+   "mois_naissance": 1,
+   "statut": "salarie",
+   "trimestres_acquis": 158,
+   "trimestres_regime": 158,
+   "annee_trimestres": 2026,
+   "sam": 38400,
+   "activite_jusqu_au_depart": false,
+   "age_depart_envisage": 65
+  },
+  "attendus": [
+   {
+    "libelle": "Pension brute par mois",
+    "valeur": 1338.35,
+    "tolerance": 1
+   }
+  ],
+  "source": "Montant de la retraite du salarié du secteur privé",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552",
+  "annee": 2026
+ },
+ {
+  "calculateur": "diagnostic_retraite",
+  "titre": "Décote de 11 trimestres à 63 ans",
+  "enonce": "Salarié né en 1964, 159 trimestres, salaire annuel moyen de 30 000 €, départ à 63 ans.",
+  "parametres": {
+   "annee_naissance": 1964,
+   "mois_naissance": 1,
+   "statut": "salarie",
+   "trimestres_acquis": 159,
+   "trimestres_regime": 159,
+   "annee_trimestres": 2026,
+   "sam": 30000,
+   "activite_jusqu_au_depart": false,
+   "age_depart_envisage": 63
+  },
+  "attendus": [
+   {
+    "libelle": "Pension brute par mois",
+    "valeur": 1008.36,
+    "tolerance": 1
+   }
+  ],
+  "source": "Rachat de trimestres de retraite (versement pour la retraite)",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15675",
+  "annee": 2026,
+  "note": "La source publie 12 100,37 € par an ; divisé par 12."
+ },
+ {
+  "calculateur": "rachat_trimestres",
+  "titre": "Un trimestre à 45 ans, taux seul, revenu sous 75 % du plafond",
+  "enonce": "Demande déposée en 2026 à 45 ans, taux seul, revenu sous 75 % du plafond (30000 € par an).",
+  "parametres": {
+   "annee_naissance": 1981,
+   "mois_naissance": 1,
+   "trimestres_rachetes": 1,
+   "option_rachat": "taux_seul",
+   "revenu_moyen": 30000
+  },
+  "attendus": [
+   {
+    "libelle": "Coût du rachat",
+    "valeur": 2366.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Circulaire Cnav 2026-04, barème des versements pour la retraite 2026",
+  "url": "https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2026_04_05022026.pdf",
+  "annee": 2026
+ },
+ {
+  "calculateur": "rachat_trimestres",
+  "titre": "Un trimestre à 50 ans, taux et durée, revenu au-dessus du plafond",
+  "enonce": "Demande déposée en 2026 à 50 ans, taux et durée, revenu au-dessus du plafond (60000 € par an).",
+  "parametres": {
+   "annee_naissance": 1976,
+   "mois_naissance": 1,
+   "trimestres_rachetes": 1,
+   "option_rachat": "taux_duree",
+   "revenu_moyen": 60000
+  },
+  "attendus": [
+   {
+    "libelle": "Coût du rachat",
+    "valeur": 5279.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Circulaire Cnav 2026-04, barème des versements pour la retraite 2026",
+  "url": "https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2026_04_05022026.pdf",
+  "annee": 2026
+ },
+ {
+  "calculateur": "rachat_trimestres",
+  "titre": "Un trimestre à 62 ans, taux et durée, revenu au-dessus du plafond",
+  "enonce": "Demande déposée en 2026 à 62 ans, taux et durée, revenu au-dessus du plafond (60000 € par an).",
+  "parametres": {
+   "annee_naissance": 1964,
+   "mois_naissance": 1,
+   "trimestres_rachetes": 1,
+   "option_rachat": "taux_duree",
+   "revenu_moyen": 60000
+  },
+  "attendus": [
+   {
+    "libelle": "Coût du rachat",
+    "valeur": 6684.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Circulaire Cnav 2026-04, barème des versements pour la retraite 2026",
+  "url": "https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2026_04_05022026.pdf",
+  "annee": 2026
+ },
+ {
+  "calculateur": "per_deduction",
+  "titre": "Salarié avec un plan obligatoire en entreprise",
+  "enonce": "Salarié à 50 000 € net, 3 000 € déjà versés sur un plan obligatoire, 2 000 € versés sur un PER individuel.",
+  "parametres": {
+   "versement": 2000,
+   "revenus_professionnels": 50000,
+   "revenu_imposable": 45000,
+   "situation": "celibataire",
+   "annee_revenus": 2023,
+   "statut": "salarie",
+   "cotisations_deja_deduites": 3000
+  },
+  "attendus": [
+   {
+    "libelle": "Plafond disponible",
+    "valeur": 1500.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "BOI-IR-BASE-20-50-20, § 390",
+  "url": "https://bofip.impots.gouv.fr/bofip/1124-PGP.html/identifiant=BOI-IR-BASE-20-50-20-20260217",
+  "annee": 2023,
+  "note": "La source raisonne sur un plafond de la sécurité sociale théorique de 40 000 €. L'année 2023 est choisie pour que le plancher de 10 % du plafond ne joue pas, comme dans l'exemple."
+ },
+ {
+  "calculateur": "per_deduction",
+  "titre": "Plafond minimum des versements de 2026",
+  "enonce": "Personne sans revenu professionnel en 2025 qui verse sur un PER en 2026.",
+  "parametres": {
+   "versement": 5000,
+   "revenus_professionnels": 0,
+   "revenu_imposable": 30000,
+   "situation": "celibataire",
+   "annee_revenus": 2026,
+   "statut": "salarie"
+  },
+  "attendus": [
+   {
+    "libelle": "Plafond disponible",
+    "valeur": 4710.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Plan d'épargne retraite (PER)",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34982",
+  "annee": 2026
+ },
+ {
+  "calculateur": "epargne",
+  "titre": "Doublement à 2 % en 35 ans",
+  "enonce": "1 000 € placés à 2 % par an pendant 35 ans, sans versement.",
+  "parametres": {
+   "capital_initial": 1000,
+   "versement_mensuel": 0,
+   "taux_annuel_pct": 2,
+   "duree_ans": 35
+  },
+  "attendus": [
+   {
+    "libelle": "Capital à 35 ans",
+    "valeur": 2000.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Les livrets d'épargne, La finance pour tous",
+  "url": "https://www.lafinancepourtous.com/enseignants/mathematiques/fiches-d-education-financiere/les-livrets-depargne-2/",
+  "annee": 2026,
+  "note": "Règle des 70, donc valeur arrondie par la source (valeur exacte : 1 999,89 €)."
+ },
+ {
+  "calculateur": "diagnostic_prevoyance",
+  "titre": "Rente après un accident du travail à 20 % d'incapacité",
+  "enonce": "Salarié à 35 000 € par an, taux d'incapacité permanente de 20 % après un accident du travail.",
+  "parametres": {
+   "statut": "salarie",
+   "cause_arret": "accident_travail",
+   "annee_naissance": 1985,
+   "revenu_brut_annuel": 35000,
+   "revenu_net_annuel": 27300,
+   "taux_incapacite_pct": 20,
+   "situation_couple": "seul"
+  },
+  "attendus": [
+   {
+    "libelle": "Invalidité totale : revenu net par mois",
+    "valeur": 291.67,
+    "tolerance": 1
+   }
+  ],
+  "source": "Accident du travail : indemnisation en cas d'incapacité permanente",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14840",
+  "annee": 2026,
+  "note": "La source publie 3 500 € par an, divisé par 12. Exemple donné pour une consolidation avant le 1er novembre 2026."
+ },
+ {
+  "calculateur": "diagnostic_prevoyance",
+  "titre": "Capital décès de la sécurité sociale",
+  "enonce": "Décès d'un salarié du secteur privé en décembre 2026, sans contrat de prévoyance.",
+  "parametres": {
+   "statut": "salarie",
+   "annee_naissance": 1985,
+   "revenu_brut_annuel": 24000,
+   "revenu_net_annuel": 18700,
+   "situation_couple": "seul"
+  },
+  "attendus": [
+   {
+    "libelle": "Capitaux versés au décès",
+    "valeur": 4009.0,
+    "tolerance": 1
+   }
+  ],
+  "source": "Capital décès versé pour le décès d'un salarié du secteur privé",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F3005",
+  "annee": 2026
+ }
+]

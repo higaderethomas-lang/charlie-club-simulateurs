@@ -1,0 +1,135 @@
+{
+  "parametres": {
+    "annee_naissance": 1980,
+    "mois_naissance": 5,
+    "statut": "salarie",
+    "enfants_eleves": 2,
+    "mere": true,
+    "trimestres_rachetes": 8,
+    "option_rachat": "taux_duree",
+    "revenu_moyen": 60000,
+    "age_depart_envisage": 64,
+    "annee_debut_activite": 2005,
+    "mois_debut_activite": 9,
+    "revenu_debut_activite": 30000,
+    "revenu_brut_annuel": 60000,
+    "revenu_net_annuel": 46500,
+    "evolution_revenu_pct": 1,
+    "revenu_imposable": 80000,
+    "situation": "couple",
+    "enfants": 2,
+    "domicile": "metropole",
+    "revenu_fiscal_reference": 80000
+  },
+  "attendu": {
+    "calculateur": "rachat_trimestres",
+    "kpis": [
+      {
+        "libelle": "Coût du rachat",
+        "valeur": "38 352 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Gain de pension nette par mois",
+        "valeur": "91 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Économie d'impôt",
+        "valeur": "6 594 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Coût net d'impôt",
+        "valeur": "31 758 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Récupération",
+        "valeur": "29,1 ans",
+        "sens": -1
+      }
+    ],
+    "lecture": [
+      "8 trimestres rachetés (taux et durée d'assurance) coûtent 38 352 € au barème, soit 4 794 € par trimestre à 46 ans.",
+      "Au départ du 01/06/2044 (64 ans), 8 trimestres rachetés (taux et durée d'assurance) font gagner 91 € nets par mois.",
+      "Le coût net d'impôt de 31 758 € se récupère en 29,1 ans de retraite."
+    ],
+    "hypotheses": [
+      "Coût : Art. L351-14-1 et D351-8 du code de la sécurité sociale ; barème de l'arrêté du 21 octobre 2012, inchangé, publié pour les demandes de 2026 par la circulaire Cnav n° 2026-04 du 5 février 2026 (annexe) ; âge à la demande, moyenne des salaires ou revenus des trois dernières années, option choisie.",
+      "Gain : la pension projetée sur la carrière déclarée, avec et sans les 8 trimestres, au même départ ; en euros d'aujourd'hui.",
+      "Récupération : le coût net de l'économie d'impôt, divisé par le gain net annuel, sans revalorisation ni actualisation.",
+      "Le rachat des caisses libérales, de la fonction publique et des complémentaires n'est pas chiffré ici : chaque caisse a son barème.",
+      "Économie d'impôt : Versement déductible du revenu imposable (art. 83, 1° quater et 154 bis du code général des impôts), l'impôt du foyer recalculé au barème."
+    ],
+    "tableau": {
+      "titre": "Le rachat",
+      "colonnes": [
+        "",
+        "Sans rachat",
+        "Avec rachat"
+      ],
+      "lignes": [
+        [
+          "Trimestres au départ",
+          "173",
+          "181"
+        ],
+        [
+          "Décote (trimestres)",
+          "0",
+          "0"
+        ],
+        [
+          "Pension brute par mois",
+          "3 135 €",
+          "3 235 €"
+        ],
+        [
+          "Pension nette par mois",
+          "2 839 €",
+          "2 930 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "Le coût au barème",
+        "colonnes": [
+          "",
+          ""
+        ],
+        "lignes": [
+          [
+            "Âge à la demande",
+            "46 ans"
+          ],
+          [
+            "Option",
+            "taux et durée d'assurance"
+          ],
+          [
+            "Moyenne des revenus",
+            "60 000 € (au-delà du plafond)"
+          ],
+          [
+            "Coût d'un trimestre",
+            "4 794 €"
+          ],
+          [
+            "Trimestres rachetés",
+            "8"
+          ],
+          [
+            "Coût total",
+            "38 352 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [],
+    "internes": [],
+    "comparaison": null
+  }
+}

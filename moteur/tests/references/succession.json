@@ -1,0 +1,106 @@
+{
+  "parametres": {
+    "part_taxable": 350000,
+    "lien": "enfant",
+    "heritiers_meme_part": 2,
+    "abattement_consomme": 40000,
+    "base_taxable_anterieure": 10000,
+    "capitaux_avant_70": 200000,
+    "primes_apres_70": 60000,
+    "abattement_757b_disponible": 30500
+  },
+  "attendu": {
+    "calculateur": "succession",
+    "kpis": [
+      {
+        "libelle": "Droits des 2 héritiers",
+        "valeur": "145 996 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Droits par héritier",
+        "valeur": "72 998 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Net transmis par héritier",
+        "valeur": "537 002 €",
+        "sens": 1
+      },
+      {
+        "libelle": "Ponction globale",
+        "valeur": "12 %",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Sur une part de 350 000 € (379 500 € avec les primes réintégrées), l'abattement de 60 000 € laisse 319 500 € taxables : 63 498 € de droits de succession.",
+      "L'assurance-vie alimentée avant 70 ans (200 000 €) suit son propre régime : 9 500 € de prélèvement (990 I : abattement de 152 500 €, puis 20 % et 31,25 % sur la part taxable au-delà de 700 000 €).",
+      "29 500 € de primes versées après 70 ans dépassent l'abattement de 30 500 € et rejoignent l'assiette des droits (757 B) ; les produits restent exonérés.",
+      "Au total, 72 998 € de droits et prélèvements : le bénéficiaire reçoit 537 002 € nets, soit une ponction de 12 %.",
+      "Les 2 héritiers recevant chacun cette même part, la succession acquitte 145 996 € de droits et prélèvements au total."
+    ],
+    "hypotheses": [
+      "La part de l'héritier est celle indiquée : le diagnostic succession calcule la dévolution et la réserve à partir du foyer.",
+      "Références : barème et abattements des droits de succession (articles 777 et 779 du CGI), barèmes en vigueur en 2026."
+    ],
+    "tableau": {
+      "titre": "Du montant reçu au net transmis",
+      "colonnes": [
+        "Étape",
+        "Montant"
+      ],
+      "lignes": [
+        [
+          "Part reçue dans la succession",
+          "350 000 €"
+        ],
+        [
+          "Capitaux d'assurance-vie (primes après 70 ans)",
+          "60 000 €"
+        ],
+        [
+          "dont la part au-delà de l'abattement, ajoutée à l'assiette (757 B)",
+          "29 500 €"
+        ],
+        [
+          "Abattement personnel",
+          "-60 000 €"
+        ],
+        [
+          "Base taxable au barème",
+          "319 500 €"
+        ],
+        [
+          "Droits de succession",
+          "63 498 €"
+        ],
+        [
+          "Capitaux d'assurance-vie (primes avant 70 ans)",
+          "200 000 €"
+        ],
+        [
+          "Prélèvement de l'article 990 I",
+          "9 500 €"
+        ],
+        [
+          "Total des droits et prélèvements",
+          "72 998 €"
+        ],
+        [
+          "Net transmis",
+          "537 002 €"
+        ],
+        [
+          "Ponction globale",
+          "12 %"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [],
+    "graphiques": [],
+    "internes": [],
+    "comparaison": null
+  }
+}

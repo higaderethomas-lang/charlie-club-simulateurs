@@ -1,0 +1,469 @@
+{
+  "parametres": {
+    "capital": 250000,
+    "taux_annuel_pct": 3.4,
+    "duree_ans": 20,
+    "taux_assurance_pct": 0.3,
+    "mode_assurance": "capital_restant",
+    "type_pret": "amortissable",
+    "differe_mois": 12,
+    "type_differe": "total",
+    "frais_dossier": 900,
+    "frais_garantie": 2800,
+    "revenus_mensuels": 5500,
+    "mois_anticipe": 72,
+    "montant_anticipe": 40000,
+    "mode_anticipe": "baisser_echeance"
+  },
+  "attendu": {
+    "calculateur": "tableau_amortissement",
+    "kpis": [
+      {
+        "libelle": "Mensualité",
+        "valeur": "62,50 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Coût total",
+        "valeur": "119 936 €",
+        "sens": -1
+      },
+      {
+        "libelle": "TAEG",
+        "valeur": "3,92 %",
+        "sens": 0
+      },
+      {
+        "libelle": "Total remboursé",
+        "valeur": "369 936 €",
+        "sens": -1
+      },
+      {
+        "libelle": "Taux d'effort",
+        "valeur": "28,2 %",
+        "sens": 0
+      }
+    ],
+    "lecture": [
+      "Pour 250 000 € sur 21 ans à 3,4 %, la mensualité est de 62,50 €, dont 62,50 € d'assurance.",
+      "Le prêt coûte 119 936 € : 106 811 € d'intérêts, 9 425 € d'assurance et 3 700 € de frais. Le client rembourse 369 936 € au total.",
+      "Le TAEG ressort à 3,92 % : c'est le seul taux qui compare deux offres, parce qu'il intègre l'assurance et les frais.",
+      "Le TAEG de 3,92 % reste sous le seuil de l'usure d'un prêt immobilier à taux fixe de 20 ans et plus (5,4 % au 4e trimestre 2026).",
+      "L'assurance est calculée sur le capital restant dû : elle décroît de 63 € le premier mois vers zéro au terme.",
+      "Les 12 premiers mois sont en différé total : le client ne paie que l'assurance, les intérêts s'ajoutent au capital dû, qui grossit avant de s'amortir.",
+      "Le taux d'effort ressort à 28,2 % des revenus, sous le repère HCSF de 35 %."
+    ],
+    "hypotheses": [
+      "Mensualité arrondie au centime comme au contrat : la dernière absorbe l'écart, elle n'est pas égale aux précédentes.",
+      "Taux nominal proportionnel (annuel divisé par douze), terme échu : la convention du crédit immobilier français.",
+      "L'indemnité de remboursement anticipé retient le plus faible des deux plafonds légaux ; un contrat peut prévoir moins, jamais plus, et certains cas en dispensent (mutation, décès, cessation d'activité).",
+      "Le TAEG intègre l'assurance et les frais indiqués ; les autres frais n'y sont pas. Il ne se compare pas au taux affiché par la banque mais au seuil de l'usure du trimestre de l'offre.",
+      "Repères HCSF : 35 % d'effort assurance comprise, 25 ans, portés à 27 ans quand l'entrée en jouissance est décalée (VEFA, construction, travaux d'au moins 10 %). La tolérance est appliquée dès qu'un différé est prévu.",
+      "Seuil de l'usure (code de la consommation, art. L314-6) : taux effectif moyen du trimestre précédent majoré d'un tiers, comparé au TAEG assurance et frais compris ; Avis du 25 septembre 2026, NOR ECOT2625422V, JORF n° 0225 du 26 septembre 2026, texte n° 79 (JORFTEXT000054903528).",
+      "Différé total : les intérêts du différé sont capitalisés, puis amortis avec le capital ; l'assurance reste payée pendant le différé."
+    ],
+    "tableau": {
+      "titre": "Échéancier, année par année",
+      "colonnes": [
+        "Année",
+        "Intérêts",
+        "Capital amorti",
+        "Assurance",
+        "Mensualités de l'année",
+        "Capital restant"
+      ],
+      "lignes": [
+        [
+          "1",
+          "8 634 €",
+          "-8 634 €",
+          "762 €",
+          "762 €",
+          "258 634 €"
+        ],
+        [
+          "2",
+          "8 651 €",
+          "9 189 €",
+          "763 €",
+          "18 604 €",
+          "249 444 €"
+        ],
+        [
+          "3",
+          "8 334 €",
+          "9 507 €",
+          "735 €",
+          "18 576 €",
+          "239 938 €"
+        ],
+        [
+          "4",
+          "8 006 €",
+          "9 835 €",
+          "706 €",
+          "18 547 €",
+          "230 102 €"
+        ],
+        [
+          "5",
+          "7 666 €",
+          "10 175 €",
+          "676 €",
+          "18 517 €",
+          "219 928 €"
+        ],
+        [
+          "6",
+          "7 315 €",
+          "10 526 €",
+          "645 €",
+          "18 486 €",
+          "209 402 €"
+        ],
+        [
+          "7",
+          "6 951 €",
+          "10 890 €",
+          "613 €",
+          "18 454 €",
+          "198 512 €"
+        ],
+        [
+          "8",
+          "6 575 €",
+          "11 266 €",
+          "580 €",
+          "18 421 €",
+          "187 246 €"
+        ],
+        [
+          "9",
+          "6 186 €",
+          "11 655 €",
+          "546 €",
+          "18 386 €",
+          "175 591 €"
+        ],
+        [
+          "10",
+          "5 783 €",
+          "12 057 €",
+          "510 €",
+          "18 351 €",
+          "163 534 €"
+        ],
+        [
+          "11",
+          "5 367 €",
+          "12 474 €",
+          "474 €",
+          "18 314 €",
+          "151 061 €"
+        ],
+        [
+          "12",
+          "4 936 €",
+          "12 904 €",
+          "436 €",
+          "18 276 €",
+          "138 156 €"
+        ],
+        [
+          "13",
+          "4 491 €",
+          "13 350 €",
+          "396 €",
+          "18 237 €",
+          "124 806 €"
+        ],
+        [
+          "14",
+          "4 030 €",
+          "13 811 €",
+          "356 €",
+          "18 196 €",
+          "110 995 €"
+        ],
+        [
+          "15",
+          "3 553 €",
+          "14 288 €",
+          "313 €",
+          "18 154 €",
+          "96 707 €"
+        ],
+        [
+          "16",
+          "3 059 €",
+          "14 782 €",
+          "270 €",
+          "18 111 €",
+          "81 925 €"
+        ],
+        [
+          "17",
+          "2 549 €",
+          "15 292 €",
+          "225 €",
+          "18 066 €",
+          "66 633 €"
+        ],
+        [
+          "18",
+          "2 021 €",
+          "15 820 €",
+          "178 €",
+          "18 019 €",
+          "50 813 €"
+        ],
+        [
+          "19",
+          "1 474 €",
+          "16 366 €",
+          "130 €",
+          "17 971 €",
+          "34 447 €"
+        ],
+        [
+          "20",
+          "909 €",
+          "16 932 €",
+          "80 €",
+          "17 921 €",
+          "17 515 €"
+        ],
+        [
+          "21",
+          "324 €",
+          "17 515 €",
+          "29 €",
+          "17 868 €",
+          "0 €"
+        ]
+      ]
+    },
+    "avertissements": [],
+    "tableaux": [
+      {
+        "titre": "Mensualité selon le taux et la durée",
+        "colonnes": [
+          "Durée",
+          "2,4 %",
+          "2,9 %",
+          "3,4 %",
+          "3,9 %",
+          "4,4 %"
+        ],
+        "lignes": [
+          [
+            "10 ans",
+            "2 408 €",
+            "2 465 €",
+            "2 523 €",
+            "2 582 €",
+            "2 641 €"
+          ],
+          [
+            "15 ans",
+            "1 718 €",
+            "1 777 €",
+            "1 837 €",
+            "1 899 €",
+            "1 962 €"
+          ],
+          [
+            "20 ans",
+            "1 375 €",
+            "1 437 €",
+            "1 500 €",
+            "1 564 €",
+            "1 631 €"
+          ],
+          [
+            "25 ans",
+            "1 171 €",
+            "1 235 €",
+            "1 301 €",
+            "1 368 €",
+            "1 438 €"
+          ]
+        ]
+      }
+    ],
+    "graphiques": [
+      {
+        "titre": "Capital restant dû à la fin de chaque année du prêt",
+        "nature": "aire",
+        "abscisses": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21"
+        ],
+        "series": [
+          {
+            "libelle": "Capital restant dû",
+            "valeurs": [
+              258633.72,
+              249444.3,
+              239937.53,
+              230102.44,
+              219927.7,
+              209401.57,
+              198511.93,
+              187246.21,
+              175591.44,
+              163534.17,
+              151060.5,
+              138156.05,
+              124805.96,
+              110994.81,
+              96706.71,
+              81925.16,
+              66633.14,
+              50813.0,
+              34446.52,
+              17514.83,
+              0.0
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "",
+        "repere": null,
+        "repere_libelle": ""
+      },
+      {
+        "titre": "Ce que paient les mensualités de chaque année",
+        "nature": "colonnes_empilees",
+        "abscisses": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21"
+        ],
+        "series": [
+          {
+            "libelle": "Intérêts",
+            "valeurs": [
+              8633.72,
+              8651.22,
+              8333.87,
+              8005.55,
+              7665.9,
+              7314.52,
+              6951.0,
+              6574.92,
+              6185.86,
+              5783.37,
+              5366.97,
+              4936.2,
+              4490.54,
+              4029.5,
+              3552.53,
+              3059.09,
+              2548.62,
+              2020.51,
+              1474.16,
+              908.95,
+              324.21
+            ]
+          },
+          {
+            "libelle": "Capital amorti",
+            "valeurs": [
+              -8633.72,
+              9189.42,
+              9506.77,
+              9835.09,
+              10174.74,
+              10526.12,
+              10889.64,
+              11265.72,
+              11654.78,
+              12057.27,
+              12473.67,
+              12904.44,
+              13350.1,
+              13811.14,
+              14288.11,
+              14781.55,
+              15292.02,
+              15820.13,
+              16366.48,
+              16931.69,
+              17514.83
+            ]
+          },
+          {
+            "libelle": "Assurance",
+            "valeurs": [
+              761.8,
+              763.34,
+              735.34,
+              706.37,
+              676.4,
+              645.4,
+              613.32,
+              580.14,
+              545.81,
+              510.3,
+              473.56,
+              435.55,
+              396.22,
+              355.54,
+              313.46,
+              269.92,
+              224.88,
+              178.28,
+              130.07,
+              80.2,
+              28.61
+            ]
+          }
+        ],
+        "unite": "eur",
+        "lecture": "",
+        "repere": null,
+        "repere_libelle": ""
+      }
+    ],
+    "internes": [],
+    "comparaison": null
+  }
+}

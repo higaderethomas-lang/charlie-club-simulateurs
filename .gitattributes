@@ -1,0 +1,5 @@
+# Sous Windows, git change les fins de ligne : un PDF y serait abîmé, et chaque lanceur a les siennes.
+*.pdf binary
+*.command text eol=lf
+*.bat text eol=crlf
+*.json text eol=lf

@@ -1,0 +1,97 @@
+{
+  "id": "590bbb6fc05740ee7e3b00fe54722707",
+  "nom": "MUNGER",
+  "prenom": "Charlie",
+  "champs": {
+    "civilite": {
+      "valeur": "M.",
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "date_naissance": {
+      "valeur": "1954-06-21",
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "conjoint_date_naissance": {
+      "valeur": "1957-02-09",
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "code_postal": {
+      "valeur": "33000",
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "situation_familiale": {
+      "valeur": "Marié(e)",
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "regime_matrimonial": {
+      "valeur": "Séparation de biens",
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "nombre_enfants": {
+      "valeur": 3,
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "enfants_a_charge": {
+      "valeur": 0,
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "statut_professionnel": {
+      "valeur": "Retraité(e)",
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "conjoint_statut_professionnel": {
+      "valeur": "Retraité(e)",
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "revenu_pensions": {
+      "valeur": 42000,
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "revenu_pensions_conjoint": {
+      "valeur": 18000,
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 1"
+    },
+    "patrimoine_immobilier": {
+      "valeur": 780000,
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 2"
+    },
+    "patrimoine_liquidites": {
+      "valeur": 60000,
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 2"
+    },
+    "patrimoine_financier": {
+      "valeur": 640000,
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 2"
+    },
+    "dettes": {
+      "valeur": 45000,
+      "statut": "validee",
+      "source": "bilan-patrimonial-munger.pdf, page 2"
+    },
+    "annee_revenus": {
+      "valeur": 2025,
+      "statut": "saisie",
+      "source": null
+    },
+    "profil_risque": {
+      "valeur": "prudent",
+      "statut": "saisie",
+      "source": null
+    }
+  }
+}
