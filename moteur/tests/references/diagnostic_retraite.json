@@ -34,12 +34,12 @@
       },
       {
         "libelle": "Pension nette par mois",
-        "valeur": "2 638 €",
+        "valeur": "2 639 €",
         "sens": 1
       },
       {
         "libelle": "Pension brute par mois",
-        "valeur": "2 916 €",
+        "valeur": "2 917 €",
         "sens": 1
       },
       {
@@ -49,17 +49,17 @@
       },
       {
         "libelle": "Écart net par mois",
-        "valeur": "1 362 €",
+        "valeur": "1 361 €",
         "sens": -1
       },
       {
         "libelle": "Capital à constituer",
-        "valeur": "315 246 €",
+        "valeur": "314 991 €",
         "sens": -1
       },
       {
         "libelle": "Épargne mensuelle à constituer",
-        "valeur": "3 587 €",
+        "valeur": "3 632 €",
         "sens": -1
       },
       {
@@ -72,10 +72,10 @@
       "Génération 1968 : âge légal de 63 ans et 9 mois, soit un premier départ possible le 01/01/2032, et 172 trimestres pour le taux plein, droit en vigueur après la suspension de la réforme de 2023 par la loi de financement de la sécurité sociale pour 2026.",
       "142 trimestres acquis au relevé (fin 2025) ; en activité continue, la durée requise est atteinte vers le 01/07/2032.",
       "Départ retenu : départ envisagé, le 01/10/2033 à 65 ans et 6 mois, au taux plein et une surcote de 6,25 %.",
-      "Pension brute de 2 916 € par mois (base 1 711 €, complémentaire 1 204 €), soit 2 638 € net par mois après CSG, CRDS et CASA.",
-      "Prélèvements sociaux au taux normal (8,3 % de CSG), seuils 2026 de métropole appliqués au revenu fiscal de référence déclaré.",
-      "Taux de remplacement : 66 % du revenu net actuel, un écart de 1 362 € net par mois.",
-      "Combler cet écart pendant 24 ans demande un capital de 315 246 € au départ (à 2 % par an), soit une épargne de 3 587 € par mois à constituer pendant 82 mois. Le plan d'épargne retraite en est le support naturel."
+      "Pension brute de 2 917 € par mois (base 1 712 €, complémentaire 1 205 €), soit 2 639 € net par mois après CSG, CRDS et CASA.",
+      "Prélèvements sociaux au taux normal (8,3 % de CSG), seuils 2027 de métropole appliqués au revenu fiscal de référence déclaré.",
+      "Taux de remplacement : 66 % du revenu net actuel, un écart de 1 361 € net par mois.",
+      "Combler cet écart pendant 24 ans demande un capital de 314 991 € au départ (à 2 % par an), soit une épargne de 3 632 € par mois à constituer pendant 81 mois. Le plan d'épargne retraite en est le support naturel."
     ],
     "hypotheses": [
       "Statut : salarié du privé (régime général et Agirc-Arrco).",
@@ -83,13 +83,14 @@
       "Âge légal et durée requise : Art. L161-17-2 et L161-17-3 du code de la sécurité sociale, modifiés par l'art. 105 de la loi n° 2025-1403 du 30 décembre 2025 (LFSS pour 2026) ; circulaire Cnav n° 2026-07 du 5 mars 2026 (pensions prenant effet à compter du 1er septembre 2026).",
       "Décote et surcote : Art. R351-27 (décote), L351-1-2 et D351-1-4 (surcote) du code de la sécurité sociale ; circulaire Cnav n° 2026-07, points 4.1 et 4.2.",
       "Montants en euros 2026 : coefficients de revalorisation des salaires (Circulaire Cnav n° 2025-29 du 22 décembre 2025), plafond de la sécurité sociale, valeurs de point en vigueur ; aucune inflation ni revalorisation future supposée.",
+      "Les coefficients de 2027 ne sont pas encore publiés par l'Assurance retraite : le calcul garde ceux de 2026, avec le plafond et le minimum de la même année.",
       "Trimestres futurs : activité continue jusqu'au départ, quatre trimestres par année civile et, l'année du départ, les trimestres civils écoulés (un salaire au-dessus de 600 heures de SMIC par an en valide davantage).",
       "Salaire annuel moyen déclaré, réputé plafonné et revalorisé ; il ne change pas d'un âge de départ à l'autre.",
       "Agirc-Arrco : valeur de service du point 1,4587 € au 1er novembre 2026 (service-public F15396) ; circulaire Agirc-Arrco 2025-15-DT du 23 octobre 2025 (prix d'achat 20,1877 € en 2026) ; circulaire 2025-16 SG-DRJ (taux 2026) ; coefficients de minoration, document de septembre 2026. Points futurs au taux contractuel (6,20 % jusqu'au plafond, 17 % au-delà) divisé par le prix d'achat du point de l'année, sur le revenu brut déclaré. Coefficient de solidarité supprimé depuis le 1er décembre 2023 ; minoration définitive en cas de départ avant le taux plein.",
       "Majoration Agirc-Arrco pour trois enfants : comptée sur les seuls points projetés (elle porte sur les points acquis depuis 2012, que le relevé ne distingue pas), plafond de 2 367,48 € par an (valeur de 2025, celle de novembre 2026 reste à charger).",
-      "CSG, CRDS, CASA : Art. L136-8 III du code de la sécurité sociale ; instruction DSS du 11 décembre 2025 (seuils 2026, revenu fiscal de référence 2024) ; service-public.gouv.fr, F2971. Le passage au taux supérieur exige deux années de revenu au-dessus du seuil : non calculé.",
+      "CSG, CRDS, CASA : Art. L136-8 III du code de la sécurité sociale ; service-public.gouv.fr, F2971, vérifiée le 1er janvier 2027 (seuils 2027 de la métropole, revenu fiscal de référence 2025) ; instruction DSS du 11 décembre 2025 (seuils 2026, encore appliqués outre-mer : ceux de 2027 restent à lire). Le passage au taux supérieur exige deux années de revenu au-dessus du seuil : non calculé.",
       "Minimum contributif et plafond tous régimes : Circulaire Cnav n° 2025-33 du 23 décembre 2025, point 2.4 (minimum) ; circulaire Cnav n° 2026-38 du 4 décembre 2026 (plafond tous régimes de 1 468 € par mois au 1er décembre 2026).",
-      "Régime de base : 54 % de la pension du défunt, à partir de 55 ans, sous plafond de ressources (25 001,60 € par an pour une personne seule en 2026, 40 002,56 € pour un ménage) ; minimum 4 019,13 € et maximum 12 976,20 € par an en 2026 (art. L353-1 et D353-1-1 CSS, circulaires Cnav n° 2025-29 et 2025-33).",
+      "Régime de base : 54 % de la pension du défunt, à partir de 55 ans, sous plafond de ressources (26 020,80 € par an pour une personne seule en 2027, 41 633,28 € pour un ménage) ; minimum 4 091,47 € et maximum 13 203,00 € par an en 2027 (art. L353-1 et D353-1-1 CSS ; service-public F13104, à jour au 1er janvier 2027).",
       "Agirc-Arrco : 60 % des points du défunt, à partir de 55 ans (sans condition d'âge avec deux enfants à charge), sans condition de ressources, perdue en cas de remariage (accord national interprofessionnel, art. 109 à 113).",
       "Incapacité permanente de 25 % (accident du travail ou maladie professionnelle) : départ possible dès 60 ans, au taux plein quelle que soit la durée (Art. L351-1-4 du code de la sécurité sociale (version du 31 décembre 2025) ; L'Assurance retraite, « La retraite pour incapacité permanente », lus le 2026-10-29).",
       "Compte professionnel de prévention : 60 points, les 20 premiers réservés à la formation, le reste tout entier affecté à la retraite : 4 trimestres de majoration (10 points chacun, 8 au plus), comptés dans la durée et qui avancent l'âge légal à 62 ans et 9 mois ; la décote se calcule sur la durée ainsi majorée (Art. L4163-7 et L4163-13 du code du travail, art. L351-6-1 du code de la sécurité sociale ; Carsat, « Le compte professionnel de prévention (C2P) », lus le 2026-10-29).",
@@ -99,7 +100,8 @@
       "Rachat de trimestres (versement pour la retraite : années d'études supérieures et années validées par moins de quatre trimestres, 12 trimestres au plus) : la projection retient les trimestres déjà validés ; le coût et le gain d'un rachat se chiffrent à part, au calcul « Rachat de trimestres ».",
       "Régimes de la fonction publique (État, territoriale, hospitalière), régimes spéciaux et régime agricole : non couverts.",
       "Besoin d'épargne : l'écart net comblé du départ jusqu'à 90 ans (24 ans), capital consommé en entier, rendement de 2 % ; épargne versée en début de mois jusqu'au départ ; aucune fiscalité ni aucun frais de l'enveloppe.",
-      "L'illustration présentée ne constitue pas une prévision de la performance future de vos investissements. Elle a seulement pour but d'illustrer les mécanismes de votre investissement sur la durée de placement. L'évolution de la valeur de votre investissement pourra s'écarter de ce qui est affiché, à la hausse comme à la baisse."
+      "L'illustration présentée ne constitue pas une prévision de la performance future de vos investissements. Elle a seulement pour but d'illustrer les mécanismes de votre investissement sur la durée de placement. L'évolution de la valeur de votre investissement pourra s'écarter de ce qui est affiché, à la hausse comme à la baisse.",
+      "Le relevé s'arrête à la fin de 2025 : l'année 2026 est supposée travaillée en entier, au revenu d'aujourd'hui."
     ],
     "tableau": {
       "titre": "Les âges de départ comparés",
@@ -122,10 +124,10 @@
           "60 ans",
           "155",
           "50 %",
-          "17 903 €",
-          "12 746 €",
-          "2 554 €",
-          "2 311 €",
+          "17 911 €",
+          "12 751 €",
+          "2 555 €",
+          "2 312 €",
           "57,8 %"
         ],
         [
@@ -134,10 +136,10 @@
           "62 ans et 9 mois",
           "166",
           "50 %",
-          "18 911 €",
-          "13 613 €",
-          "2 710 €",
-          "2 452 €",
+          "18 919 €",
+          "13 618 €",
+          "2 711 €",
+          "2 453 €",
           "61,3 %"
         ],
         [
@@ -146,10 +148,10 @@
           "63 ans et 9 mois",
           "170",
           "50 %",
-          "19 270 €",
-          "13 921 €",
-          "2 766 €",
-          "2 503 €",
+          "19 278 €",
+          "13 927 €",
+          "2 767 €",
+          "2 504 €",
           "62,6 %"
         ],
         [
@@ -158,10 +160,10 @@
           "64 ans et 3 mois",
           "172",
           "50 %",
-          "19 448 €",
-          "14 074 €",
-          "2 794 €",
-          "2 528 €",
+          "19 456 €",
+          "14 080 €",
+          "2 795 €",
+          "2 529 €",
           "63,2 %"
         ],
         [
@@ -170,10 +172,10 @@
           "65 ans et 6 mois",
           "177",
           "50 %",
-          "20 534 €",
-          "14 453 €",
-          "2 916 €",
-          "2 638 €",
+          "20 543 €",
+          "14 459 €",
+          "2 917 €",
+          "2 639 €",
           "66 %"
         ],
         [
@@ -182,11 +184,11 @@
           "67 ans",
           "183",
           "50 %",
-          "21 819 €",
-          "14 901 €",
-          "3 060 €",
-          "2 769 €",
-          "69,2 %"
+          "21 828 €",
+          "14 907 €",
+          "3 061 €",
+          "2 770 €",
+          "69,3 %"
         ]
       ]
     },
@@ -217,7 +219,7 @@
           ],
           [
             "Pension de base brute par an",
-            "20 534 €"
+            "20 543 €"
           ],
           [
             "Points Agirc-Arrco acquis (relevé)",
@@ -233,11 +235,11 @@
           ],
           [
             "Complémentaire Agirc-Arrco brute par an",
-            "14 453 €"
+            "14 459 €"
           ],
           [
             "Total brut par an",
-            "34 988 €"
+            "35 002 €"
           ],
           [
             "CSG (taux normal), CRDS et CASA",
@@ -249,11 +251,11 @@
           ],
           [
             "Total net par an",
-            "31 659 €"
+            "31 673 €"
           ],
           [
             "Total net par mois",
-            "2 638 €"
+            "2 639 €"
           ]
         ]
       },
@@ -303,11 +305,11 @@
         "lignes": [
           [
             "Base (54 %), réduite par le plafond de ressources",
-            "1 002 €"
+            "2 021 €"
           ],
           [
             "Complémentaire (60 %)",
-            "8 672 €"
+            "8 676 €"
           ]
         ]
       }
@@ -328,12 +330,12 @@
           {
             "libelle": "Pension par mois",
             "valeurs": [
-              2311.02,
-              2452.34,
-              2502.65,
-              2527.59,
-              2638.28,
-              2769.16
+              2311.99,
+              2453.36,
+              2503.7,
+              2528.65,
+              2639.39,
+              2770.32
             ]
           }
         ],
@@ -354,12 +356,12 @@
             "libelle": "Montant",
             "valeurs": [
               4000.0,
-              2638.28
+              2639.39
             ]
           }
         ],
         "unite": "eur",
-        "lecture": "L'écart est de 1 362 € par mois.",
+        "lecture": "L'écart est de 1 361 € par mois.",
         "repere": null,
         "repere_libelle": ""
       }

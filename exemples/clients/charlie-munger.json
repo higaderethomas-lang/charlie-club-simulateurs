@@ -93,5 +93,107 @@
       "statut": "saisie",
       "source": null
     }
-  }
+  },
+  "elements": [
+    {
+      "id": "746712d855091c0712afc3714ae75b54",
+      "genre": "bien",
+      "valeurs": {
+        "usage": "Résidence principale",
+        "nom": "Bordeaux",
+        "valeur": 520000,
+        "achat": "1994-05-20",
+        "prix_achat": 160000,
+        "qui": "Les deux"
+      }
+    },
+    {
+      "id": "d8219b2c6a5a781a2ff782e1d12917e3",
+      "genre": "bien",
+      "valeurs": {
+        "usage": "Résidence secondaire",
+        "nom": "Arcachon",
+        "valeur": 260000,
+        "achat": "2008-07-10",
+        "prix_achat": 190000,
+        "qui": "Client"
+      }
+    },
+    {
+      "id": "e9afc668fba7adce4d7335b80e600904",
+      "genre": "credit",
+      "valeurs": {
+        "objet": "Autre",
+        "capital": 45000,
+        "taux": 2.1,
+        "mensualite": 980,
+        "fin": "2030-11-05"
+      }
+    },
+    {
+      "id": "6df0f2b98b4994e53d02ac48839dcce9",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Livret A",
+        "valeur": 22000,
+        "qui": "Client"
+      }
+    },
+    {
+      "id": "066f0a87da43d9887dcdb04a170a95d0",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Compte ou autre livret",
+        "valeur": 38000,
+        "qui": "Conjoint"
+      }
+    },
+    {
+      "id": "2cd17f917e0dc96cde68ad5858d587bb",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Assurance-vie",
+        "valeur": 320000,
+        "ouverture": "2004-02-16",
+        "versements": 210000,
+        "qui": "Client",
+        "clause": "Conjoint, puis enfants"
+      }
+    },
+    {
+      "id": "d3b5fa7a1b7dbca57937b9ca304b1310",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Assurance-vie",
+        "valeur": 160000,
+        "ouverture": "2012-10-08",
+        "versements": 120000,
+        "qui": "Conjoint",
+        "clause": "Enfants"
+      }
+    },
+    {
+      "id": "810fbbba2b84f6136a546b845efb55e6",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Compte-titres",
+        "valeur": 100000,
+        "versements": 70000,
+        "qui": "Client"
+      }
+    },
+    {
+      "id": "3b7a817bc2bb62530a3e6b3d53936dcd",
+      "genre": "donation",
+      "valeurs": {
+        "date": "2012-12-20",
+        "montant": 50000,
+        "qui": "Client"
+      }
+    }
+  ],
+  "objectifs": [
+    "transmettre",
+    "revenus"
+  ]
 }

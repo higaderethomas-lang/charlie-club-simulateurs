@@ -46,6 +46,7 @@ _DECOTE: dict[int, tuple[float, float]] = {
     2023: (873.0, 1_444.0),
     2024: (889.0, 1_470.0),
     2025: (897.0, 1_483.0),
+    2026: (915.0, 1_513.0),  # LF 2027, art. 2, lu au JO le 2027-01-02
 }
 _TAUX_DECOTE = 0.4525
 _PLAFOND_DEMI_PART: dict[int, float] = {
@@ -53,6 +54,7 @@ _PLAFOND_DEMI_PART: dict[int, float] = {
     2023: 1_759.0,
     2024: 1_791.0,
     2025: 1_807.0,
+    2026: 1_847.0,  # LF 2027, art. 2
 }
 # La demi-part des personnes seules sans enfant à charge qui ont élevé un enfant (art.
 # 195, 1, a, b et e ; case L de la déclaration) a un plafond PROPRE, plus bas que
@@ -69,6 +71,7 @@ _PLAFOND_DEMI_PART_VIVANT_SEUL: dict[int, float] = {
     # version 20260407 ; même montant à l'art. 197 I.2 al. 3 du CGI en vigueur depuis
     # le 2026-02-21 : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051212954
     2025: 1_079.0,
+    2026: 1_103.0,  # LF 2027, art. 2
 }
 
 
@@ -89,7 +92,8 @@ _REFACTION_OUTRE_MER: dict[int, dict[str, tuple[float, float]]] = {
         "guadeloupe_martinique_reunion": (30.0, 2_450.0),
         "guyane_mayotte": (40.0, 4_050.0),
     }
-    for annee in (2022, 2023, 2024, 2025)
+    # Revenus 2026 : la loi de finances pour 2027 ne touche pas au 3 du I de l'art. 197.
+    for annee in (2022, 2023, 2024, 2025, 2026)
 }
 
 # LA SITUATION FISCALE DU FOYER, par famille de situation matrimoniale. Le mariage et le PACS

@@ -255,11 +255,11 @@ def test_les_hypotheses_du_moteur_sont_rendues():
 
 
 def test_un_millesime_que_tous_les_baremes_ne_connaissent_pas_est_refuse():
-    assert millesimes_dirigeant() == (2025,)
+    assert millesimes_dirigeant() == (2025, 2026)
     assert set(millesimes_dirigeant()) <= set(ANNEES_DU_MOTEUR)
-    resultat, motif = _calculer("president_metropole", annee=2026)
+    resultat, motif = _calculer("president_metropole", annee=2027)
     assert resultat is None
-    assert "2026" in motif and "2025" in motif
+    assert "2027" in motif and "2026" in motif
 
 
 @pytest.mark.parametrize(
@@ -363,7 +363,7 @@ def test_une_phrase_libre_trouve_le_calculateur_et_ses_champs():
     assert compris.parametres["resultat_avant_remuneration"] == 150_000
     assert compris.parametres["cout_remuneration"] == 100_000
     assert compris.parametres["situation"] == "couple"
-    assert compris.parametres["annee"] == 2025
+    assert compris.parametres["annee"] == 2026
 
 
 def test_les_demandes_envoyees_au_moteur_ont_la_forme_attendue():

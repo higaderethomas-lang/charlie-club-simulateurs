@@ -125,8 +125,47 @@ export interface FicheV1 {
   nom: string;
   prenom: string;
   champs: Record<string, ValeurFiche>;
+  /** Les biens, crédits, contrats, sociétés et donations. */
+  elements?: Element[];
+  /** Ce que veut le client, du plus au moins important. */
+  objectifs?: string[];
+  /** Ce que le conseiller a décidé de chaque piste. */
+  suivi?: Record<string, Suivi>;
   /** Change à chaque écriture. L'API refuse (409) une fiche plus ancienne que la sienne. */
   revision?: number;
+}
+
+/** Un bien, un crédit, un contrat, une société ou une donation. L'API donne un `id` au premier enregistrement. */
+export interface Element {
+  id?: string;
+  genre: string;
+  valeurs: Record<string, Scalaire | null>;
+}
+
+export interface GenreElement {
+  cle: string;
+  nom: string;
+  pluriel: string;
+  ajouter: string;
+  titre: string;
+  essentiel: string;
+  champs: ChampClient[];
+}
+
+export interface ChoixDuDetail {
+  genres: GenreElement[];
+  objectifs: Record<string, string>;
+}
+
+export type EtatDePiste = "a_etudier" | "retenue" | "ecartee" | "faite";
+export type Etape = "maintenant" | "annee" | "plus_tard";
+
+export interface Suivi {
+  etat: EtatDePiste;
+  raison?: string;
+  quand?: Etape | null;
+  epinglee?: boolean;
+  le?: string | null;
 }
 
 export interface ListeDesClients {
@@ -261,7 +300,7 @@ export const client = (idClient: string) => appeler<FicheV1>(`/clients/${id(idCl
 export const enregistrerClient = (fiche: Omit<FicheV1, "id"> & { id?: string }) =>
   fiche.id
     ? envoyer<FicheV1>("PUT", `/clients/${id(fiche.id)}`, fiche)
-    : envoyer<FicheV1>("POST", "/clients", { nom: fiche.nom, prenom: fiche.prenom, champs: fiche.champs });
+    : envoyer<FicheV1>("POST", "/clients", { nom: fiche.nom, prenom: fiche.prenom, champs: fiche.champs, elements: fiche.elements, objectifs: fiche.objectifs });
 
 export const supprimerClient = (idClient: string) =>
   appeler<void>(`/clients/${id(idClient)}`, { method: "DELETE" });
@@ -284,9 +323,29 @@ export const preremplissage = (idClient: string, cle: string) =>
 export const toutPreremplir = (idClient: string) =>
   appeler<Record<string, Preremplissage>>(`/clients/${id(idClient)}/preremplissage`);
 
+/** Le texte officiel d'une règle, et l'année de sa relecture. */
+export interface Source {
+  texte: string;
+  annee: number;
+  url: string;
+}
+
+export interface Solution {
+  nom: string;
+  gain: number;
+  mobilise: number;
+  bloque: string;
+  risque: "Faible" | "Moyen" | "Élevé";
+  reversible: boolean;
+  delai: string;
+  attention: string;
+  niveau: 1 | 2 | 3;
+}
+
 /** Un sujet à étudier avec le client, et le calcul qui le chiffre. */
 export interface Piste {
   cle: string;
+  famille: string;
   theme: string;
   titre: string;
   chiffre: string;
@@ -296,7 +355,8 @@ export interface Piste {
   questions: string[];
   /** La date à ne pas manquer. */
   echeance: string | null;
-  calculateur: string;
+  /** Vide : aucun calcul ne chiffre ce sujet. */
+  calculateur: string | null;
   /** Le chiffre clé du calculateur qui porte la piste. Vide : le premier. */
   kpi: string;
   objet: number | null;
@@ -305,6 +365,96 @@ export interface Piste {
   parametres: Record<string, Scalaire>;
   lancable: boolean;
   enjeu: number;
+  mesure: "par_an" | "une_fois" | "a_terme" | "capital" | "aucune";
+  objectifs: string[];
+  /** La règle qui fait naître la piste, et son texte officiel. */
+  regle: string;
+  source: Source;
+  solutions: Solution[];
+  note: { total: number; gain: number; urgence: number; facilite: number; objectifs: number };
+  etape: Etape;
+  etat: EtatDePiste;
+  raison: string;
+  decidee_le: string | null;
+  epinglee: boolean;
+}
+
+export interface Examen {
+  regles: number;
+  pistes: Piste[];
+  /** Les réponses qui ouvriraient d'autres pistes, la plus utile d'abord. */
+  questions: { champ: string; libelle: string; question: string; debloque: string[] }[];
+  sans_objet: { cle: string; theme: string; titre: string; raison: string; regle: string; source: Source }[];
+}
+
+export const examen = (idClient: string) => appeler<Examen>(`/clients/${id(idClient)}/examen`);
+
+/** La date de la décision est posée par l'API. */
+export const suivrePiste = (idClient: string, piste: string, { le: _, ...suivi }: Suivi) =>
+  envoyer<FicheV1>("PUT", `/clients/${id(idClient)}/suivi/${id(piste)}`, suivi);
+
+export interface Plan {
+  niveau: 1 | 2 | 3;
+  nom: string;
+  esprit: string;
+  retenues: { cle: string; titre: string; solution: Solution }[];
+  de_cote: { titre: string; raison: string }[];
+  impot_avant: number | null;
+  impot_apres: number | null;
+  gain_an: number;
+  gain_unique: number;
+  droits_avant: number | null;
+  droits_apres: number | null;
+  mobilise: number;
+  en_immobilier: number;
+  disponible: number;
+}
+
+export interface Plans {
+  plans: Plan[];
+  attente: { gain_perdu: number; echeances: { cle: string; titre: string; le: string; chiffre: string; legende: string }[] };
+  suppose: string[];
+}
+
+export const plans = (idClient: string, retenues: boolean) =>
+  appeler<Plans>(`/clients/${id(idClient)}/plans?retenues=${retenues}`);
+
+export interface Explication {
+  simple: string;
+  image: string;
+  objections: { objection: string; reponse: string }[];
+}
+
+export const expliquerPiste = (idClient: string, piste: string) =>
+  appeler<Explication>(`/clients/${id(idClient)}/pistes/${id(piste)}/explication`, { method: "POST" });
+
+export interface AFaire {
+  actions: {
+    client: string; nom: string; cle: string; titre: string; chiffre: string; legende: string;
+    echeance: string | null; etape: Etape; etat: "a_etudier" | "retenue"; note: number;
+  }[];
+  nouveautes: {
+    cle: string; titre: string; detail: string; source: string; effet: string;
+    clients: { client: string; nom: string; pistes: string[] }[];
+  }[];
+  ignores: string[];
+}
+
+export const aFaire = () => appeler<AFaire>("/a-faire");
+
+export const choixDuDetail = () => appeler<ChoixDuDetail>("/elements-client");
+
+export interface DetailLu {
+  elements: { element: Element; page: number | null; retires: string[] }[];
+  avertissements: string[];
+}
+
+/** Lit un relevé ou un tableau de prêt. Rien n'est enregistré : le conseiller choisit ce qu'il ajoute. */
+export function lireLeDetail(idClient: string, fichier: File, annoncee: Fournisseur) {
+  const corps = new FormData();
+  corps.append("fournisseur", annoncee);
+  corps.append("fichier", fichier);
+  return appeler<DetailLu>(`/clients/${id(idClient)}/documents/detail`, { method: "POST", body: corps });
 }
 
 export const pistes = (idClient: string) => appeler<Piste[]>(`/clients/${id(idClient)}/pistes`);
@@ -350,9 +500,13 @@ export interface Frise {
   lecture: string[];
   hypotheses: string[];
   alertes: string[];
+  /** Présent si la demande nomme un plan. */
+  plan?: { net: number[]; donne: number; famille: number[]; epargne: number[]; lecture: string[]; hypotheses: string[] } | null;
 }
 
-export const frise = (idClient: string, hypotheses: Record<string, number>, signal?: AbortSignal) =>
+export type HypothesesFrise = Record<string, number | boolean>;
+
+export const frise = (idClient: string, hypotheses: HypothesesFrise, signal?: AbortSignal) =>
   envoyer<Frise | { refus: string }>("POST", `/clients/${id(idClient)}/frise`, hypotheses, signal);
 
 /** `annoncee` : l'IA nommée à l'écran. Si les réglages ont changé depuis, l'API refuse (409) sans rien envoyer. */

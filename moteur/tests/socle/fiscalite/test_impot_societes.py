@@ -31,4 +31,4 @@ def test_un_millesime_non_charge_est_refuse():
     assert calculer_impot_societes(benefice=10_000, annee=2021) is None
     assert calculer_impot_societes(benefice=10_000, annee=None) is None
     assert calculer_impot_societes(benefice=None, annee=2025) is None
-    assert millesimes_impot_societes() == (2023, 2024, 2025, 2026)
+    assert millesimes_impot_societes() == (2023, 2024, 2025, 2026, 2027)

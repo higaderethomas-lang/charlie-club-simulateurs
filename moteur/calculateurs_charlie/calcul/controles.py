@@ -176,18 +176,6 @@ ANNEE_PRELEVEMENTS = "_annee_prelevements_sociaux"
 # connu bien avant le barème de l'impôt.
 ANNEE_PLAFOND_PER = "_annee_plafond_per"
 _PS_AU_MILLESIME_DEMANDE = frozenset({"flat_tax_vs_bareme"})
-# Revalorisation du barème proposée, par année de revenus : projet de loi de finances pour 2027,
-# article 2. Elle ne sert que tant que le barème de cette année n'est pas chargé.
-_INDEXATION_PROPOSEE_PCT = {2026: 2.1}
-
-
-def _indexation_proposee(annee: int) -> str:
-    """La revalorisation proposée et non votée, dite sans s'appliquer."""
-    pct = _INDEXATION_PROPOSEE_PCT.get(annee)
-    if pct is None:
-        return ""
-    return f" (le projet de loi de finances pour {annee + 1} propose +{pct:g} %)".replace(".", ",")
-
 
 def _millesimes_publies(calcul: str, cle: str) -> tuple[int, ...]:
     """Les millésimes chargés d'un champ d'année (vide : le champ n'est pas un millésime)."""
@@ -234,7 +222,7 @@ def au_dernier_millesime_publie(calcul: str, p: dict) -> tuple[dict, tuple[str, 
                 retenus[ANNEE_PLAFOND_PER] = plafond
                 notes.append(
                     f"Impôt au barème des revenus {dernier}, celui de {annee} n'est pas "
-                    f"voté{_indexation_proposee(annee)} ; plafond de déduction de {plafond}."
+                    f"voté ; plafond de déduction de {plafond}."
                 )
             elif (
                 cle == "annee_revenus"
@@ -245,12 +233,12 @@ def au_dernier_millesime_publie(calcul: str, p: dict) -> tuple[dict, tuple[str, 
                 retenus[ANNEE_PRELEVEMENTS] = annee
                 notes.append(
                     f"Barème des revenus {dernier} appliqué, celui de {annee} n'est pas "
-                    f"voté{_indexation_proposee(annee)} ; prélèvements sociaux des revenus {annee}."
+                    f"voté ; prélèvements sociaux des revenus {annee}."
                 )
             elif cle == "annee_revenus":
                 notes.append(
                     f"Barème des revenus {dernier} appliqué, celui de {annee} n'est pas "
-                    f"voté{_indexation_proposee(annee)}."
+                    "voté."
                 )
             else:
                 notes.append(

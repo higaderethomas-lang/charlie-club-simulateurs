@@ -14,7 +14,7 @@ from calculateurs_charlie.calcul import CalculRefuse, calculer
 from calculateurs_charlie.horloge import aujourd_hui, horloge_temporaire
 
 REFERENCES = Path(__file__).parent / "references"
-JOUR = date(2026, 12, 23)
+JOUR = date(2027, 1, 2)
 MOTEUR_URSSAF = {"remuneration_dirigeant", "comparaison_statuts_dirigeant"}
 
 

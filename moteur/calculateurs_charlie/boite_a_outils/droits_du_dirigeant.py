@@ -122,7 +122,7 @@ def projeter_pension(
             Periode(regime_futur[0], jour, None, None, revenu_futur, section=regime_futur[1]),
         ]
     bareme = annee_de_bareme(jour)
-    taux = taux_sur_pension(rfr=None, nombre_parts=nombre_parts, annee=bareme, territoire=territoire)
+    taux = taux_sur_pension(rfr=None, nombre_parts=nombre_parts, annee=jour.year, territoire=territoire)
     p = projeter(
         naissance=naissance, jour=jour, periodes=periodes, annee_bareme=bareme, taux=taux,
         enfants=enfants, age_envisage=None if age_depart is None else (int(age_depart), 0),

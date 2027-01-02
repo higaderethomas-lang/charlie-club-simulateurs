@@ -544,7 +544,7 @@ def diagnostiquer(
                 collectifs.append(Tranche(debut_c, fin_c, float(collectif.ij_jour)))
             niveau = C.niveau_ij_collectif_jour(collectif, brut_collectif, annee)
             if niveau:
-                niveaux_collectifs.append(Tranche(debut_c, fin_c, round(niveau * (1 - P.PRELEVEMENTS_IJ_PCT / 100), 2)))
+                niveaux_collectifs.append(Tranche(debut_c, fin_c, round(niveau * (1 - P.prelevements_ij_pct(jour) / 100), 2)))
         # LE MAINTIEN DE SALAIRE CONVENTIONNEL : la convention collective ou l'accord
         # d'entreprise qui garantit le salaire net entier pendant un nombre de jours ;
         # l'employeur verse ce que le régime ne verse pas. Il tient lieu du maintien légal (art.

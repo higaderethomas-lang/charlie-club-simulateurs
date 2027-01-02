@@ -7,6 +7,10 @@ const VARIANTES: Record<Variante, string> = {
   ghost: "border-transparent bg-transparent text-ink-2 hover:bg-paper-2",
 };
 
+/** L'habillage d'un bouton, pour un lien qui en a l'allure. */
+export const classesBtn = (variante: Variante = "outline") =>
+  `inline-flex min-h-9 cursor-pointer select-none items-center justify-center gap-2 rounded-lg border px-4 py-2 text-body font-medium transition-[background-color,border-color,scale] duration-150 ease-out not-disabled:active:scale-[0.97] ${VARIANTES[variante]}`;
+
 interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variante?: Variante;
   /** Montre un cercle qui tourne. Le bouton reste actif. */
@@ -17,7 +21,7 @@ export function Btn({ variante = "outline", attente = false, type = "button", cl
   return (
     <button
       type={type}
-      className={`inline-flex min-h-9 cursor-pointer select-none items-center justify-center gap-2 rounded-lg border px-4 py-2 text-body font-medium transition-colors duration-100 active:translate-y-px ${VARIANTES[variante]} ${className}`}
+      className={`${classesBtn(variante)} ${className}`}
       {...props}
     >
       {attente && (

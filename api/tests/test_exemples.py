@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from club_api import exemples
+from club_api.elements import Element, totaux
 from club_api.main import create_app
 
 ADRESSE = "http://127.0.0.1:8765"
@@ -32,6 +33,9 @@ def test_un_exemple_ajoute_se_dit_fictif_partout(api):
         fiche = r.json()
         assert api.get(f"/clients/{fiche['id']}").json() == fiche
         assert fiche["nom"] == exemple["nom"] and fiche["champs"]
+        assert fiche["elements"] and fiche["objectifs"]
+        for cle, montant in totaux([Element(**e) for e in fiche["elements"]]).items():
+            assert fiche["champs"].get(cle, {}).get("valeur") == montant, cle  # le détail redonne les totaux
         for cle, valeur in fiche["champs"].items():
             assert valeur["source"].startswith("Exemple fictif"), cle
         repris = api.get(f"/clients/{fiche['id']}/preremplissage/budget").json()["valeurs"]

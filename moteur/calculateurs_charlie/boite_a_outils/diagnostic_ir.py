@@ -192,6 +192,8 @@ def lire_parametres(p: dict) -> Lecture:
         frais_reels_2=_nombre(p, "frais_reels_2"),
         pensions_1=_nombre(p, "pensions_1"),
         pensions_2=_nombre(p, "pensions_2"),
+        pensions_hors_retraite=_nombre(p, "pensions_hors_retraite"),
+        pensions_ancien_plafond=_oui(p, "pensions_ancien_plafond"),
         benefices=_nombre(p, "benefices"),
         revenus_fonciers=_nombre(p, "revenus_fonciers"),
         loyers_micro_foncier=_nombre(p, "loyers_micro_foncier"),

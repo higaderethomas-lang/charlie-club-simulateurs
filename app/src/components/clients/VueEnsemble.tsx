@@ -1,11 +1,13 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Panne } from "@/components/Panne";
 import { Liste } from "@/components/calculateur/Resultat";
 import { Btn } from "@/components/ui/Btn";
 import { Card } from "@/components/ui/Card";
+import { Pli } from "@/components/ui/Pli";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { choisirClient } from "@/lib/client-choisi";
 import { preparerDepart } from "@/lib/depart";
@@ -123,11 +125,16 @@ function Calcul({ entree, etat, onOuvrir }: {
   return (
     <li className="flex">
       <Card className="flex w-full flex-col p-5">
-        <h2 className="text-body-lg font-medium text-ink">{entree.calculateur.nom}</h2>
-        {entree.qui && <p className="mt-0.5 text-meta text-muted">{entree.qui}</p>}
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h2 className="text-body-lg font-medium text-ink">{entree.calculateur.nom}</h2>
+            {entree.qui && <p className="mt-0.5 text-meta text-muted">{entree.qui}</p>}
+          </div>
+          {resultat && <Btn variante="ghost" className="-mr-3 -mt-2 shrink-0 px-3!" aria-label={`Ouvrir : ${nomDeLEntree(entree)}`} onClick={onOuvrir}>Ouvrir<ArrowRight aria-hidden size={14} className="text-muted" /></Btn>}
+        </div>
         {resultat ? (
           <>
-            <dl className="mt-3 divide-y divide-line-soft">
+            <dl className="mt-1 divide-y divide-line-soft">
               {resultat.kpis.slice(0, 4).map((k, i) => (
                 <div key={k.libelle} className="flex items-baseline justify-between gap-6 py-1.5">
                   <dt className="text-body text-ink-2">{k.libelle}</dt>
@@ -137,13 +144,10 @@ function Calcul({ entree, etat, onOuvrir }: {
             </dl>
             {resultat.avertissements.length > 0 && (
               <details className="mt-2">
-                <summary className="tap-32 w-fit cursor-pointer rounded-sm text-meta font-medium text-ink-2 hover:text-ink">{compte(resultat.avertissements.length, "point")} à vérifier</summary>
+                <Pli className="text-meta font-medium text-ink-2">{compte(resultat.avertissements.length, "point")} à vérifier</Pli>
                 <div className="mt-2"><Liste phrases={resultat.avertissements} /></div>
               </details>
             )}
-            <div className="mt-auto flex justify-end pt-4">
-              <Btn aria-label={`Ouvrir : ${nomDeLEntree(entree)}`} onClick={onOuvrir}>Ouvrir</Btn>
-            </div>
           </>
         ) : etat && "panne" in etat ? (
           <p role="alert" className="mt-3 text-body text-danger">{etat.panne}</p>

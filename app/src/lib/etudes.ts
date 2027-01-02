@@ -21,9 +21,18 @@ export interface Etude {
 
 export const nomDeLEntree = (e: Entree) => (e.qui ? `${e.calculateur.nom}, ${e.qui}` : e.calculateur.nom);
 
+/** Celles qui restent à traiter. */
+export const pistesOuvertes = (pistes: Piste[]) => pistes.filter((p) => p.etat === "a_etudier" || p.etat === "retenue");
+
+/** Ce que l'on montre au client : les pistes retenues, ou les mieux notées si aucune ne l'est encore. */
+export function pistesAMontrer(pistes: Piste[], sinon = 6): Piste[] {
+  const retenues = pistes.filter((p) => p.etat === "retenue");
+  return retenues.length > 0 ? retenues : pistesOuvertes(pistes).filter((p) => p.theme !== "Pièges").slice(0, sinon);
+}
+
 /** Les pistes d'abord, puis les autres calculs que la fiche suffit à lancer. */
 export function etudes(calculateurs: Calculateur[], entrees: Entree[], pistes: Piste[]): Etude[] {
-  const desPistes = pistes.filter((p) => p.lancable).flatMap((piste): Etude[] => {
+  const desPistes = pistesOuvertes(pistes).filter((p) => p.lancable).flatMap((piste): Etude[] => {
     const calculateur = calculateurs.find((c) => c.cle === piste.calculateur);
     const qui = entrees.find((e) => e.calculateur === calculateur && (e.objet ?? 0) === (piste.objet ?? 0))?.qui ?? null;
     return calculateur ? [{ id: `piste-${piste.cle}`, titre: piste.titre, qui, calculateur, parametres: piste.parametres, piste }] : [];

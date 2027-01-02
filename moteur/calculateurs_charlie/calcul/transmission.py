@@ -90,6 +90,9 @@ def calcul_donation(p: dict) -> Presentation:
         date_donation=aujourd_hui(),
         present_d_usage=lire_booleen(p, "present_d_usage") or False,
         nature=lire_texte(p, "nature_donation"),
+        don_familial_consomme=lire_nombre(p, "don_familial_consomme") or 0.0,
+        don_taux_unique=lire_booleen(p, "don_taux_unique") or False,
+        versement_association=lire_booleen(p, "versement_association") or False,
     )
     if r is None:
         raise CalculRefuse("Il manque le montant donné ou le lien de parenté.")

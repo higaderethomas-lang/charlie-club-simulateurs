@@ -1,5 +1,6 @@
 import pytest
 
+from calculateurs_charlie.horloge import aujourd_hui
 from calculateurs_charlie.boite_a_outils.catalogue import CALCULATEURS
 from calculateurs_charlie.boite_a_outils.comprehension import comprendre_phrase
 
@@ -199,9 +200,9 @@ def test_le_demembrement_lit_l_age_de_l_usufruitier():
 def test_le_millesime_par_defaut_est_le_dernier_charge():
     c = comprendre_phrase("Quel impôt pour 60 000 € de revenu imposable, célibataire ?")
     assert c.calculateur == "impot_revenu"
-    assert c.parametres["annee_revenus"] == 2025
+    assert c.parametres["annee_revenus"] == 2026
     pv = comprendre_phrase("Bien acheté 200 000 €, revendu 320 000 € après 13 ans de détention")
-    assert pv.parametres.get("annee_cession") == 2026
+    assert pv.parametres.get("annee_cession") == aujourd_hui().year
 
 
 def test_sans_vainqueur_net_personne_ne_gagne():
@@ -665,7 +666,7 @@ def test_le_diagnostic_de_prevoyance_lit_le_statut_le_couple_et_le_credit():
     ("Usufruit d'un bien de 400 000 € à 72 ans", "demembrement",
      {"valeur_pleine_propriete": 400_000, "age_usufruitier": 72}),
     ("Impôt d'un couple marié avec 2 enfants et 80 000 € de revenus", "impot_revenu",
-     {"revenu_imposable": 80_000, "situation": "couple", "enfants": 2, "annee_revenus": 2025}),
+     {"revenu_imposable": 80_000, "situation": "couple", "enfants": 2, "annee_revenus": 2026}),
 ])
 def test_des_phrases_courantes_se_lancent(phrase, calculateur, parametres):
     c = comprendre_phrase(phrase)

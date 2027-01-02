@@ -10,7 +10,7 @@ import { Btn } from "@/components/ui/Btn";
 import { Card } from "@/components/ui/Card";
 import { Curseur } from "@/components/ui/Curseur";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { patrimoine, useDonneesClient } from "@/lib/etudes";
+import { patrimoine, pistesAMontrer, useDonneesClient } from "@/lib/etudes";
 import { ecrireMontant } from "@/lib/format";
 import { courbe, reperesDeLaFrise, useFrise } from "@/lib/frise";
 import { compte } from "@/lib/texte";
@@ -18,7 +18,7 @@ import { useChargement } from "@/lib/useChargement";
 import { frise as lireFrise } from "@/lib/api";
 import { Choix } from "./Choix";
 import { EnTeteClient } from "./EnTeteClient";
-import { Bilan, PRINCIPAUX } from "./Frise";
+import { Bilan, ChoixDuPlan, PRINCIPAUX } from "./Frise";
 
 /** Choisir ce que l'on montre, puis le montrer en plein écran. */
 export function EcranRendezVous({ id }: { id: string }) {
@@ -29,12 +29,13 @@ export function EcranRendezVous({ id }: { id: string }) {
   const [ouvert, setOuvert] = useState(false);
   if (erreur) return <Panne erreur={erreur} onReessayer={recharger} />;
 
+  const montrees = new Set(pistesAMontrer(pistes ?? []).map((p) => p.cle));
   const biens = fiche && patrimoine(fiche);
   const ecrans: (EcranMontre & { groupe: string; detail?: string; parDefaut: boolean })[] = [
     ...(biens ? [{ id: "patrimoine", titre: "Votre patrimoine aujourd'hui", groupe: "Le foyer", parDefaut: true, contenu: <Patrimoine {...biens} /> }] : []),
     ...(laFrise && !("refus" in laFrise) ? [{ id: "frise", titre: "Votre patrimoine dans le temps", groupe: "Le foyer", parDefaut: true, contenu: <FriseMontree id={id} /> }] : []),
     ...(etudes ?? []).map(({ id: cle, titre, calculateur, parametres, piste }) => ({
-      id: cle, titre, groupe: piste ? "Les pistes" : "Les autres calculs", parDefaut: piste !== null,
+      id: cle, titre, groupe: piste ? "Les pistes" : "Les autres calculs", parDefaut: piste !== null && montrees.has(piste.cle),
       detail: piste ? `${piste.chiffre} ${piste.legende}` : undefined,
       contenu: <EcranDeCalcul calculateur={calculateur} parametres={parametres} kpi={piste?.kpi} phrase={piste?.constat} suppose={piste?.suppose} />,
     })),
@@ -87,6 +88,8 @@ function FriseMontree({ id }: { id: string }) {
       <div className="grid items-start gap-x-14 gap-y-10 lg:grid-cols-[1.8fr_1fr]">
         <div className="min-w-0">
           <Bilan frise={f.frise} reference={f.bouge ? f.reference : null} grand />
+          <div className="mb-2 mt-5"><ChoixDuPlan frise={f} /></div>
+          {f.frise.plan?.lecture.map((x) => <p key={x} className="text-subhead text-ink">{x}</p>)}
           <EnGrand><Graphique {...courbe(f.frise, f.reference, f.bouge)} reperes={reperesDeLaFrise(f.frise)} /></EnGrand>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-body text-ink-2">
             {reperesDeLaFrise(f.frise).map((r) => <li key={r.numero}><span className="font-medium text-accent-ink">{r.numero}.</span> {r.libelle}</li>)}
@@ -99,13 +102,13 @@ function FriseMontree({ id }: { id: string }) {
           </div>
           <div className="space-y-7">
             {f.frise.leviers.filter((l) => PRINCIPAUX.includes(l.cle)).map((l) => (
-              <Curseur key={l.cle} {...l} aide="" grand valeur={f.hypotheses[l.cle] ?? l.valeur} onChange={(v) => f.regler(l.cle, v)} />
+              <Curseur key={l.cle} {...l} aide="" grand valeur={Number(f.hypotheses[l.cle] ?? l.valeur)} onChange={(v) => f.regler(l.cle, v)} />
             ))}
           </div>
           {f.frise.alertes.map((a) => <p key={a} className="mt-6 rounded-lg bg-warn-soft px-4 py-2.5 text-body text-ink">{a}</p>)}
         </div>
       </div>
-      <Precisions phrases={f.frise.hypotheses} />
+      <Precisions phrases={[...f.frise.hypotheses, ...(f.frise.plan?.hypotheses ?? [])]} />
     </>
   );
 }

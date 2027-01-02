@@ -60,13 +60,18 @@ Trois choses à savoir :
 - les montants reviennent déjà écrits en français, prêts à afficher ;
 - une page web d'un autre site ne peut pas appeler l'API. C'est voulu : elle donne accès à vos clients.
 
-Trois autres routes rendent service à un outil :
+D'autres routes rendent service à un outil :
 
 | Route | Ce qu'elle donne |
 |---|---|
 | `POST /comprendre` | le calculateur et les réponses reconnus dans une phrase, sans IA |
 | `GET /clients/{identifiant}/preremplissage` | ce que la fiche remplit dans chaque calculateur, en une fois |
 | `GET /clients/{identifiant}/pistes` | les sujets à étudier avec ce client, chiffrés et classés |
+| `GET /clients/{identifiant}/examen` | les mêmes pistes, les questions qui en ouvriraient d'autres, et les sujets sans objet |
+| `GET /clients/{identifiant}/plans` | les trois plans recalculés, et le coût d'un an d'attente |
+| `PUT /clients/{identifiant}/suivi/{piste}` | retenir, écarter ou terminer une piste |
+| `GET /a-faire` | les échéances et les pistes retenues de tous les clients, et la veille |
+| `GET /elements-client` | ce qui se décrit dans une fiche : biens, crédits, contrats, sociétés, donations |
 | `GET /clients/{identifiant}/preparation` | les questions à poser et les documents à demander |
 | `POST /clients/{identifiant}/frise` | ses grandes dates et son patrimoine année par année. `{}` prend les hypothèses proposées |
 | `GET /verifications` | les exemples officiels refaits, avec le chiffre publié et le chiffre calculé |

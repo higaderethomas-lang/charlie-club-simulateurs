@@ -15,17 +15,17 @@
     "kpis": [
       {
         "libelle": "Droits des 2 donataires",
-        "valeur": "59 160 €",
+        "valeur": "43 906 €",
         "sens": -1
       },
       {
         "libelle": "Droits par donataire",
-        "valeur": "29 580 €",
+        "valeur": "21 953 €",
         "sens": -1
       },
       {
         "libelle": "Net transmis par donataire",
-        "valeur": "230 420 €",
+        "valeur": "238 047 €",
         "sens": 1
       },
       {
@@ -35,17 +35,17 @@
       }
     ],
     "lecture": [
-      "Sur 260 000 € donnés, l'assiette taxable après abattement est de 148 135 € : 29 580 € de droits, soit 11,4 % du montant donné.",
-      "Le donataire reçoit 230 420 € nets. Donner 100 000 € de plus coûterait 20 000 € de droits supplémentaires.",
-      "Le don familial de sommes d'argent exonère 31 865 € avant tout abattement (art. 790 G).",
+      "Sur 260 000 € donnés, l'assiette taxable après abattement est de 110 000 € : 21 953 € de droits, soit 8,4 % du montant donné.",
+      "Le donataire reçoit 238 047 € nets. Donner 100 000 € de plus coûterait 20 000 € de droits supplémentaires.",
+      "Le don familial de sommes d'argent exonère 70 000 € avant tout abattement (art. 790 G).",
       "En donation-partage, les valeurs sont figées au jour de l'acte pour le partage de la succession, et la donation n'est pas rapportée : même droit fiscal qu'une donation simple.",
-      "Les 2 donataires recevant chacun 260 000 €, soit 520 000 € donnés, la donation acquitte 59 160 € de droits au total."
+      "Les 2 donataires recevant chacun 260 000 €, soit 520 000 € donnés, la donation acquitte 43 906 € de droits au total."
     ],
     "hypotheses": [
       "L'abattement déjà consommé sur quinze ans est celui indiqué (art. 784) : le rappel fiscal n'est pas reconstitué ici.",
       "Frais d'acte et émoluments non compris.",
       "Les droits portent sur la donation telle que décrite ; son effet sur la succession se mesure sur les deux décès.",
-      "Références : barème et abattements des droits de donation (articles 777, 779, 784 et 790 G du CGI), barèmes en vigueur en 2026."
+      "Références : barème et abattements des droits de donation (articles 777, 779, 784 et 790 G du CGI), barèmes en vigueur en 2027."
     ],
     "tableau": {
       "titre": "Du montant donné aux droits",
@@ -60,7 +60,7 @@
         ],
         [
           "Don familial de sommes d'argent exonéré (790 G)",
-          "-31 865 €"
+          "-70 000 €"
         ],
         [
           "Abattement personnel",
@@ -68,19 +68,19 @@
         ],
         [
           "Base taxable au barème",
-          "148 135 €"
+          "110 000 €"
         ],
         [
           "Droits de donation",
-          "29 580 €"
+          "21 953 €"
         ],
         [
           "Taux moyen sur le montant donné",
-          "11,4 %"
+          "8,4 %"
         ],
         [
           "Net transmis",
-          "230 420 €"
+          "238 047 €"
         ]
       ]
     },

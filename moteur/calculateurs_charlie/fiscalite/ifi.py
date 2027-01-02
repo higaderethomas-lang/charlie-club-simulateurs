@@ -142,8 +142,9 @@ _IFI_DEPUIS_2018 = ParametresIfi(
 # première lecture n'est pas dans le texte promulgué. Elle ajoute un VII à l'art. 975 (parts dont
 # les actifs ont supporté la taxe de l'art. 235 ter C sur les holdings patrimoniales : exonérées):
 # ces biens se déclarent en biens exonérés (relu le 2026-10-08). Un millésime se rajoute ici après
-# lecture de la loi de finances de son année, jamais par recopie de la ligne précédente.
-PARAMETRES: dict[int, ParametresIfi] = {annee: _IFI_DEPUIS_2018 for annee in range(2018, 2027)}
+# lecture de la loi de finances de son année, jamais par recopie de la ligne précédente. 2027 : la
+# loi n° 2026-1330 du 30/12/2026 ne modifie aucun des articles 964 à 983 (lue au JO le 2027-01-02).
+PARAMETRES: dict[int, ParametresIfi] = {annee: _IFI_DEPUIS_2018 for annee in range(2018, 2028)}
 
 # Le démembrement des exceptions de l'art. 968 : le droit que le foyer détient.
 DROITS_968 = ("usufruit", "nue_propriete")

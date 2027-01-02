@@ -358,6 +358,16 @@ def _hypotheses(r: ResultatDiagnostic) -> list[str]:
         f"({SOURCE_COEFFICIENTS.get(r.annee_bareme, '')}), plafond de la sécurité sociale, "
         f"valeurs de point en vigueur ; aucune inflation ni revalorisation future supposée.",
     ]
+    if r.jour.year > r.annee_bareme:
+        h.append(
+            f"Les coefficients de {r.jour.year} ne sont pas encore publiés par l'Assurance retraite : le "
+            f"calcul garde ceux de {r.annee_bareme}, avec le plafond et le minimum de la même année."
+        )
+    if r.taux_csg is not None and r.taux_csg.annee < r.jour.year:
+        h.append(
+            f"Seuils de CSG de {r.taux_csg.annee} appliqués : ceux de {r.jour.year} ne sont pas encore "
+            "chargés pour ce territoire."
+        )
     if r.activite_jusqu_au_depart:
         h.append(
             "Trimestres futurs : activité continue jusqu'au départ, quatre trimestres par "
@@ -421,7 +431,7 @@ def _hypotheses(r: ResultatDiagnostic) -> list[str]:
         h.append("Mayotte n'applique pas la CSG (contribution propre) : seuils de la Guyane pris.")
     h.append(
         "Minimum contributif et plafond tous régimes : "
-        + P.MINIMUM_CONTRIBUTIF[max(P.MINIMUM_CONTRIBUTIF)].source + "."
+        + P.dernier_publie(P.MINIMUM_CONTRIBUTIF, r.annee_bareme).source + "."
     )
     if r.reversion is not None:
         h.extend(r.reversion.conditions)

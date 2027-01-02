@@ -116,6 +116,14 @@ def test_l_abattement_de_dix_pour_cent_respecte_son_plafond_et_son_plancher():
     assert petite.abattement_pension == pytest.approx(454, abs=1)
 
 
+def test_l_abattement_des_revenus_2026_est_plafonne_a_1_000_euros():
+    """Loi n° 2026-1330, art. 7 : 80 000 € de rente, 79 000 € imposés. Minimum : 464 €."""
+    commun = dict(origine="per_versements_deduits", age_entree_en_jouissance=65, tmi_pct=30.0, annee_versement=2026)
+    grosse = imposer_rente(rente_annuelle=80_000, **commun)
+    assert (grosse.abattement_pension, grosse.impot_revenu) == (1_000.0, 23_700.0)
+    assert imposer_rente(rente_annuelle=3_000, **commun).abattement_pension == 464.0
+
+
 def test_l_abattement_ne_depasse_jamais_la_rente_elle_meme():
     r = imposer_rente(
         rente_annuelle=200,
@@ -130,7 +138,7 @@ def test_l_abattement_ne_depasse_jamais_la_rente_elle_meme():
 
 
 def test_un_millesime_sans_abattement_charge_refuse_le_regime_pension():
-    assert millesimes_abattement_pension() == (2025,)
+    assert millesimes_abattement_pension() == (2025, 2026)
     assert (
         imposer_rente(
             rente_annuelle=30_000,

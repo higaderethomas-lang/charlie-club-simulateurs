@@ -271,7 +271,8 @@ def _brut_global_des_postes(fiche) -> float | None:
       (CGI art. 83, 3° ; `frais_professionnels`, millésime de l'avis) ; les frais réels ne
       se choisissent que plus élevés, ils ne font que baisser le brut global ;
     - pensions, retraites et pensions alimentaires perçues : l'abattement de 10 %,
-      plafonné par foyer (art. 158, 5, a ; `rente_viagere.abattement_pension`) ; le
+      plafonné par foyer (art. 158, 5, a ; `rente_viagere.abattement_pension`), à 1 000 EUR
+      pour les retraites depuis les revenus 2026 ; le
       plancher par pensionné est laissé de côté (le partage entre pensionnés n'est pas
       connu), ce qui ne peut que hausser cette borne ;
     - revenus professionnels, fonciers et, sous l'option 2OP, capitaux mobiliers et
@@ -280,7 +281,10 @@ def _brut_global_des_postes(fiche) -> float | None:
     Millésime non chargé : 10 % sans plafond (une déduction plus forte que la loi, donc une
     borne plus basse : au pire un revenu dit « au moins », jamais un faux complet)."""
     from calculateurs_charlie.fiscalite.frais_professionnels import deduire_frais_professionnels
-    from calculateurs_charlie.fiscalite.rente_viagere import abattement_pension
+    from calculateurs_charlie.fiscalite.rente_viagere import (
+        abattement_pension,
+        plafond_toutes_pensions,
+    )
 
     au_bareme = _au_bareme(fiche)
     postes = {n: _valeur(fiche, n) for n in au_bareme}
@@ -301,7 +305,9 @@ def _brut_global_des_postes(fiche) -> float | None:
         bornes = abattement_pension(annee)
         abattement = pensions * 0.10
         if bornes is not None:
-            abattement = min(abattement, bornes[0])
+            retraites = min((postes.get("pensions_retraites") or 0.0) * 0.10, bornes[0])
+            autres = (postes.get("pensions_alimentaires_percues") or 0.0) * 0.10
+            abattement = min(retraites + autres, plafond_toutes_pensions(annee))
         total += pensions - abattement
     return total
 

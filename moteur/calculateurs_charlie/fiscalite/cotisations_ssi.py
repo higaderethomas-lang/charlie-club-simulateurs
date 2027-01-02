@@ -55,8 +55,9 @@ ZONES = ("metropole", "outre_mer")
 # Le SMIC horaire brut au 1er janvier, qui fixe l'assiette minimale de la retraite de base
 # (450 heures) : 11,88 EUR depuis le 01/11/2024 (décret n° 2024-951 du 23 octobre 2024),
 # 12,02 EUR au 01/01/2026 (décret n° 2025-1228 du 17 décembre 2025) ; relus le 2026-10-08
-# (urssaf.fr : assiette minimale 2026 de 5 409 EUR = 450 x 12,02).
-_SMIC_HORAIRE_1ER_JANVIER: dict[int, float] = {2025: 11.88, 2026: 12.02}
+# (urssaf.fr : assiette minimale 2026 de 5 409 EUR = 450 x 12,02) ; 12,51 EUR au 01/01/2027, le
+# montant du 01/12/2026 (décret n° 2026-1082) que rien ne change au 1er janvier.
+_SMIC_HORAIRE_1ER_JANVIER: dict[int, float] = {2025: 11.88, 2026: 12.02, 2027: 12.51}
 
 # Le barème réformé vaut pour les revenus 2025 et suivants ; un millésime n'existe que si
 # son PASS et son SMIC du 1er janvier sont chargés. Pas d'extrapolation.

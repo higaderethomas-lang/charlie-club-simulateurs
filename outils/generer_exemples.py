@@ -280,6 +280,61 @@ _SAISIES: dict[str, dict[str, object]] = {
     "bilan-patrimonial-munger.pdf": {"annee_revenus": 2025, "profil_risque": "prudent"},
 }
 
+# Le patrimoine pièce par pièce, comme le conseiller le décrit. Les sommes redonnent les totaux de la fiche.
+_DETAILS: dict[str, list[tuple[str, dict[str, object]]]] = {
+    "avis-impot-buffett.pdf": [
+        ("bien", {"usage": "Résidence principale", "nom": "Nantes", "valeur": 430000, "achat": "2016-06-30",
+                  "prix_achat": 340000, "qui": "Les deux"}),
+        ("bien", {"usage": "Location nue", "nom": "Angers", "valeur": 180000, "achat": "2019-04-12",
+                  "prix_achat": 150000, "loyers": 10800, "charges": 3600, "qui": "Les deux"}),
+        ("credit", {"objet": "Résidence principale", "capital": 138000, "taux": 1.6, "mensualite": 1350,
+                    "fin": "2036-06-30", "assurance": 48, "quotite_client": 50, "quotite_conjoint": 50}),
+        ("credit", {"objet": "Investissement locatif", "capital": 60000, "taux": 1.4, "mensualite": 620,
+                    "fin": "2035-04-12", "assurance": 22, "quotite_client": 100}),
+        ("contrat", {"type": "Livret A", "valeur": 22000, "qui": "Client"}),
+        ("contrat", {"type": "Compte ou autre livret", "valeur": 10000, "qui": "Conjoint"}),
+        ("contrat", {"type": "Assurance-vie", "valeur": 78000, "ouverture": "2018-11-20", "versements": 62000,
+                     "qui": "Client", "clause": "À vérifier"}),
+        ("contrat", {"type": "Compte-titres", "valeur": 35000, "versements": 27000, "qui": "Client"}),
+    ],
+    "questionnaire-investisseur-graham.pdf": [
+        ("bien", {"usage": "Résidence principale", "nom": "Lyon", "valeur": 380000, "achat": "2011-09-15",
+                  "prix_achat": 260000, "qui": "Client"}),
+        ("contrat", {"type": "Livret A", "valeur": 20000, "qui": "Client"}),
+        ("contrat", {"type": "Compte ou autre livret", "valeur": 25000, "qui": "Client"}),
+        ("contrat", {"type": "Assurance-vie", "valeur": 140000, "ouverture": "2009-03-02", "versements": 95000,
+                     "qui": "Client", "clause": "Conjoint, puis enfants"}),
+        ("contrat", {"type": "PER", "valeur": 60000, "ouverture": "2020-12-01", "versements": 50000,
+                     "qui": "Client", "clause": "Enfants"}),
+        ("contrat", {"type": "Compte-titres", "valeur": 65000, "versements": 48000, "qui": "Client"}),
+    ],
+    "bilan-patrimonial-munger.pdf": [
+        ("bien", {"usage": "Résidence principale", "nom": "Bordeaux", "valeur": 520000, "achat": "1994-05-20",
+                  "prix_achat": 160000, "qui": "Les deux"}),
+        ("bien", {"usage": "Résidence secondaire", "nom": "Arcachon", "valeur": 260000, "achat": "2008-07-10",
+                  "prix_achat": 190000, "qui": "Client"}),
+        ("credit", {"objet": "Autre", "capital": 45000, "taux": 2.1, "mensualite": 980, "fin": "2030-11-05"}),
+        ("contrat", {"type": "Livret A", "valeur": 22000, "qui": "Client"}),
+        ("contrat", {"type": "Compte ou autre livret", "valeur": 38000, "qui": "Conjoint"}),
+        ("contrat", {"type": "Assurance-vie", "valeur": 320000, "ouverture": "2004-02-16", "versements": 210000,
+                     "qui": "Client", "clause": "Conjoint, puis enfants"}),
+        ("contrat", {"type": "Assurance-vie", "valeur": 160000, "ouverture": "2012-10-08", "versements": 120000,
+                     "qui": "Conjoint", "clause": "Enfants"}),
+        ("contrat", {"type": "Compte-titres", "valeur": 100000, "versements": 70000, "qui": "Client"}),
+        ("donation", {"date": "2012-12-20", "montant": 50000, "qui": "Client"}),
+    ],
+}
+
+_OBJECTIFS = {
+    "avis-impot-buffett.pdf": ["impots", "epargner", "proteger"],
+    "questionnaire-investisseur-graham.pdf": ["retraite", "impots"],
+    "bilan-patrimonial-munger.pdf": ["transmettre", "revenus"],
+}
+
+
+def _identifiant(texte: str) -> str:
+    return hashlib.sha256(texte.encode()).hexdigest()[:32]
+
 
 def fiche(document: str) -> dict:
     """La fiche du client de ce document, dans la forme que l'API enregistre."""
@@ -292,8 +347,10 @@ def fiche(document: str) -> dict:
         cle: {"valeur": valeur, "statut": "saisie", "source": None}
         for cle, valeur in _SAISIES[document].items()
     }
-    identifiant = hashlib.sha256(f"exemple {prenom} {nom}".encode()).hexdigest()[:32]
-    return {"id": identifiant, "nom": nom, "prenom": prenom, "champs": champs}
+    elements = [{"id": _identifiant(f"exemple {nom} {rang}"), "genre": genre, "valeurs": valeurs}
+                for rang, (genre, valeurs) in enumerate(_DETAILS[document])]
+    return {"id": _identifiant(f"exemple {prenom} {nom}"), "nom": nom, "prenom": prenom, "champs": champs,
+            "elements": elements, "objectifs": _OBJECTIFS[document]}
 
 
 def fichiers() -> dict[str, bytes]:

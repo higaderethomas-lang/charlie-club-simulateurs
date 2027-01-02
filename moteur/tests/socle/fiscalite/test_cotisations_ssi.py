@@ -68,5 +68,5 @@ def test_la_csg_non_deductible_et_la_crds_restent_hors_deduction():
 def test_ni_mayotte_ni_un_millesime_absent():
     assert calculer_cotisations_ssi(50_000, 2026, "mayotte") is None
     assert calculer_cotisations_ssi(50_000, 2024) is None
-    assert calculer_cotisations_ssi(50_000, 2027) is None
-    assert millesimes_ssi() == (2025, 2026)
+    assert calculer_cotisations_ssi(50_000, 2028) is None
+    assert millesimes_ssi() == (2025, 2026, 2027)

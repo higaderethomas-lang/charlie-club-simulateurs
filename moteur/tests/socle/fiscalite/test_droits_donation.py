@@ -1,4 +1,9 @@
 """Les droits de donation, posés à la main sur les art. 777 et 779 du CGI."""
+
+from datetime import date
+
+import pytest
+
 from calculateurs_charlie.fiscalite.droits_donation import calculer_donation
 
 
@@ -139,3 +144,35 @@ def test_la_donation_partage_a_le_meme_droit_que_la_donation_simple():
     simple = calculer_donation(montant=250_000, lien="enfant")
     partage = calculer_donation(montant=250_000, lien="enfant", nature="donation_partage")
     assert partage.droits == simple.droits and partage.nature == "donation_partage"
+
+
+# --- Les dons d'argent de 2027 (loi n° 2026-1330 du 30 décembre 2026, article 9)
+
+
+def _don_2027(montant, **autres):
+    return calculer_donation(montant=montant, lien="enfant", don_familial_argent=True, date_donation=date(2027, 3, 1), **autres)
+
+
+def test_le_don_de_90_000_euros_de_service_public():
+    """F10203 : à 85 ans, 70 000 € exonérés, puis 20 000 € à 6 %. Le don n'entame pas l'abattement."""
+    r = _don_2027(90_000, age_donateur=85, don_taux_unique=True)
+    assert (r.don_familial_exonere, r.part_taux_unique, r.droits) == (70_000, 20_000, 1_200)
+
+
+def test_un_don_exonere_de_2025_laisse_40_000_euros_en_2027():
+    """F10203 : 30 000 € exonérés en 2025, il reste 40 000 € en 2027."""
+    assert _don_2027(90_000, age_donateur=60, don_familial_consomme=30_000).don_familial_exonere == 40_000
+
+
+def test_au_dela_de_150_000_euros_le_bareme_reprend():
+    """300 000 €, dont 40 000 exonérés et 150 000 à 5 % = 7 500. Les 110 000 restants, moins 100 000
+    d'abattement : 8 072 € à 5 % puis 1 928 € à 10 % = 596. Versement minimal : 1,1 % de 150 000."""
+    r = _don_2027(300_000, age_donateur=60, don_familial_consomme=30_000, don_taux_unique=True, versement_association=True)
+    assert r.droits == pytest.approx(7_500 + 596, abs=1)
+    assert r.versement_minimal == pytest.approx(1_650)
+
+
+def test_le_taux_unique_ne_vaut_ni_avant_ni_apres_2027():
+    for jour in (date(2026, 12, 31), date(2028, 1, 1)):
+        r = calculer_donation(montant=250_000, lien="enfant", don_taux_unique=True, date_donation=jour)
+        assert not r.part_taux_unique

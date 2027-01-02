@@ -10,7 +10,8 @@ LE MÊME BIEN, SIX RÉGIMES, UNE SEULE MÉCANIQUE DE FLUX :
   imputable sur le revenu global dans sa limite et reporté sur les revenus fonciers (art. 156, I,
   3°) ;
 - location meublée au MICRO-BIC (art. 50-0) et au RÉEL du loueur non professionnel, avec
-  l'amortissement par composants borné par l'art. 39 C et reporté sans limite de durée, et le
+  l'amortissement par composants borné par l'art. 39 C (reporté jusqu'en 2026, limité à 2,5 % et
+  10 000 EUR par an puis perdu s'il n'est pas déduit depuis 2027), et le
   déficit reporté sur les seuls revenus de location meublée (art. 156, I, 1° ter) ;
 - le LOUEUR PROFESSIONNEL quand ses deux conditions sont remplies (art. 155, IV) : il exclut alors
   le régime non professionnel, c'est la loi et pas un choix ;
@@ -100,7 +101,10 @@ from calculateurs_charlie.fiscalite.impot_societes import calculer_impot_societe
 from calculateurs_charlie.fiscalite.lmnp import (
     ABATTEMENT_MICRO_BIC_PCT,
     DUREE_REPORT_DEFICIT_LMNP_ANS,
+    ANNEE_PLAFOND_AMORTISSEMENT,
+    DERNIERE_ANNEE_STOCK_ANTERIEUR,
     SEUIL_RECETTES_LMP,
+    amortissement_admis,
     plafond_micro_bic,
 )
 from calculateurs_charlie.fiscalite import lmnp_amortissement as _grille_lmnp
@@ -467,6 +471,7 @@ def simuler_investissement_locatif(
     duree_mobilier_ans: int | None = None,
     duree_travaux_ans: int | None = None,
     frais_acquisition_en_charge: bool = True,
+    residence_services: bool = False,
     renovation_energetique: bool = False,
     part_distribuee_pct: float | None = None,
     taux_reduit_is: bool = True,
@@ -636,6 +641,7 @@ def simuler_investissement_locatif(
 
     base_bati_direct = prix * (1.0 - part_terrain / 100.0)
     frais_immobilises = 0.0 if frais_acquisition_en_charge else frais_acquisition * (1.0 - part_terrain / 100.0)
+    base_amortissable = base_bati_direct + frais_immobilises + travaux_v
     amorts = _amortissements_annuels(
         base_bati=base_bati_direct + frais_immobilises,
         mobilier=mobilier_v,
@@ -680,10 +686,10 @@ def simuler_investissement_locatif(
             denormandie=denormandie,
         )
         if pinel is None:
-            if denormandie and not 2019 <= annee_debut <= 2027:
+            if denormandie and not 2019 <= annee_debut <= 2028:
                 motif_dispositif = (
                     "le dispositif Denormandie est ouvert aux acquisitions du 1er janvier 2019 "
-                    "au 31 décembre 2027"
+                    "au 31 décembre 2028"
                 )
             elif denormandie and not travaux_suffisants:
                 motif_dispositif = (
@@ -736,7 +742,8 @@ def simuler_investissement_locatif(
         annees: list[AnneeRegime] = []
         reports_foncier: list[list[float]] = []  # [rang, reste] : 10 ans sur les fonciers
         reports_bic: list[list[float]] = []  # [rang, reste] : 10 ans sur la location meublée
-        ard_immeuble = ard_mobilier = 0.0  # amortissements différés, sans limite de durée
+        ard_immeuble = ard_mobilier = 0.0  # amortissements différés
+        amort_ecarte = amort_perdu = 0.0  # non professionnel, depuis 2027
         amort_immeuble_deduit = 0.0
         dernier_brut = 0.0  # le revenu brut social de la dernière année (loueur professionnel)
         reductions_imputees = 0.0
@@ -791,6 +798,18 @@ def simuler_investissement_locatif(
                 frais_acq = frais_acquisition if (k == 1 and frais_acquisition_en_charge) else 0.0
                 avant_amort = encaisses - charges - frais_fin - frais_acq
                 immeuble_k, mobilier_k = amorts[k - 1]
+                annee_k = annee_debut + k - 1
+                # Depuis 2027, le non-professionnel déduit au plus 2,5 % de la valeur du logement et
+                # 10 000 EUR par an, et perd ce qu'il ne déduit pas (39 C, loi n° 2026-1330, art. 17).
+                regle_2027 = (
+                    regime == LMNP_REEL and annee_k >= ANNEE_PLAFOND_AMORTISSEMENT and not residence_services
+                )
+                if regle_2027:
+                    admis = amortissement_admis(immeuble_k, annee_k, base=base_amortissable)
+                    amort_ecarte += immeuble_k - admis
+                    immeuble_k = admis
+                    if annee_k > DERNIERE_ANNEE_STOCK_ANTERIEUR:
+                        ard_immeuble = ard_mobilier = 0.0
                 # L'amortissement ne crée ni n'augmente un déficit (39 C, II, 2 : biens
                 # loués par une personne physique, professionnelle ou non) : il se déduit
                 # dans la limite du loyer diminué des autres charges, l'excédent se reporte
@@ -816,7 +835,18 @@ def simuler_investissement_locatif(
                         deduites = cotis_ssi.deductible
                 else:
                     amort_deduit = deduire(avant_amort)
-                if amort_deduit > 0:
+                if regle_2027:
+                    # L'annuité d'abord, puisqu'elle se perd, puis le stock d'avant 2027.
+                    annuite, stock = immeuble_k + mobilier_k, ard_immeuble + ard_mobilier
+                    pris = min(amort_deduit, annuite)
+                    pris_stock = amort_deduit - pris
+                    amort_perdu += annuite - pris
+                    amort_immeuble_deduit += pris * immeuble_k / annuite if annuite > 0 else 0.0
+                    if stock > 0:
+                        amort_immeuble_deduit += pris_stock * ard_immeuble / stock
+                        ard_immeuble -= pris_stock * ard_immeuble / stock
+                        ard_mobilier = stock - pris_stock - ard_immeuble
+                elif amort_deduit > 0:
                     part_i = amort_deduit * dispo_i / dispo
                     amort_immeuble_deduit += part_i
                     ard_immeuble, ard_mobilier = dispo_i - part_i, dispo_m - (amort_deduit - part_i)
@@ -952,6 +982,12 @@ def simuler_investissement_locatif(
                 detail_impot=tuple(detail),
                 net_revente=_e(prix_vente - crd - pv.imposition_totale),
             )
+            if amort_ecarte + amort_perdu >= 1:
+                avertissements.append(
+                    "Depuis 2027, l'amortissement d'un meublé non professionnel est limité à 2,5 % de la valeur "
+                    "du logement et à 10 000 € par an et par foyer, et ne se reporte plus : sur la durée, "
+                    f"{eur(amort_ecarte + amort_perdu)} ne sont pas déduits (loi n° 2026-1330, art. 17)."
+                )
             if regime == LMNP_REEL and amort_immeuble_deduit > 0:
                 avertissements.append(
                     f"À la revente, les {eur(amort_immeuble_deduit)} d'amortissements de "

@@ -17,7 +17,13 @@ LA ZONE EST CELLE DU LOGEMENT (art. D304-1 du même code, arrêté du 1er août 
 révision au 23 juin 2026) : une donnée de l'OPÉRATION, jamais déduite du domicile de l'emprunteur.
 Dans les départements d'outre-mer, toutes les communes sont en zone B1 sauf dix en zone A (en
 Martinique : Les Anses-d'Arlet, Le Diamant, Le Marin, Les Trois-Îlets) : aucune n'est en B2 ou C,
-donc l'ancien avec travaux n'y ouvre pas de prêt à taux zéro.
+donc l'ancien avec travaux n'y ouvrait pas de prêt à taux zéro avant 2027.
+
+LA LOI DE FINANCES POUR 2027 (n° 2026-1330 du 30/12/2026) ouvre trois portes sans toucher aux
+montants : un enfant à naître ou de moins de trois ans dispense de la première propriété (art. 17) ;
+l'ancien avec travaux est ouvert partout outre-mer pour les offres émises depuis le 1er janvier
+2027 (art. 19), et partout en métropole quand tous les emprunteurs ont moins de 35 ans pour les
+offres émises depuis le 1er avril 2027 (art. 20).
 
 HORS DE CE MODULE : la condition de primo-accession (ne pas avoir été propriétaire de sa résidence
 principale dans les deux ans) et l'occupation à titre de résidence principale se déclarent par une
@@ -27,6 +33,7 @@ case. Une offre émise hors de la période de validité des barèmes ne se calcu
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 
 from calculateurs_charlie.boite_a_outils.amortissement import derouler_pret
 
@@ -34,6 +41,7 @@ ZONES = ("a_abis", "b1", "b2", "c")
 OPERATIONS = ("neuf_collectif", "neuf_individuel", "ancien_travaux")
 # Validité des barèmes chargés : offres émises du 1er avril 2025 au 31 décembre 2027.
 ANNEES_OFFRE = (2025, 2026, 2027)
+ANCIEN_MOINS_DE_35_ANS = date(2027, 4, 1)
 
 # D31-10-3-1 : plafond de ressources par nombre de personnes (1 à 8 et plus).
 _PLAFONDS_RESSOURCES = {
@@ -107,6 +115,10 @@ def calculer_ptz(
     cout_operation: float | None,
     annee_offre: int | None,
     primo_accedant: bool = True,
+    enfant_moins_3_ans: bool = False,
+    outre_mer: bool = False,
+    moins_de_35_ans: bool = False,
+    date_offre: date | None = None,
 ) -> ResultatPtz | None:
     """Le prêt à taux zéro d'une opération, ou None si une donnée manque. Une opération
     inéligible rend un résultat (montant nul) avec son motif : c'est une réponse."""
@@ -141,13 +153,20 @@ def calculer_ptz(
             "le barème chargé vaut pour les offres émises du 1er avril 2025 au 31 décembre "
             "2027"
         )
-    if not primo_accedant:
+    parentalite = enfant_moins_3_ans and annee_offre >= 2027
+    if not primo_accedant and not parentalite:
         return refus(
             "réservé aux personnes qui n'ont pas été propriétaires de leur résidence "
-            "principale dans les deux dernières années"
+            "principale dans les deux dernières années, ou, depuis 2027, à celles qui attendent un "
+            "enfant ou en ont un de moins de trois ans"
         )
     if operation == "ancien_travaux" and zone not in ("b2", "c"):
-        return refus("l'ancien avec travaux n'ouvre le prêt à taux zéro qu'en zones B2 et C")
+        jeunes = moins_de_35_ans and date_offre is not None and date_offre >= ANCIEN_MOINS_DE_35_ANS
+        if not jeunes and not (outre_mer and annee_offre >= 2027):
+            return refus(
+                "l'ancien avec travaux n'ouvre le prêt à taux zéro qu'en zones B2 et C, outre-mer, ou, "
+                "pour une offre émise à partir du 1er avril 2027, si tous les emprunteurs ont moins de 35 ans"
+            )
 
     ressources = max(float(revenu_fiscal_reference), cout_operation / 9.0)
     plafond = float(_PLAFONDS_RESSOURCES[zone][_rang(personnes, 8)])

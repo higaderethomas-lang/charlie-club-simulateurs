@@ -283,8 +283,8 @@ def test_le_non_resident_n_a_pas_de_plafonnement():
 
 
 def test_un_millesime_absent_ne_s_extrapole_pas():
-    assert millesimes_ifi()[0] == 2018 and millesimes_ifi()[-1] == 2026
-    assert calculer_ifi(patrimoine_net_taxable=2_400_000, annee=2027) is None
+    assert millesimes_ifi()[0] == 2018 and millesimes_ifi()[-1] == 2027
+    assert calculer_ifi(patrimoine_net_taxable=2_400_000, annee=2028) is None
     assert calculer_ifi(patrimoine_net_taxable=2_400_000, annee=2026).millesime == 2026
     assert calculer_ifi(patrimoine_net_taxable=2_400_000).millesime == max(PARAMETRES)
 

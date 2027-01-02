@@ -73,5 +73,75 @@
       "statut": "saisie",
       "source": null
     }
-  }
+  },
+  "elements": [
+    {
+      "id": "73cbeede9991311ebf6fbd3266ea2c53",
+      "genre": "bien",
+      "valeurs": {
+        "usage": "Résidence principale",
+        "nom": "Lyon",
+        "valeur": 380000,
+        "achat": "2011-09-15",
+        "prix_achat": 260000,
+        "qui": "Client"
+      }
+    },
+    {
+      "id": "74aafbe2f453459c41f1e49f2733c4be",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Livret A",
+        "valeur": 20000,
+        "qui": "Client"
+      }
+    },
+    {
+      "id": "387abc81ec9880e8f4baa17877534099",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Compte ou autre livret",
+        "valeur": 25000,
+        "qui": "Client"
+      }
+    },
+    {
+      "id": "fb3cbba55e7c8a494dbcbfa1a53d6075",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Assurance-vie",
+        "valeur": 140000,
+        "ouverture": "2009-03-02",
+        "versements": 95000,
+        "qui": "Client",
+        "clause": "Conjoint, puis enfants"
+      }
+    },
+    {
+      "id": "9dc4aeeeac49ed7ee5837aa3e244b338",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "PER",
+        "valeur": 60000,
+        "ouverture": "2020-12-01",
+        "versements": 50000,
+        "qui": "Client",
+        "clause": "Enfants"
+      }
+    },
+    {
+      "id": "f4b8a8f30e139b0f485fb4fb06b08ef5",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Compte-titres",
+        "valeur": 65000,
+        "versements": 48000,
+        "qui": "Client"
+      }
+    }
+  ],
+  "objectifs": [
+    "retraite",
+    "impots"
+  ]
 }

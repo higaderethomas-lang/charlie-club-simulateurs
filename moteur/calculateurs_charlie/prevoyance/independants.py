@@ -74,8 +74,8 @@ IJ_SSI_DERNIER_JOUR = IJ_SSI_CARENCE + IJ_SSI_DUREE
 IJ_SSI_DIVISEUR = 730
 # Aucune indemnité sous 10 % de la moyenne des plafonds des trois années précédentes (art.
 # D622-8 CSS, commun aux artisans, commerçants et libéraux) : 4 582 EUR pour un arrêt qui
-# commence en 2026.
-IJ_SSI_SEUIL = {2026: 4_582.0}
+# commence en 2026 ; 4 717,60 EUR en 2027, 10 % de la moyenne de 46 368, 47 100 et 48 060.
+IJ_SSI_SEUIL = {2026: 4_582.0, 2027: 4_717.60}
 
 # UN SEUL RÉGIME D'INVALIDITÉ-DÉCÈS (lu sur Légifrance le 2026-10-08) : les régimes
 # complémentaires des artisans et des commerçants ont été fondus dans le régime unique de
@@ -90,6 +90,8 @@ INVALIDITE_SSI = {
     2026: dict(partielle_pct=30.0, totale_pct=50.0, min_partielle=530.21, min_totale=747.00,
                max_partielle=1_201.50, max_totale=2_002.50),
 }
+# 2027 : les montants d'avril 2026 courent jusqu'au 1er avril, et l'échéance le dira ensuite.
+INVALIDITE_SSI[2027] = INVALIDITE_SSI[2026]
 # Capital décès d'un cotisant (20 % du plafond), capital orphelin par enfant à charge de
 # moins de 16 ans (20 ans s'il étudie) : 5 % du plafond (ameli.fr, 23 avril 2026).
 CAPITAL_DECES_SSI_PCT_PASS = 20.0
@@ -361,7 +363,7 @@ def droits_ssi(*, annee, jour, revenu_brut_annuel, revenu_moyen_invalidite, enfa
             )
         else:
             brute = round(min(revenu_brut_annuel, plafond) / IJ_SSI_DIVISEUR, 2)
-            nette = round(_net(brute), 2)
+            nette = round(_net(brute, jour), 2)
             obligatoire.append(Tranche(IJ_SSI_CARENCE + 1, IJ_SSI_DERNIER_JOUR, nette))
             notes.append(
                 f"Indemnités journalières des indépendants : 1/730 du revenu annuel moyen des "
@@ -453,7 +455,7 @@ def droits_liberal(*, caisse, annee, jour, revenu_brut_annuel, enfants_a_charge,
             )
         elif communes:
             brute = round(min(revenu, IJ_CNAVPL_PLAFOND_PASS * plafond) / 730, 2)
-            nette = round(_net(brute), 2)
+            nette = round(_net(brute, jour), 2)
             obligatoire.append(Tranche(IJ_CNAVPL_CARENCE + 1, IJ_CNAVPL_FIN, nette))
             notes.append(
                 f"Indemnités journalières des professions libérales : 1/730 du revenu annuel moyen "
@@ -465,7 +467,7 @@ def droits_liberal(*, caisse, annee, jour, revenu_brut_annuel, enfants_a_charge,
             hyp.append("Revenu cotisé des trois dernières années pris égal au revenu saisi.")
         if section is not None and section.ij_variable:
             ij91 = min(max(revenu, plafond), 3 * plafond) / 730
-            obligatoire.append(Tranche(91, section.ij_fin, round(_net(ij91), 2)))
+            obligatoire.append(Tranche(91, section.ij_fin, round(_net(ij91, jour), 2)))
             notes.append(
                 f"{section.nom} : du 91e jour, 1/730 du revenu de cotisation, soit {_eur2(round(ij91, 2))} "
                 f"brut par jour, jusqu'au {section.ij_fin}e jour."
@@ -474,7 +476,7 @@ def droits_liberal(*, caisse, annee, jour, revenu_brut_annuel, enfants_a_charge,
         manques.append("le revenu professionnel cotisé, qui fixe les indemnités journalières")
     if section is not None and section.ij_jour:
         ij91 = section.ij_jour + section.ij_par_enfant * enfants
-        obligatoire.append(Tranche(91, section.ij_fin, round(_net(ij91), 2)))
+        obligatoire.append(Tranche(91, section.ij_fin, round(_net(ij91, jour), 2)))
         notes.append(
             f"{section.nom} : {_eur2(section.ij_jour)} par jour du 91e jour"
             + (f", plus {_eur2(section.ij_par_enfant)} par enfant à charge" if section.ij_par_enfant else "")

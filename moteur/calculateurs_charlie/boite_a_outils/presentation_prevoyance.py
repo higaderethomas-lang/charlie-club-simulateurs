@@ -434,7 +434,7 @@ def _hypotheses(r: ResultatPrevoyance) -> list[str]:
     h = [
         f"Revenu à maintenir : {pct_fr(r.taux_maintien_pct)} du revenu net d'activité, frais "
         "professionnels fixes en sus s'ils sont indiqués.",
-        "Indemnités journalières nettes de CSG et de CRDS (6,7 %) ; un mois compte 30,4 jours "
+        f"Indemnités journalières nettes de CSG et de CRDS ({pct_fr(P.prelevements_ij_pct(r.jour))}) ; un mois compte 30,4 jours "
         "(365/12) ; montants en euros de l'année, sans revalorisation.",
         "Pension d'invalidité nette de CSG, CRDS et Casa au taux du revenu fiscal de référence "
         "(taux normal s'il n'est pas connu : le net est alors un minimum) ; servie jusqu'à "

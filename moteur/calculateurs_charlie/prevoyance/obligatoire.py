@@ -142,8 +142,8 @@ class Droits:
     hypotheses: tuple[str, ...] = ()
 
 
-def _net(montant_brut: float) -> float:
-    return montant_brut * (1 - P.PRELEVEMENTS_IJ_PCT / 100)
+def _net(montant_brut: float, jour: date) -> float:
+    return montant_brut * (1 - P.prelevements_ij_pct(jour) / 100)
 
 
 def _jour_net(revenu_net_annuel: float) -> float:
@@ -325,7 +325,7 @@ def _salarie(*, assimile: bool, annee, jour, revenu_brut_annuel, revenu_net_annu
             if ij is not None:
                 a = P.IJ_ACCIDENT_TRAVAIL
                 b1, b2, plafonnee = ij
-                n1, n2 = round(_net(b1), 2), round(_net(b2), 2)
+                n1, n2 = round(_net(b1, jour), 2), round(_net(b2, jour), 2)
                 obligatoire += [Tranche(1, a.jours_taux_1, n1), Tranche(a.jours_taux_1 + 1, P.HORIZON_ARRET_JOURS, n2)]
                 notes.append(
                     f"Accident du travail ou maladie professionnelle : indemnités sans carence, "
@@ -348,7 +348,7 @@ def _salarie(*, assimile: bool, annee, jour, revenu_brut_annuel, revenu_net_annu
             ij = ij_regime_general_brute(revenu_brut_annuel, jour)
             if ij is not None:
                 brute, plafonnee = ij
-                nette = round(_net(brute), 2)
+                nette = round(_net(brute, jour), 2)
                 # 360 INDEMNITÉS (R323-1), servies à partir du 4e jour : jusqu'au 363e jour.
                 # L'affection de longue durée court trois ans de date à date.
                 fin = (
@@ -817,8 +817,8 @@ def reversions_acquises(
         if pension is not None and pension.pension_annuelle_brute is not None:
             regle = R.REVERSION["salarie"]
             montant = pension.pension_annuelle_brute * regle.base_pct / 100
-            minimum = R.REVERSION_RG_MINIMUM_ANNUEL.get(annee)
-            maximum = R.REVERSION_RG_MAXIMUM_ANNUEL.get(annee)
+            minimum = R.dernier_publie(R.REVERSION_RG_MINIMUM_ANNUEL, annee)
+            maximum = R.dernier_publie(R.REVERSION_RG_MAXIMUM_ANNUEL, annee)
             if minimum is not None and trimestres_acquis >= 60:
                 montant = max(montant, minimum)
             if maximum is not None:
@@ -828,7 +828,7 @@ def reversions_acquises(
                     "Réversion du régime de base",
                     round(montant, 2),
                     "reversion_base",
-                    plafond_ressources_annuel=R.PLAFOND_RESSOURCES_REVERSION_RG.get(annee),
+                    plafond_ressources_annuel=R.dernier_publie(R.PLAFOND_RESSOURCES_REVERSION_RG, annee),
                 )
             )
             hyp.append(

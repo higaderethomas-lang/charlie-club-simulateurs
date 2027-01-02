@@ -10,7 +10,11 @@ ses propres seuils mouvants : il est HORS de ce calculateur, et l'hypothèse le 
   (ventilation terrain/immeuble/ mobilier, durées par composant) relève de l'expert-comptable :
   l'annuité se déclare, souvent lue sur la liasse. L'amortissement ne peut pas CRÉER de déficit
   (art. 39 C) : il est tronqué à ce que le résultat avant amortissement permet, et le surplus est
-  affiché comme reportable.
+  affiché comme reportable ;
+- DEPUIS LES REVENUS 2027 (loi n° 2026-1330 du 30/12/2026, art. 17) : l'amortissement du logement
+  lui-même est limité à 2,5 % de sa valeur et à 10 000 EUR par an et par foyer, et ce qui n'est pas
+  déduit dans l'année est perdu. Le stock né avant 2027 se déduit jusqu'en 2036. Les résidences
+  pour étudiants ou seniors et les établissements médicalisés gardent les anciennes règles.
 
 Impôt à la TMI déclarée (diminuée de la réfaction outre-mer quand elle est déclarée non plafonnée,
 `impot_revenu.impot_marginal`) + prélèvements sociaux à l'assiette « patrimoine » du millésime
@@ -46,7 +50,7 @@ ABATTEMENT_MICRO_BIC_PCT = 50.0
 #   professionnel, sur le revenu global sans limite (BOI-BIC-CHAMP-40-20, § 350) ;
 # - amortissement du non-professionnel : déductible dans la limite du loyer diminué des
 #   autres charges, l'excédent reporté sur les exercices suivants sans limite de durée
-#   écrite (art. 39 C, II) ;
+#   écrite jusqu'aux revenus 2026 (art. 39 C, II), perdu depuis 2027 (voir plus bas) ;
 # - plus-value professionnelle exonérée après cinq ans d'activité si les recettes
 #   (moyenne des deux années civiles précédentes) n'excèdent pas 90 000 EUR,
 #   partiellement jusqu'à 126 000 EUR : taux (126 000 - recettes) / 36 000 (art. 151
@@ -54,6 +58,23 @@ ABATTEMENT_MICRO_BIC_PCT = 50.0
 #   bénéficie de l'abattement de 10 % par année au-delà de la cinquième (art. 151 septies
 #   B, BOI-BIC-CHAMP-40-20, § 435).
 SEUIL_RECETTES_LMP = 23_000.0
+# L'AMORTISSEMENT DU LOGEMENT MEUBLÉ NON PROFESSIONNEL DEPUIS 2027 (art. 39 C, I, 2 et II, 3, issus
+# de la loi n° 2026-1330 du 30/12/2026, art. 17 ; exercices clos à compter du 01/01/2027). Le meublé
+# de tourisme (1,5 % et 5 000 EUR) est hors de ce module. Le mobilier n'est pas un « local » : la
+# limite de taux et de montant ne le vise pas, mais sa part non déduite se perd aussi.
+ANNEE_PLAFOND_AMORTISSEMENT = 2027
+TAUX_MAX_AMORTISSEMENT_PCT = 2.5
+PLAFOND_AMORTISSEMENT = 10_000.0
+DERNIERE_ANNEE_STOCK_ANTERIEUR = 2036
+
+
+def amortissement_admis(montant: float, annee: int, *, base: float | None = None, residence: bool = False) -> float:
+    """Ce que la loi admet de l'amortissement annuel d'un logement meublé non professionnel.
+    `base` : la valeur amortissable du logement ; sans elle, seul le plafond en euros joue."""
+    if annee < ANNEE_PLAFOND_AMORTISSEMENT or residence:
+        return montant
+    admis = min(montant, PLAFOND_AMORTISSEMENT)
+    return admis if base is None else min(admis, base * TAUX_MAX_AMORTISSEMENT_PCT / 100.0)
 DUREE_REPORT_DEFICIT_LMNP_ANS = 10
 _SEUIL_EXONERATION_TOTALE = 90_000.0
 _SEUIL_EXONERATION_PARTIELLE = 126_000.0
@@ -106,6 +127,13 @@ class ResultatLmnp:
     # millésime où la réfaction déclarée n'est pas écrite (calcul à la tranche pleine).
     refaction_outre_mer_pct: float = 0.0
     refaction_ecartee: int | None = None
+    # Depuis 2027 : ce que la limite a retiré à l'amortissement, ce qui se perd faute de résultat,
+    # et le stock d'avant 2027 employé cette année.
+    amortissement_ecarte: float = 0.0
+    amortissement_perdu: float = 0.0
+    stock_impute: float = 0.0
+    plafond_2027: bool = False
+    taux_controle: bool = False
 
 
 def comparer_regimes_lmnp(
@@ -116,16 +144,25 @@ def comparer_regimes_lmnp(
     tmi_pct: float | None = None,
     annee_revenus: int | None = None,
     refaction_outre_mer: str | None = None,
+    amortissement_mobilier: float = 0.0,
+    valeur_hors_terrain: float | None = None,
+    stock_anterieur: float = 0.0,
+    residence_services: bool = False,
 ) -> ResultatLmnp | None:
     """Micro-BIC contre réel sur des montants déclarés, ou None.
 
-    `refaction_outre_mer` : comme pour les revenus fonciers."""
+    `refaction_outre_mer` : comme pour les revenus fonciers. `amortissement_mobilier` : la part du
+    mobilier dans l'amortissement déclaré, hors limite. `valeur_hors_terrain` : la base des 2,5 %.
+    `stock_anterieur` : les amortissements non déduits des exercices clos avant 2027."""
     if (
         recettes_annuelles is None
         or recettes_annuelles <= 0
         or charges_reelles is None
         or charges_reelles < 0
         or amortissement_declare < 0
+        or not 0 <= amortissement_mobilier <= amortissement_declare
+        or stock_anterieur < 0
+        or (valeur_hors_terrain is not None and valeur_hors_terrain <= 0)
         or tmi_pct not in TMI_VALIDES
     ):
         return None
@@ -144,9 +181,24 @@ def comparer_regimes_lmnp(
     taux_total = (im.taux_pct + taux_ps) / 100.0
 
     resultat_avant_amortissement = max(0.0, recettes_annuelles - charges_reelles)
-    amortissement_impute = min(amortissement_declare, resultat_avant_amortissement)
-    amortissement_reportable = amortissement_declare - amortissement_impute
-    assiette_reel = resultat_avant_amortissement - amortissement_impute
+    nouvelle_regle = annee_revenus >= ANNEE_PLAFOND_AMORTISSEMENT and not residence_services
+    admis = amortissement_mobilier + amortissement_admis(
+        amortissement_declare - amortissement_mobilier, annee_revenus,
+        base=valeur_hors_terrain, residence=residence_services,
+    )
+    # L'amortissement de l'année d'abord : depuis 2027, ce qui n'est pas déduit se perd. Le stock
+    # d'avant 2027 prend ensuite ce qui reste du résultat.
+    amortissement_impute = min(admis, resultat_avant_amortissement)
+    non_deduit = admis - amortissement_impute
+    stock_utilisable = not nouvelle_regle or annee_revenus <= DERNIERE_ANNEE_STOCK_ANTERIEUR
+    stock_impute = (
+        min(stock_anterieur, resultat_avant_amortissement - amortissement_impute) if stock_utilisable else 0.0
+    )
+    amortissement_perdu = non_deduit if nouvelle_regle else 0.0
+    amortissement_reportable = (0.0 if nouvelle_regle else non_deduit) + (
+        stock_anterieur - stock_impute if stock_utilisable else 0.0
+    )
+    assiette_reel = resultat_avant_amortissement - amortissement_impute - stock_impute
     imposition_reel = assiette_reel * taux_total
 
     micro_possible = recettes_annuelles <= plafond_micro
@@ -187,4 +239,9 @@ def comparer_regimes_lmnp(
         taux_ps_pct=taux_ps,
         refaction_outre_mer_pct=im.refaction_pct,
         refaction_ecartee=im.refaction_ecartee,
+        amortissement_ecarte=float(arrondi_half_up(amortissement_declare - admis, 0)),
+        amortissement_perdu=float(arrondi_half_up(amortissement_perdu, 0)),
+        stock_impute=float(arrondi_half_up(stock_impute, 0)),
+        plafond_2027=nouvelle_regle,
+        taux_controle=valeur_hors_terrain is not None,
     )

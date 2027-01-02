@@ -129,7 +129,7 @@ def _motif_sans_fiscalite(
             " et " if len(manque) > 1 else ""
         ) + manque[-1] + "."
     if origine == "per_versements_deduits" and annee_versement not in millesimes_abattement_pension():
-        connues = ", ".join(str(a) for a in millesimes_abattement_pension())
+        connues = " ou ".join(str(a) for a in millesimes_abattement_pension())
         return (
             f"Fiscalité non calculée : l'abattement de 10 % des pensions n'est pas encore "
             f"publié pour les revenus {annee_versement}. Saisir l'année {connues} : son "

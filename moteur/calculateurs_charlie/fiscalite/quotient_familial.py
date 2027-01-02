@@ -75,6 +75,14 @@ PLAFONDS: dict[int, PlafondsQuotient] = {
         complement_invalidite=1_801.0,
         complement_veuf=2_011.0,
     ),
+    # Loi de finances pour 2027 (loi n° 2026-1330 du 30/12/2026), art. 2, lu au JO le 2027-01-02.
+    2026: PlafondsQuotient(
+        demi_part=1_847.0,
+        parent_isole=4_356.0,
+        vivant_seul=1_103.0,
+        complement_invalidite=1_841.0,
+        complement_veuf=2_055.0,
+    ),
 }
 
 

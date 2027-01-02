@@ -12,10 +12,11 @@ def test_le_taux_d_un_credit_est_le_taux_moyen_du_trimestre_au_journal_officiel(
     assert note == "taux moyen du marché publié au Journal officiel, 4e trimestre 2026"
     assert hypothese_du_champ("pret_relais", "taux_relais_pct", _JOUR)[0] == 4.87
     assert hypothese_du_champ("investissement_locatif", "taux_annuel_pct", date(2026, 8, 1))[0] == 3.97
+    assert hypothese_du_champ("capacite_acquisition", "taux_annuel_pct", date(2027, 1, 2))[0] == 4.15
 
 
 def test_un_trimestre_absent_ne_s_extrapole_pas():
-    assert hypothese_du_champ("capacite_acquisition", "taux_annuel_pct", date(2027, 2, 1)) is None
+    assert hypothese_du_champ("capacite_acquisition", "taux_annuel_pct", date(2027, 4, 1)) is None
 
 
 def test_la_capacite_d_emprunt_se_mesure_a_la_duree_maximale_du_hcsf():

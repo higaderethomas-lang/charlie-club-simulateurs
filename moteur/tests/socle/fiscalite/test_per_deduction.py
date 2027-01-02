@@ -230,7 +230,7 @@ def test_sans_age_un_versement_de_2026_dit_qu_il_suppose_moins_de_70_ans():
 
 def test_le_plafond_de_2026_n_attend_pas_le_bareme_de_l_impot():
     """Plancher de 10 % du plafond de 2025 (47 100 EUR), soit 4 710 EUR (service-public F34982) ;
-    8 fois ce plafond pour les hauts salaires, soit 37 680 EUR ; l'impôt reste au barème 2025."""
+    8 fois ce plafond pour les hauts salaires, soit 37 680 EUR ; pour 2027, 10 % du plafond de 2026 (48 060 EUR)."""
     from datetime import date
 
     from calculateurs_charlie.calcul import calculer
@@ -248,6 +248,6 @@ def test_le_plafond_de_2026_n_attend_pas_le_bareme_de_l_impot():
     assert plafond(600_000, 2026)[0] == 37_680
     # Non salarié : 10 % de 100 000 et 15 % de la part au-dessus de 48 060, le plafond de 2026.
     assert plafond(100_000, 2026, "tns")[0] == 17_791
-    assert "plafond de déduction de 2026" in plafond(0, 2026)[1]
-    # Début 2027, le plafond de 2027 n'est pas chargé : celui de 2026, et le résultat le dit.
-    assert plafond(0, 2027)[0] == 4_710 and "plafond de déduction de 2026" in plafond(0, 2027)[1]
+    # Versement de 2027 : le plafond de 2027, l'impôt au dernier barème voté, et le résultat le dit.
+    assert plafond(0, 2027)[0] == 4_806 and "plafond de déduction de 2027" in plafond(0, 2027)[1]
+    assert plafond(600_000, 2027)[0] == 38_448

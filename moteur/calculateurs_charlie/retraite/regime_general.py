@@ -60,14 +60,15 @@ def salaire_annuel_moyen(
     coefs = COEFFICIENTS_SALAIRES.get(annee_effet)
     if not salaires or coefs is None:
         return None
-    dernier_pass = max(PASS_ANNUEL)
+    # Une année à venir se compte en euros de l'année d'effet : le plafond de cette année-là.
+    dernier_pass = max(a for a in PASS_ANNUEL if a <= annee_effet)
     retenus: list[SalaireRetenu] = []
     ecartees: list[int] = []
     for annee, salaire in sorted(salaires.items()):
         if salaire is None or salaire < 0:
             continue
         if annee >= annee_effet:
-            plafond = PASS_ANNUEL.get(annee, PASS_ANNUEL[dernier_pass])
+            plafond = PASS_ANNUEL[dernier_pass]
             coefficient = 1.0
         else:
             plafond = PASS_ANNUEL.get(annee)

@@ -36,6 +36,20 @@ export function espacesVisibles<T>(valeur: T): T {
   return JSON.parse(JSON.stringify(valeur).replaceAll("\u202f", "\u00a0"));
 }
 
+/** Ce que les calculateurs relisent mot pour mot : on n'y touche pas. */
+const RELUS = new Set(["ajouts", "parametres", "objet"]);
+
+/** Un texte à lire : ni « % », ni « € », ni « ? » ne se retrouve seul au début d'une ligne. */
+export function sansCoupure<T>(valeur: T): T {
+  const parcourir = (v: unknown): unknown => {
+    if (typeof v === "string") return v.replace(/ (?=[%€:;?!»])|(?<=«) /g, "\u00a0");
+    if (Array.isArray(v)) return v.map(parcourir);
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([cle, x]) => [cle, RELUS.has(cle) ? x : parcourir(x)]));
+    return v;
+  };
+  return parcourir(espacesVisibles(valeur)) as T;
+}
+
 /** Le texte en minuscules et sans accents, pour chercher « épargne » en tapant « epargne ». */
 export function sansAccents(texte: string): string {
   return texte.normalize("NFD").replace(/\p{M}/gu, "").replace(/\u2019/g, "'").toLowerCase();

@@ -200,6 +200,8 @@ def calcul_capacite_acquisition(p: dict) -> Presentation:
         taux_dmto_pct=lire_nombre(p, "taux_dmto_pct"),
         departement=lire_departement(p),
         premiere_propriete=lire_booleen(p, "premiere_propriete") is True,
+        enfant_moins_3_ans=lire_booleen(p, "enfant_moins_3_ans") is True,
+        moins_de_35_ans=lire_booleen(p, "moins_de_35_ans") is True,
         avec_formalites=True,
         reste_a_vivre_minimal=lire_nombre(p, "reste_a_vivre_minimal"),
         zone_ptz=lire_texte(p, "zone_ptz"),

@@ -14,7 +14,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-from ..champs_v1 import CHAMPS_V1, ChampV1
+from ..champs_v1 import CHAMPS_LUS, ChampV1
 from ..fiche_v1 import ValeurFiche, verifier_valeur
 from .fournisseurs import Fournisseur, LectureRefusee
 from .texte import SANS_TEXTE, DocumentRefuse, texte_du_document
@@ -87,7 +87,7 @@ def lire(octets: bytes, nom: str, fournisseur: Fournisseur) -> Lecture:
     # L'IA n'a vu que ces pages : la vérification ne cherche pas ailleurs.
     pages = [Page(t) for t in textes]
     document = _nom_court(nom)
-    for cle, champ in CHAMPS_V1.items():
+    for cle, champ in CHAMPS_LUS.items():
         if cle in reponses:
             _retenir_ou_ecarter(lecture, champ, reponses[cle], pages, document)
     return lecture
@@ -129,7 +129,7 @@ def _couper(pages: list[str]) -> tuple[list[str], list[str]]:
 
 
 def _consigne() -> str:
-    champs = "\n".join(_ligne_du_champ(c) for c in CHAMPS_V1.values())
+    champs = "\n".join(_ligne_du_champ(c) for c in CHAMPS_LUS.values())
     return f"""Tu lis un document remis par un client à son conseiller en gestion de patrimoine : \
 fiche de renseignements, bilan patrimonial, questionnaire investisseur ou avis d'imposition.
 Relève les valeurs des champs ci-dessous et réponds par un objet JSON, sans autre texte :

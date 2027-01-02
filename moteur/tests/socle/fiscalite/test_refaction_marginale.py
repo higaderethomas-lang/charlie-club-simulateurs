@@ -52,18 +52,18 @@ def test_la_reduction_retire_son_taux_de_chaque_euro_d_impot():
 
 
 def test_un_millesime_ou_un_groupe_inconnu_ne_se_devine_pas():
-    assert taux_impot_marginal(30.0, refaction_outre_mer=ANTILLES_REUNION, annee_revenus=2026) is None
+    assert taux_impot_marginal(30.0, refaction_outre_mer=ANTILLES_REUNION, annee_revenus=2027) is None
     assert taux_impot_marginal(30.0, refaction_outre_mer=ANTILLES_REUNION, annee_revenus=None) is None
     assert taux_impot_marginal(30.0, refaction_outre_mer="polynesie", annee_revenus=2024) is None
 
 
 def test_le_calculateur_ecarte_la_reduction_d_un_millesime_non_ecrit_et_le_dit():
-    assert impot_marginal(30.0, refaction_outre_mer=None, annee_revenus=2026) == ImpotMarginal(30.0)
+    assert impot_marginal(30.0, refaction_outre_mer=None, annee_revenus=2027) == ImpotMarginal(30.0)
     assert impot_marginal(30.0, refaction_outre_mer=ANTILLES_REUNION, annee_revenus=2024) == (
         ImpotMarginal(21.0, refaction_pct=30.0)
     )
-    assert impot_marginal(30.0, refaction_outre_mer=ANTILLES_REUNION, annee_revenus=2026) == (
-        ImpotMarginal(30.0, refaction_ecartee=2026)
+    assert impot_marginal(30.0, refaction_outre_mer=ANTILLES_REUNION, annee_revenus=2027) == (
+        ImpotMarginal(30.0, refaction_ecartee=2027)
     )
     assert impot_marginal(30.0, refaction_outre_mer="polynesie", annee_revenus=2024) is None
 
@@ -98,7 +98,7 @@ def test_la_metropole_et_un_domicile_hors_liste_ne_rendent_rien():
 
 def test_un_millesime_non_ecrit_ou_une_entree_manquante_ne_conclut_pas():
     assert _marge(30_000, 1, annee=2021) is None
-    assert _marge(30_000, 1, annee=2026) is None
+    assert _marge(30_000, 1, annee=2027) is None
     assert _marge(None, 1) is None
     assert _marge(30_000, None) is None
 
@@ -180,13 +180,13 @@ def test_revenus_fonciers_la_reduction_porte_sur_l_impot_pas_sur_les_prelevement
 
 
 def test_revenus_fonciers_calcule_sans_reduction_sur_un_millesime_non_ecrit():
-    commun = dict(loyers_annuels=12_000, charges_reelles=5_000, tmi_pct=30.0, annee_revenus=2026)
+    commun = dict(loyers_annuels=12_000, charges_reelles=5_000, tmi_pct=30.0, annee_revenus=2027)
     ecartee = comparer_regimes_fonciers(**commun, refaction_outre_mer=ANTILLES_REUNION)
     metropole = comparer_regimes_fonciers(**commun)
     assert (ecartee.imposition_reel, ecartee.imposition_micro) == (
         metropole.imposition_reel, metropole.imposition_micro,
     )
-    assert (ecartee.refaction_outre_mer_pct, ecartee.refaction_ecartee) == (0.0, 2026)
+    assert (ecartee.refaction_outre_mer_pct, ecartee.refaction_ecartee) == (0.0, 2027)
     assert metropole.refaction_ecartee is None
     assert comparer_regimes_fonciers(**commun, refaction_outre_mer="polynesie") is None
 
@@ -263,12 +263,12 @@ def test_la_note_dit_la_reduction_seulement_quand_elle_s_applique():
 
 def test_la_note_dit_la_reduction_ecartee_faute_de_bareme():
     r = comparer_regimes_fonciers(
-        loyers_annuels=12_000, charges_reelles=5_000, tmi_pct=30.0, annee_revenus=2026,
+        loyers_annuels=12_000, charges_reelles=5_000, tmi_pct=30.0, annee_revenus=2027,
         refaction_outre_mer=GUYANE_MAYOTTE,
     )
     hypotheses = presenter_foncier(r).hypotheses
     assert (
-        "Réfaction outre-mer non appliquée : le barème des revenus 2026 n'est pas encore "
+        "Réfaction outre-mer non appliquée : le barème des revenus 2027 n'est pas encore "
         "chargé." in hypotheses
     )
     assert not any("Réfaction outre-mer de" in h for h in hypotheses)

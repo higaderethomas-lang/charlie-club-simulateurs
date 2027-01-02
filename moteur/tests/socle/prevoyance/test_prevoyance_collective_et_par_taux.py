@@ -63,7 +63,7 @@ def test_le_maintien_conventionnel_tient_lieu_du_maintien_legal_puis_le_collecti
     assert round(j2.total_jour, 2) == net_jour
     j100 = next(p for p in r.arret.periodes if p.du_jour <= 100 <= p.au_jour)
     assert j100.employeur_jour == 0
-    niveau = round(4 * P.pass_annuel(2026) * 0.80 / 365 * (1 - P.PRELEVEMENTS_IJ_PCT / 100), 2)
+    niveau = round(4 * P.pass_annuel(2026) * 0.80 / 365 * (1 - P.prelevements_ij_pct(JOUR) / 100), 2)
     assert round(j100.obligatoire_jour + j100.collectif_jour, 2) == niveau
     j500 = next(p for p in r.arret.periodes if p.du_jour <= 500 <= p.au_jour)
     assert j500.obligatoire_jour == 0 and j500.collectif_jour == niveau

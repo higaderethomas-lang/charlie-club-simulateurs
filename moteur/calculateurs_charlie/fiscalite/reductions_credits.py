@@ -130,47 +130,62 @@ class BaremeNiches:
 # - IR-PME 18 %, ESUS et sociétés foncières solidaires 25 %, 50 000 / 100 000 EUR
 #   (brochure pratique 2026, pp. 288-290) ;
 # - tous les montants recoupés au simulateur officiel des revenus 2025 le 2026-10-08.
+_NICHES_2025 = BaremeNiches(
+    plafond_global=10_000.0,
+    plafond_global_outre_mer=18_000.0,
+    fraction_girardin={"56": 0.44, "66": 0.34},
+    fraction_logement_social=0.30,
+    dons_taux=0.66,
+    dons_limite_revenu=0.20,
+    dons_aide_taux=0.75,
+    dons_aide_plafond_avant=1_000.0,
+    dons_aide_plafond_releve=2_000.0,
+    scolarite=(61.0, 153.0, 183.0),
+    ehpad_taux=0.25,
+    ehpad_plafond_par_personne=10_000.0,
+    fcpi_taux=0.18,
+    fcpi_taux_majore=0.25,
+    fip_om_corse_taux=0.30,
+    fonds_plafond_seul=12_000.0,
+    pme_taux=0.18,
+    esus_taux=0.25,
+    pme_plafond_seul=50_000.0,
+    sofica_plafond=18_000.0,
+    sofica_limite_revenu=0.25,
+    sofica_taux=("30", "36", "48"),
+    emploi_domicile_taux=0.50,
+    emploi_domicile_plafond=12_000.0,
+    emploi_domicile_majoration=1_500.0,
+    emploi_domicile_plafond_majore=15_000.0,
+    emploi_domicile_premiere_annee=15_000.0,
+    emploi_domicile_premiere_annee_majore=18_000.0,
+    emploi_domicile_invalidite=20_000.0,
+    garde_taux=0.50,
+    garde_plafond_par_enfant=3_500.0,
+    # Art. 199 undecies D, I, 1, a et b, et III (LEGIARTI000028418161, relu le
+    # 2026-10-08) ; brochure pratique 2026 p. 316 : « Pour l'imposition des revenus
+    # de 2025 [...] 30 600 € » et 40 000 € pour le logement social.
+    om_plafond_logement_social=40_000.0,
+    om_plafond_logement_entreprise=30_600.0,
+    om_taux_logement_social=0.15,
+    om_taux_logement_entreprise=0.11,
+)
+# Revenus 2026 (impôt 2027), relus le 2027-01-02 :
+# - LA RÉDUCTION POUR FRAIS DE SCOLARITÉ EST SUPPRIMÉE (loi de finances pour 2027, n° 2026-1330 du
+#   30/12/2026, art. 3 ; service-public F9, vérifiée le 01/01/2027) ;
+# - dons à 75 % : 2 000 EUR sur toute l'année (F426) ;
+# - plafonnement global (F31179), emploi à domicile (F12), garde d'enfants (F8), hébergement en
+#   établissement (F17) : mêmes montants, fiches vérifiées le 01/01/2027 ;
+# - FCPI, FIP, PME, ESUS et Sofica : taux du code et du BOFiP relus en octobre 2026 ; la loi de
+#   finances pour 2027 ne les change pas pour les versements de 2026 (ses art. 12 et 38 touchent
+#   le plafond des levées de fonds et la durée de la Sofica). ESUS : 25 % confirmés jusqu'au
+#   31/12/2027, sauf du 1er au 21 octobre 2026 (loi n° 2026-103, art. 26 ; décret n° 2026-968 du
+#   20/10/2026). Le même décret fait entrer en vigueur, pour les versements à compter du 22/10/2026,
+#   des changements de l'article 22 de cette loi sur les FIP et certains FCPI, pas encore relus :
+#   une remarque le dit.
 BAREMES_NICHES: dict[int, BaremeNiches] = {
-    2025: BaremeNiches(
-        plafond_global=10_000.0,
-        plafond_global_outre_mer=18_000.0,
-        fraction_girardin={"56": 0.44, "66": 0.34},
-        fraction_logement_social=0.30,
-        dons_taux=0.66,
-        dons_limite_revenu=0.20,
-        dons_aide_taux=0.75,
-        dons_aide_plafond_avant=1_000.0,
-        dons_aide_plafond_releve=2_000.0,
-        scolarite=(61.0, 153.0, 183.0),
-        ehpad_taux=0.25,
-        ehpad_plafond_par_personne=10_000.0,
-        fcpi_taux=0.18,
-        fcpi_taux_majore=0.25,
-        fip_om_corse_taux=0.30,
-        fonds_plafond_seul=12_000.0,
-        pme_taux=0.18,
-        esus_taux=0.25,
-        pme_plafond_seul=50_000.0,
-        sofica_plafond=18_000.0,
-        sofica_limite_revenu=0.25,
-        sofica_taux=("30", "36", "48"),
-        emploi_domicile_taux=0.50,
-        emploi_domicile_plafond=12_000.0,
-        emploi_domicile_majoration=1_500.0,
-        emploi_domicile_plafond_majore=15_000.0,
-        emploi_domicile_premiere_annee=15_000.0,
-        emploi_domicile_premiere_annee_majore=18_000.0,
-        emploi_domicile_invalidite=20_000.0,
-        garde_taux=0.50,
-        garde_plafond_par_enfant=3_500.0,
-        # Art. 199 undecies D, I, 1, a et b, et III (LEGIARTI000028418161, relu le
-        # 2026-10-08) ; brochure pratique 2026 p. 316 : « Pour l'imposition des revenus
-        # de 2025 [...] 30 600 € » et 40 000 € pour le logement social.
-        om_plafond_logement_social=40_000.0,
-        om_plafond_logement_entreprise=30_600.0,
-        om_taux_logement_social=0.15,
-        om_taux_logement_entreprise=0.11,
-    ),
+    2025: _NICHES_2025,
+    2026: replace(_NICHES_2025, scolarite=(0.0, 0.0, 0.0), dons_aide_plafond_avant=2_000.0),
 }
 
 
@@ -319,6 +334,11 @@ def calculer_niches(
         + max(0, d.enfants_superieur) * superieur
     )
     ligne("scolarite", "Frais de scolarité des enfants", scol, scol, classe=HORS_PLAFOND)
+    if not any(b.scolarite) and (d.enfants_college or d.enfants_lycee or d.enfants_superieur):
+        remarques.append(
+            f"Frais de scolarité : la réduction d'impôt n'existe plus pour les revenus {annee_revenus} "
+            "(loi de finances pour 2027, article 3)."
+        )
     ehpad = min(max(0.0, d.ehpad), b.ehpad_plafond_par_personne * max(1, d.ehpad_personnes))
     ligne("ehpad", "Hébergement en établissement pour personnes dépendantes (25 %)",
           ehpad, ehpad * b.ehpad_taux, classe=HORS_PLAFOND)
@@ -333,6 +353,11 @@ def calculer_niches(
     ligne("fcpi_majore", "FCPI au taux majoré (25 %)", majore, majore * b.fcpi_taux_majore)
     ligne("fcpi", "FCPI (18 %)", ordinaire, ordinaire * b.fcpi_taux)
     fip = min(max(0.0, d.fip_outre_mer_corse), plafond_fonds)
+    if annee_revenus == 2026 and (majore + ordinaire + fip) > 0:
+        remarques.append(
+            "FCPI et FIP : taux relus au BOFiP du 27 août 2026. Un décret du 20 octobre 2026 a changé des règles "
+            "pour les versements faits à partir du 22 octobre : à vérifier pour ceux-là."
+        )
     ligne("fip_outre_mer_corse", "FIP outre-mer ou Corse (30 %)", fip,
           fip * b.fip_om_corse_taux)
     plafond_pme = b.pme_plafond_seul * fois

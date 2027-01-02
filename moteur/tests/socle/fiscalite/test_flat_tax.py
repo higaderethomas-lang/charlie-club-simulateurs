@@ -1,3 +1,5 @@
+import pytest
+
 from calculateurs_charlie.fiscalite.flat_tax import comparer_flat_tax_bareme
 
 
@@ -74,7 +76,19 @@ def test_une_plus_value_n_a_pas_l_abattement_de_40():
     assert pv.ir_bareme > dividendes.ir_bareme
 
 
-def test_2026_refuse_tant_que_le_bareme_des_revenus_2026_n_existe_pas():
+def test_dividendes_de_2026_au_bareme_vote_et_aux_prelevements_de_18_6():
+    """20 000 € de dividendes, couple à 60 000 €, 2 parts. PFU : 12,8 % + 18,6 %. Barème : 20 000
+    moins 40 % et 6,8 % de CSG, soit 10 640 €, qui passent de 30 000 à 35 320 € par part : 230 € à
+    11 % puis 5 090 € à 30 %, deux fois."""
+    r = comparer_flat_tax_bareme(
+        montant=20_000, nature="dividendes", revenu_imposable=60_000,
+        nombre_parts=2, situation="couple", annee_revenus=2026,
+    )
+    assert r.total_pfu == 20_000 * 0.314
+    assert r.ir_bareme == pytest.approx(2 * (230 * 0.11 + 5_090 * 0.30), abs=1)
+
+
+def test_un_bareme_pas_encore_vote_refuse():
     assert (
         comparer_flat_tax_bareme(
             montant=20_000,
@@ -82,7 +96,7 @@ def test_2026_refuse_tant_que_le_bareme_des_revenus_2026_n_existe_pas():
             revenu_imposable=60_000,
             nombre_parts=2,
             situation="couple",
-            annee_revenus=2026,
+            annee_revenus=2027,
         )
         is None
     )

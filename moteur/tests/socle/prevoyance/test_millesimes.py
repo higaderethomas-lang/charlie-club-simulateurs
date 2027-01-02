@@ -17,10 +17,10 @@ def test_avant_avril_2027_rien_n_est_a_charger():
 
 def test_au_printemps_2027_le_diagnostic_garde_les_montants_publies_et_le_dit():
     r = diagnostiquer(statut="salarie", jour=date(2027, 5, 3))
-    assert r.annee_bareme == 2026
+    assert r.annee_bareme == 2027
     assert r.deces.capitaux_total == 4_009.0
     assert any("1er avril 2027" in h for h in r.hypotheses)
-    assert any("plafond de la sécurité sociale et le Smic de 2027" in h for h in r.hypotheses)
+    assert any("allocation veuvage" in h for h in r.hypotheses)
 
 
 def test_une_ligne_datee_du_1er_avril_2027_prend_effet_a_sa_date(monkeypatch):

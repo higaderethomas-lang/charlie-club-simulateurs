@@ -37,9 +37,14 @@ def test_un_revenu_nul_ne_deduit_rien():
 
 
 def test_un_millesime_absent_ne_s_extrapole_pas():
-    assert millesimes_frais_professionnels() == (2021, 2022, 2023, 2024, 2025)
-    assert deduire_frais_professionnels(revenu=50_000, annee_revenus=2026) is None
+    assert millesimes_frais_professionnels() == (2021, 2022, 2023, 2024, 2025, 2026)
+    assert deduire_frais_professionnels(revenu=50_000, annee_revenus=2027) is None
     assert deduire_frais_professionnels(revenu=50_000, annee_revenus=2020) is None
+
+
+def test_les_bornes_des_revenus_2026():
+    assert deduire_frais_professionnels(revenu=200_000, annee_revenus=2026).deduction == 14_875.0
+    assert deduire_frais_professionnels(revenu=3_000, annee_revenus=2026).deduction == 520.0
 
 
 def test_les_bornes_des_revenus_2024():

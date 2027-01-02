@@ -843,7 +843,7 @@ def presenter_capacite_acquisition(r: ResultatCapaciteAcquisition) -> Presentati
         hypotheses.append(
             "Prêt à taux zéro sur les barèmes des offres émises du 1er avril 2025 au "
             "31 décembre 2027 (code de la construction, art. D31-10-2 à D31-10-11) ; zone "
-            "du logement et primo-accession telles que déclarées. Le prêt principal est "
+            "du logement et situation du foyer telles que déclarées. Le prêt principal est "
             "lissé avec lui : la mensualité totale reste constante et c'est elle qui tient "
             "dans le taux d'effort."
         )
@@ -1776,6 +1776,12 @@ def presenter_pv_immo(r: ResultatPlusValueImmo) -> Presentation:
         _hypothese_frais_pv(r),
         _hypothese_travaux_pv(r),
     ]
+    if r.annee_cession == 2027:
+        hypotheses.append(
+            "Vente en 2027 d'un logement loué en meublé non professionnel : la plus-value n'est pas imposée si tout le prix est "
+            "réemployé dans les neuf mois pour un logement loué sous le statut du bailleur privé (CGI, art. 150 U, V, et 31, I, 1°, i ; loi "
+            "n° 2026-1330, art. 17). Ce cas n'est pas calculé ici."
+        )
     if r.surtaxe > 0:
         # LA SURTAXE NE VISE PAS UN TERRAIN À BÂTIR (art. 1609 nonies G) ; le moteur ne connaît
         # pas la nature du bien.
@@ -2358,7 +2364,8 @@ def presenter_rente(r: ResultatRente) -> Presentation:
         )
         if r.fiscalite.regime == "pension":
             hypotheses.append(
-                "L'abattement de 10 % est plafonné par foyer et porte sur "
+                "L'abattement de 10 % est plafonné par foyer (1 000 € depuis les revenus 2026 pour les "
+                "retraites, où le calcul range la rente du PER) et porte sur "
                 "toutes les pensions : appliqué ici à la seule rente, il est "
                 "surestimé si le client perçoit par ailleurs une retraite."
             )
@@ -2890,7 +2897,9 @@ def presenter_cession_titres(r: ResultatCessionTitres) -> Presentation:
             "L'option barème est globale : elle emporte tous les revenus "
             "mobiliers du foyer de l'année, que cette comparaison suppose nuls.",
             "Report 150-0 B ter (apport-cession) et sursis 150-0 B (échange) non "
-            "traités : ils suspendent l'imposition au lieu de la liquider.",
+            "traités : ils suspendent l'imposition au lieu de la liquider. Pour un apport fait depuis le "
+            "1er janvier 2027, donner les titres peut mettre fin au report, à hauteur du prix qui n'a pas été "
+            "réinvesti, si la société a vendu entre trois et huit ans après l'apport.",
             "Régime des plus-values professionnelles d'un associé exerçant dans "
             "une société à l'impôt sur le revenu (151 nonies, 151 septies, "
             "238 quindecies) hors périmètre.",
@@ -3374,8 +3383,28 @@ def presenter_lmnp(r: ResultatLmnp) -> Presentation:
             + (
                 f" ; {eur(r.amortissement_reportable)} ne peuvent pas créer de "
                 "déficit et se reportent (art. 39 C)."
-                if r.amortissement_reportable > 0
+                if r.amortissement_reportable > 0 and not r.plafond_2027 and r.stock_impute == 0
                 else " : c'est lui qui fait la force du réel en meublé."
+            )
+        )
+    if r.amortissement_ecarte > 0:
+        lecture.append(
+            f"Depuis 2027, l'amortissement du logement est limité à 2,5 % de sa valeur et à "
+            f"{eur(10_000)} par an et par foyer : {eur(r.amortissement_ecarte)} ne sont pas admis."
+        )
+    if r.amortissement_perdu > 0:
+        lecture.append(
+            f"{eur(r.amortissement_perdu)} d'amortissement dépassent le résultat de l'année. Depuis 2027, "
+            "ils ne se reportent plus : ils sont perdus."
+        )
+    if r.stock_impute > 0:
+        lecture.append(
+            f"{eur(r.stock_impute)} d'amortissements d'avant sont déduits en plus"
+            + (
+                "."
+                if r.amortissement_reportable <= 0
+                else f" ; il en reste {eur(r.amortissement_reportable)}"
+                + (", à utiliser avant la fin de 2036." if r.plafond_2027 else " à reporter.")
             )
         )
     return Presentation(
@@ -3390,6 +3419,21 @@ def presenter_lmnp(r: ResultatLmnp) -> Presentation:
             "a ses propres seuils et n'est pas couvert ici.",
             "L'annuité d'amortissement est déclarée (liasse ou "
             "expert-comptable) : le plan par composants n'est pas calculé.",
+            *(
+                (
+                    "Limite de 2027 (loi n° 2026-1330, art. 17) : ce logement est supposé être le seul "
+                    "meublé du foyer, car les 10 000 € valent pour tout le foyer."
+                    + " Location commencée avant octobre 2026 : un passage de la loi laisse penser qu'elle pourrait "
+                    "échapper à la limite, sans le dire clairement. À vérifier quand l'administration l'aura commentée."
+                    + (
+                        ""
+                        if r.taux_controle
+                        else " La limite de 2,5 % n'est pas vérifiée : il manque la valeur du logement hors terrain."
+                    ),
+                )
+                if r.plafond_2027 and r.amortissement_declare > 0
+                else ()
+            ),
             "La plus-value de cession du LMNP réintègre les amortissements "
             "depuis 2025 : l'avantage annuel du réel se rejoue en partie à la "
             "revente.",
@@ -3427,6 +3471,11 @@ def presenter_lmnp(r: ResultatLmnp) -> Presentation:
                     "Amortissement imputé",
                     None,
                     -r.amortissement_impute if r.amortissement_declare > 0 else None,
+                ),
+                (
+                    "Amortissements d'avant déduits",
+                    None,
+                    -r.stock_impute if r.stock_impute > 0 else None,
                 ),
                 ("Résultat imposable", r.assiette_micro, r.assiette_reel),
                 (
@@ -3573,6 +3622,29 @@ def presenter_donation(r: ResultatDonation, *, donataires_meme_part: int | None 
             f"Le don familial de sommes d'argent exonère {eur(r.don_familial_exonere)} "
             "avant tout abattement (art. 790 G)."
         )
+    if r.taux_unique_pct is not None and r.part_taux_unique > 0:
+        lecture[0] = (
+            f"Sur {eur(r.montant)} donnés, {eur(r.part_taux_unique)} sont taxés au taux unique de "
+            f"{pct_fr(r.taux_unique_pct)}"
+            + (f" et {eur(r.base_taxable)} au barème" if r.base_taxable > 0 else "")
+            + f" : {eur(r.droits)} de droits, soit {pct_fr(r.taux_moyen_pct)} du montant donné."
+        )
+        if r.versement_minimal:
+            lecture.append(
+                f"Le taux de {pct_fr(r.taux_unique_pct)} suppose un versement d'au moins "
+                f"{eur(r.versement_minimal)} à une association d'aide aux personnes, sans réduction d'impôt."
+            )
+        if r.droits_regime_ordinaire is not None:
+            lecture.append(
+                f"Avec l'abattement et le barème habituels, le même don coûterait "
+                f"{eur(r.droits_regime_ordinaire)}"
+                + (
+                    f" et utiliserait {eur(r.abattement_regime_ordinaire)} d'abattement pour quinze ans. "
+                    "Au taux unique, l'abattement reste disponible pour une autre donation."
+                    if r.abattement_regime_ordinaire > r.abattement_applique
+                    else "."
+                )
+            )
     if r.present_d_usage:
         lecture = [
             f"Présent d'usage de {eur(r.montant)} : aucun droit, et il n'est pas rappelé "
@@ -3651,6 +3723,11 @@ def presenter_donation(r: ResultatDonation, *, donataires_meme_part: int | None 
                     (
                         ("Don pour le logement exonéré (790 A bis)", eur(-r.don_logement_exonere))
                         if r.don_logement_exonere > 0
+                        else None
+                    ),
+                    (
+                        (f"Part taxée au taux unique de {pct_fr(r.taux_unique_pct)}", eur(r.part_taux_unique))
+                        if r.part_taux_unique > 0
                         else None
                     ),
                     ("Abattement personnel", eur(-r.abattement_applique)),

@@ -3,6 +3,7 @@
 import { ArrowLeft, Presentation } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { classesBtn } from "@/components/ui/Btn";
 
 const ONGLETS = [
   { nom: "Fiche", suite: "" },
@@ -23,13 +24,13 @@ export function EnTeteClient({ id, nom, sousTitre }: { id: string; nom: string |
         <ArrowLeft aria-hidden size={15} />
         Clients
       </Link>
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-        <div className="min-w-0">
+      <header className="flex min-h-9 flex-wrap items-center justify-between gap-x-6 gap-y-4">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3">
           {nom === null ? <div className="h-8 w-64 max-w-full animate-pulse rounded-lg bg-paper-3" /> : <h1 className="break-words text-display text-ink">{nom}</h1>}
-          {sousTitre && <div className="mt-1 text-body text-muted">{sousTitre}</div>}
+          {sousTitre && <div className="text-body-lg text-muted">{sousTitre}</div>}
         </div>
         {chemin !== `${base}/rendez-vous` && (
-          <Link href={`${base}/rendez-vous`} className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-ink px-4 py-2 text-body font-medium text-paper transition-colors hover:bg-ink-strong">
+          <Link href={`${base}/rendez-vous`} className={classesBtn("primary")}>
             <Presentation aria-hidden size={16} />
             Mode rendez-vous
           </Link>

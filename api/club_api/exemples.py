@@ -27,9 +27,8 @@ def lister() -> dict[str, FicheV1]:
 
 def nouvelle_fiche(exemple: FicheV1) -> FicheV1:
     """Une fiche neuve : son propre identifiant, et chaque source marquée fictive."""
-    return FicheV1(id=nouvel_id(), nom=exemple.nom, prenom=exemple.prenom, revision=1, champs={
-        cle: _marquee(valeur) for cle, valeur in exemple.champs.items()
-    })
+    return FicheV1(id=nouvel_id(), nom=exemple.nom, prenom=exemple.prenom, revision=1, objectifs=exemple.objectifs,
+                   elements=exemple.elements, champs={cle: _marquee(v) for cle, v in exemple.champs.items()})
 
 
 def _marquee(valeur: ValeurFiche) -> ValeurFiche:

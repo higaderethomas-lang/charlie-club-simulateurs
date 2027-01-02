@@ -85,7 +85,7 @@ def test_micro_bic_abattement_de_50_pour_cent_et_prelevements_a_18_6():
 
 
 def test_lmnp_l_amortissement_ne_cree_pas_de_deficit_et_se_reporte():
-    r = simuler_investissement_locatif(**COMPTANT)
+    r = simuler_investissement_locatif(**{**COMPTANT, "annee_debut": 2024})
     s = _regime(r, LMNP_REEL)
     a1, a2 = s.annees[:2]
     assert a1.resultat_fiscal == -5_000.0 and a1.amortissement_deduit == 0.0
@@ -93,6 +93,20 @@ def test_lmnp_l_amortissement_ne_cree_pas_de_deficit_et_se_reporte():
     assert a2.amortissement_deduit == 10_000.0 and a2.base_imposable == 0.0
     assert a2.impot_revenu == 0.0
     assert a2.reports == pytest.approx(5_000 + 2 * 5_369 - 10_000, abs=1.0)
+
+
+def test_lmnp_depuis_2027_l_amortissement_est_plafonne_et_le_stock_d_avant_s_impute():
+    """Loi n° 2026-1330, art. 17. 200 000 € amortis par composants : 5 369 € par an, dont au plus
+    2,5 % de la valeur hors terrain (170 000 €), soit 4 250 €. Le stock de 2026 passe après."""
+    r = simuler_investissement_locatif(**COMPTANT)
+    a1, a2, a3 = _regime(r, LMNP_REEL).annees[:3]
+    assert a1.reports == pytest.approx(5_000 + 5_369, abs=1.0)
+    assert a2.amortissement_deduit == pytest.approx(4_250 + 5_369, abs=1.0)
+    # Il reste 381 €, absorbés par le déficit de 5 000 € de la première année ; son solde, 4 619 €,
+    # passe sur 2028, où l'amortissement admis n'est plus que de 4 250 €.
+    assert (a2.base_imposable, a2.reports) == (0.0, pytest.approx(4_619, abs=1.0))
+    assert a3.amortissement_deduit == pytest.approx(4_250, abs=1.0)
+    assert a3.base_imposable == pytest.approx(10_000 - 4_250 - 4_619, abs=1.0)
 
 
 def test_lmnp_les_amortissements_deduits_majorent_la_plus_value():
@@ -132,9 +146,9 @@ def test_l_impot_au_bareme_du_foyer_quand_son_revenu_est_connu():
         **{**COMPTANT, "tmi_pct": None, "revenu_imposable": 60_000, "nombre_parts": 2.0,
            "situation": "couple"}
     )
-    assert r.mode_impot == "bareme" and r.tmi_pct == 30.0
-    avant = calculer_impot_revenu(revenu_imposable=60_000, nombre_parts=2, annee_revenus=2025, situation="couple")
-    apres = calculer_impot_revenu(revenu_imposable=68_400, nombre_parts=2, annee_revenus=2025, situation="couple")
+    assert r.mode_impot == "bareme" and r.tmi_pct == 11.0
+    avant = calculer_impot_revenu(revenu_imposable=60_000, nombre_parts=2, annee_revenus=2026, situation="couple")
+    apres = calculer_impot_revenu(revenu_imposable=68_400, nombre_parts=2, annee_revenus=2026, situation="couple")
     assert _regime(r, NU_MICRO).annees[0].impot_revenu == apres.impot_du - avant.impot_du
 
 
@@ -316,10 +330,10 @@ def test_le_denormandie_sans_25_pour_cent_de_travaux_n_est_pas_applique_et_le_di
     assert any(l.startswith("Denormandie : non appliqué") and "25 %" in l for l in lecture_investissement_locatif(r))
 
 
-def test_le_denormandie_est_ferme_apres_2027():
-    r = simuler_investissement_locatif(**{**_DENORMANDIE, "annee_debut": 2028}, dispositif="denormandie_outre_mer")
+def test_le_denormandie_est_ferme_apres_2028():
+    r = simuler_investissement_locatif(**{**_DENORMANDIE, "annee_debut": 2029}, dispositif="denormandie_outre_mer")
     assert r.pinel is None
-    assert any("31 décembre 2027" in l for l in lecture_investissement_locatif(r))
+    assert any("31 décembre 2028" in l for l in lecture_investissement_locatif(r))
 
 
 def test_une_seule_grille_d_amortissement_par_composants():

@@ -16,6 +16,7 @@ from pathlib import Path
 from calculateurs_charlie.calcul import calculer
 
 # Les règles changent chaque année : les exemples se refont toujours au jour où ils ont été relus.
+# Un témoin plus récent porte le sien dans `jour`.
 JOUR = date(2026, 12, 24)
 _NOMBRE = re.compile(r"^[-+\u2212]?\s*\d+(?:\s\d{3})*(?:,\d+)?")
 
@@ -35,6 +36,7 @@ class Temoin:
     # Faux si le calculateur s'écarte de la page pour une raison connue, écrite dans `note`.
     accord: bool = True
     note: str = ""
+    jour: str = JOUR.isoformat()
 
 
 @dataclass(frozen=True)
@@ -58,7 +60,7 @@ def temoins() -> tuple[Temoin, ...]:
 
 
 def verifier(temoin: Temoin) -> Verification:
-    rendu = _rendu(calculer(temoin.calculateur, temoin.parametres, jour=JOUR))
+    rendu = _rendu(calculer(temoin.calculateur, temoin.parametres, jour=date.fromisoformat(temoin.jour)))
     return Verification(temoin, tuple(
         _comparer(a, rendu.get(a["libelle"], "Non calculé")) for a in temoin.attendus))
 

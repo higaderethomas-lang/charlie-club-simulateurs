@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ecrireMontant, ecrireNombre, espacesVisibles, lireNombre, sansAccents } from "./format";
+import { ecrireMontant, ecrireNombre, espacesVisibles, lireNombre, sansAccents, sansCoupure } from "./format";
 
 describe("lireNombre", () => {
   it.each([
@@ -79,4 +79,9 @@ it("espacesVisibles élargit les espaces fines d'un résultat entier", () => {
 
 it("sansAccents rapproche les écritures d'un même mot", () => {
   expect(sansAccents("Démembrement : L’Épargne")).toBe("demembrement : l'epargne");
+});
+
+it("un signe ne passe jamais seul à la ligne, et ce que relit un calculateur reste intact", () => {
+  expect(sansCoupure({ constat: "Est-ce 30 % de « tout » ?", ajouts: { choix: "Plus de 5 %" } }))
+    .toEqual({ constat: "Est-ce 30\u00a0% de «\u00a0tout\u00a0»\u00a0?", ajouts: { choix: "Plus de 5 %" } });
 });

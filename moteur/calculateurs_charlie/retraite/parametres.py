@@ -28,6 +28,12 @@ def millesime_publie(connus, annee: int) -> int | None:
     avant = [a for a in connus if a <= annee]
     return max(avant) if avant else None
 
+def dernier_publie(table: dict, annee: int):
+    """La valeur de `annee`, sinon la dernière publiée avant elle ; None quand il n'y en a pas."""
+    retenue = millesime_publie(table, annee)
+    return None if retenue is None else table[retenue]
+
+
 # --- Âge légal et durée requise, par génération -----------------------------------------
 
 SOURCE_GENERATIONS = (
@@ -112,9 +118,9 @@ def annees_sam(depart: date, enfants_avec_majoration: int) -> int:
     return ANNEES_SAM_PARENT[min(enfants_avec_majoration, 2)]
 
 
-# La majoration pour trois enfants (art. L351-12 CSS). Un projet de LFSS pour 2027 (art. 34) la
-# remplacerait par un forfait pour les pensions prenant effet à partir du 1er juillet 2027 : non
-# retenu tant qu'il n'est pas loi.
+# La majoration pour trois enfants (art. L351-12 CSS). Le forfait que l'art. 34 de la LFSS pour 2027
+# devait lui substituer a été censuré par le Conseil constitutionnel : il n'est pas dans la loi
+# n° 2026-1331 du 30 décembre 2026. Les 10 % restent.
 MAJORATION_ENFANTS_PCT = 10.0
 ENFANTS_POUR_MAJORATION = 3
 
@@ -140,6 +146,17 @@ MINIMUM_CONTRIBUTIF: dict[int, BaremeMinimumContributif] = {
             "Circulaire Cnav n° 2025-33 du 23 décembre 2025, point 2.4 (minimum) ; "
             "circulaire Cnav n° 2026-38 du 4 décembre 2026 (plafond tous régimes de "
             "1 468 € par mois au 1er décembre 2026)"
+        ),
+    ),
+    # Service-public F15522 et F21552, à jour au 01/01/2027, lues le 2027-01-02.
+    2027: BaremeMinimumContributif(
+        base_annuel=9_445.78,
+        majore_annuel=11_289.78,
+        trimestres_cotises_pour_majoration=120,
+        plafond_annuel=17_616.00,
+        source=(
+            "service-public.gouv.fr, F15522 et F21552, montants au 1er janvier 2027 (plafond "
+            "tous régimes de 1 468 € par mois)"
         ),
     ),
 }
@@ -261,8 +278,9 @@ COTISATION_MALADIE_COMPLEMENTAIRE_PCT = 1.0  # art. D242-8 CSS, taux médian et 
 # --- CSG, CRDS, CASA sur les pensions ----------------------------------------------------
 
 SOURCE_CSG_PENSIONS = (
-    "Art. L136-8 III du code de la sécurité sociale ; instruction DSS du 11 décembre 2025 "
-    "(seuils 2026, revenu fiscal de référence 2024) ; service-public.gouv.fr, F2971"
+    "Art. L136-8 III du code de la sécurité sociale ; service-public.gouv.fr, F2971, vérifiée le "
+    "1er janvier 2027 (seuils 2027 de la métropole, revenu fiscal de référence 2025) ; instruction "
+    "DSS du 11 décembre 2025 (seuils 2026, encore appliqués outre-mer : ceux de 2027 restent à lire)"
 )
 
 # niveau -> (taux de CSG, part déductible).
@@ -330,6 +348,14 @@ SEUILS_CSG_PENSIONS: dict[int, dict[str, SeuilsCsg]] = {
             _MEDIAN_2026,
         ),
     },
+    # 2027 : la métropole seule (service-public F2971, vérifiée le 01/01/2027 ; recoupée au Bulletin
+    # officiel de la sécurité sociale du 21/12/2026). Contrôle : les seuils publiés à 1,5, 2, 2,5 et
+    # 3 parts se retrouvent à l'euro près. L'outre-mer garde 2026, et l'écran le dit.
+    2027: {
+        "metropole": SeuilsCsg(
+            Palier(13_165, 3_515, 1_758), Palier(17_211, 4_596, 2_298), Palier(26_710, 7_130, 3_565)
+        ),
+    },
 }
 
 # Le domicile du catalogue -> le territoire des seuils. Mayotte n'est pas soumise à la
@@ -354,9 +380,9 @@ class RegleReversion:
 
 _CONDITIONS_RG = (
     "Régime de base : 54 % de la pension du défunt, à partir de 55 ans, sous plafond de "
-    "ressources (25 001,60 € par an pour une personne seule en 2026, 40 002,56 € "
-    "pour un ménage) ; minimum 4 019,13 € et maximum 12 976,20 € par an en 2026 "
-    "(art. L353-1 et D353-1-1 CSS, circulaires Cnav n° 2025-29 et 2025-33).",
+    "ressources (26 020,80 € par an pour une personne seule en 2027, 41 633,28 € "
+    "pour un ménage) ; minimum 4 091,47 € et maximum 13 203,00 € par an en 2027 "
+    "(art. L353-1 et D353-1-1 CSS ; service-public F13104, à jour au 1er janvier 2027).",
 )
 
 REVERSION: dict[str, RegleReversion] = {
@@ -378,7 +404,7 @@ REVERSION["independant"] = RegleReversion(
     complementaire_pct=60.0,
     conditions=_CONDITIONS_RG + (
         "RCI : 60 % de la retraite complémentaire du défunt, à partir de 55 ans, mariage "
-        "d'au moins un an, ressources sous 2 PASS (96 120 € par an en 2026), réduite "
+        "d'au moins un an, ressources sous 2 PASS (97 800 € par an en 2027), réduite "
         "au-delà (règlement du RCI, art. 35 ; circulaire Cnav n° 2026-01, point 9).",
     ),
 )
@@ -388,8 +414,8 @@ REVERSION["profession_liberale"] = RegleReversion(
     complementaire_pct=0.0,
     conditions=(
         "Base CNAVPL : 54 % de la pension du défunt, à partir de 55 ans, sous le même "
-        "plafond de ressources que le régime général (25 001,60 € par an pour une "
-        "personne seule en 2026), écrêtée au-delà (CNAVPL, « Comprendre sa retraite »).",
+        "plafond de ressources que le régime général (26 020,80 € par an pour une "
+        "personne seule en 2027), écrêtée au-delà (CNAVPL, « Comprendre sa retraite »).",
         "Complémentaire de la section : 60 % des points du défunt à la CIPAV, à la CARMF, à "
         "la CARPIMKO et à la CAVEC (50 % pour l'ASV de la CARMF et de la CARPIMKO, et pour "
         "les points de la CAVEC acquis avant 2009), sans condition de ressources, perdue "
@@ -398,9 +424,9 @@ REVERSION["profession_liberale"] = RegleReversion(
     ),
 )
 
-PLAFOND_RESSOURCES_REVERSION_RG = {2026: 25_001.60}
-REVERSION_RG_MINIMUM_ANNUEL = {2026: 4_019.13}
-REVERSION_RG_MAXIMUM_ANNUEL = {2026: 12_976.20}
+PLAFOND_RESSOURCES_REVERSION_RG = {2026: 25_001.60, 2027: 26_020.80}
+REVERSION_RG_MINIMUM_ANNUEL = {2026: 4_019.13, 2027: 4_091.47}
+REVERSION_RG_MAXIMUM_ANNUEL = {2026: 12_976.20, 2027: 13_203.00}
 
 # --- Besoin d'épargne -----------------------------------------------------------------------
 
@@ -819,12 +845,12 @@ SECTIONS_LIBERALES = ("cipav", "carmf", "carpimko", "cavec")
 
 # Un trimestre se valide par 150 heures de SMIC de salaire (200 heures avant 2014), quatre
 # au plus par année civile (art. R351-9 CSS, décret n° 2014-349 du 19 mars 2014). Le SMIC
-# horaire au 1er janvier n'est chargé que pour 2025 et 2026 (`fiscalite.cotisations_ssi`) :
-# avant, le seuil est celui de 2026 ramené à l'année par le plafond de la sécurité sociale
+# horaire au 1er janvier est chargé depuis 2025 (`fiscalite.cotisations_ssi`) :
+# avant, le seuil est celui de l'année du barème ramené à l'année par le plafond de la sécurité sociale
 # (une approximation dite dans les hypothèses ; elle ne joue que sur une année entamée).
 HEURES_SMIC_PAR_TRIMESTRE = {2014: 150}
 HEURES_SMIC_PAR_TRIMESTRE_AVANT_2014 = 200
-SMIC_HORAIRE_1ER_JANVIER = {2025: 11.88, 2026: 12.02}
+SMIC_HORAIRE_1ER_JANVIER = {2025: 11.88, 2026: 12.02, 2027: 12.51}
 SOURCE_VALIDATION_TRIMESTRES = (
     "art. R351-9 du code de la sécurité sociale : un trimestre par 150 heures de SMIC de "
     "revenu (200 heures avant 2014), quatre au plus par année civile"

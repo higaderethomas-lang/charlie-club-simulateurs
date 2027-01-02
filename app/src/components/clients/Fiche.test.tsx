@@ -9,7 +9,7 @@ const pousser = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: pousser }), usePathname: () => "/clients/a" }));
 vi.mock("@/lib/api", async (origine) => ({
   ...(await origine<typeof api>()),
-  client: vi.fn(), champsClient: vi.fn(), enregistrerClient: vi.fn(), supprimerClient: vi.fn(), deposerDocument: vi.fn(), reglages: vi.fn(),
+  client: vi.fn(), champsClient: vi.fn(), enregistrerClient: vi.fn(), supprimerClient: vi.fn(), deposerDocument: vi.fn(), choixDuDetail: vi.fn(), lireLeDetail: vi.fn(), reglages: vi.fn(),
 }));
 
 const CHAMPS = [
@@ -18,6 +18,17 @@ const CHAMPS = [
   champClient({ cle: "revenu_pensions", libelle: "Pensions" }),
   champClient({ cle: "dettes", libelle: "Dettes", alimente: false, groupe: "Patrimoine" }),
 ];
+const DETAIL: api.ChoixDuDetail = {
+  objectifs: { impots: "Payer moins d'impôt", transmettre: "Transmettre" },
+  genres: [{
+    cle: "credit", nom: "Crédit", pluriel: "Crédits", ajouter: "Ajouter un crédit", titre: "objet", essentiel: "capital",
+    champs: [
+      champClient({ cle: "objet", libelle: "Objet", genre: "choix", choix: [{ valeur: "Autre", libelle: "Autre" }], groupe: "" }),
+      champClient({ cle: "capital", libelle: "Capital restant dû", groupe: "" }),
+      champClient({ cle: "fin", libelle: "Dernière échéance", genre: "date", groupe: "" }),
+    ],
+  }],
+};
 const REGLAGES: api.Reglages = { fournisseur: "mistral", cle_posee: true, cles_posees: { mistral: true, anthropic: false }, cabinet: "" };
 const proposee = (valeur: number, source = "avis.pdf, page 1"): api.ValeurFiche => ({ valeur, statut: "proposee", source });
 const saisie = (valeur: number): api.ValeurFiche => ({ valeur, statut: "saisie" });
@@ -60,10 +71,71 @@ beforeEach(() => {
     if (f.revision !== serveur.revision) throw perimee();
     return (serveur = { ...(f as api.FicheV1), revision: serveur.revision! + 1 });
   });
+  vi.mocked(api.choixDuDetail).mockResolvedValue(DETAIL);
   vi.mocked(api.supprimerClient).mockResolvedValue();
   sessionStorage.clear();
 });
 afterEach(cleanup);
+
+describe("objectifs et patrimoine en détail", () => {
+  it("les objectifs se choisissent, se classent et se retirent", async () => {
+    await ouvrir();
+    await userEvent.click(await screen.findByRole("button", { name: "Payer moins d'impôt" }));
+    await waitFor(() => expect(serveur.objectifs).toEqual(["impots"]));
+    await cliquer("Transmettre");
+    await waitFor(() => expect(serveur.objectifs).toEqual(["impots", "transmettre"]));
+    await cliquer("Monter : Transmettre");
+    await waitFor(() => expect(serveur.objectifs).toEqual(["transmettre", "impots"]));
+    await cliquer("Retirer : Transmettre");
+    await waitFor(() => expect(serveur.objectifs).toEqual(["impots"]));
+  });
+
+  it("un crédit s'ajoute, se corrige et se supprime, sans toucher au reste", async () => {
+    await ouvrir({ dettes: saisie(50) });
+    await userEvent.click(await screen.findByRole("button", { name: "Ajouter un crédit" }));
+    await cliquer("Enregistrer");
+    expect(screen.getByText("Cette réponse est nécessaire.")).toBeTruthy();
+    expect(enregistrements()).toBe(0);
+    await userEvent.type(champ("Capital restant dû"), "120 000");
+    await cliquer("Enregistrer");
+    await waitFor(() => expect(serveur.elements).toEqual([{ genre: "credit", valeurs: { capital: 120000 } }]));
+    serveur = { ...serveur, elements: [{ ...serveur.elements![0], id: "1" }] };
+    cleanup();
+    render(<EcranClient id="abc" />);
+    await userEvent.click(await screen.findByRole("button", { name: /120\s000/ }));
+    await userEvent.clear(champ("Capital restant dû"));
+    await userEvent.type(champ("Capital restant dû"), "90000{Enter}");
+    await waitFor(() => expect(serveur.elements).toEqual([{ id: "1", genre: "credit", valeurs: { capital: 90000 } }]));
+    await userEvent.click(await screen.findByRole("button", { name: /90\s000/ }));
+    await cliquer("Supprimer");
+    await waitFor(() => expect(serveur.elements).toEqual([]));
+    expect(serveur.champs.dettes).toEqual(saisie(50));
+  });
+
+  it("un relevé lu n'entre dans la fiche qu'après accord", async () => {
+    vi.mocked(api.lireLeDetail).mockResolvedValue({ avertissements: [], elements: [
+      { element: { id: "x", genre: "credit", valeurs: { capital: 5000 } }, page: 2, retires: ["Dernière échéance"] },
+      { element: { id: "y", genre: "credit", valeurs: { capital: 7000 } }, page: null, retires: [] },
+    ] });
+    await ouvrir();
+    await userEvent.upload(await screen.findByLabelText("Relevé à lire"), new File(["t"], "pret.pdf"));
+    await screen.findByText(/retiré : dernière échéance/);
+    expect(serveur.elements).toBeUndefined();
+    await userEvent.click(screen.getAllByRole("button", { name: "Ajouter à la fiche" })[0]);
+    await waitFor(() => expect(serveur.elements).toHaveLength(1));
+    await cliquer("Ignorer");
+    expect(serveur.elements).toHaveLength(1);
+  });
+
+  it("les notes collées se lisent comme un document", async () => {
+    vi.mocked(api.deposerDocument).mockImplementation(lecture({ revenu_salaires: proposee(120000) }));
+    await ouvrir();
+    await userEvent.type(screen.getByLabelText(/Vos notes, telles quelles/), "Salaire de 120 000 euros par an");
+    await cliquer("Lire ces notes");
+    await screen.findByText("1 valeur trouvée");
+    expect((vi.mocked(api.deposerDocument).mock.lastCall![1] as File).name).toBe("notes-de-rendez-vous.txt");
+  });
+});
 
 describe("validation", () => {
   it("une valeur proposée se valide, se corrige ou se rejette", async () => {

@@ -51,9 +51,9 @@ def test_une_case_qui_ne_s_applique_pas_se_dit_et_ne_compte_pas():
 
 
 def test_un_millesime_non_ecrit_ne_s_extrapole_pas():
-    assert quotient_familial(Composition(situation="couple"), 2026) is None
-    assert 2026 not in millesimes_diagnostic()
-    presentation, motif = calculer_depuis_parametres({"situation": "couple", "annee_revenus": 2026})
+    assert quotient_familial(Composition(situation="couple"), 2027) is None
+    assert 2027 not in millesimes_diagnostic()
+    presentation, motif = calculer_depuis_parametres({"situation": "couple", "annee_revenus": 2027})
     assert presentation is None and "ne s'extrapole pas" in motif
 
 

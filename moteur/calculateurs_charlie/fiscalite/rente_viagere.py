@@ -67,10 +67,20 @@ PALIERS_RVTO: tuple[tuple[str, float], ...] = (
 # Art. 158, 5-a : abattement de 10 % sur les pensions. Le PLAFOND est par FOYER, le PLANCHER par
 # pensionné. Millésime de REVENUS -> (plafond, plancher). Revenus 2025 : montants de la version en
 # vigueur au 01/07/2026, après l'indexation de +0,9 % de l'art. 4 de la loi de finances pour 2026.
+# REVENUS 2026 : l'abattement des PENSIONS DE RETRAITE ne dépasse plus 1 000 EUR par foyer, à
+# l'intérieur du plafond de toutes les pensions, 4 537 EUR (loi de finances pour 2027, n° 2026-1330
+# du 30/12/2026, art. 7 ; service-public F415, vérifiée le 01/01/2027 ; lus le 2027-01-02). Une
+# rente de PER issue de versements déduits suit ici le plafond des retraites : c'est le choix le
+# plus prudent, et l'écran le dit.
 # Les autres millésimes ne sont pas chargés.
 _ABATTEMENT_PENSION: dict[int, tuple[float, float]] = {
     2025: (4_439.0, 454.0),
+    2026: (1_000.0, 464.0),
 }
+# Le plafond de TOUTES les pensions du foyer (retraite, invalidité, pensions alimentaires), quand
+# il diffère de celui des retraites. Il reste aussi celui des retraites du foyer qui en touchait
+# une en 2025 et dont l'impôt sur les revenus 2025 est inférieur à 61 EUR (même art. 7).
+_PLAFOND_TOUTES_PENSIONS: dict[int, float] = {2026: 4_537.0}
 _TAUX_ABATTEMENT_PENSION_PCT = 10.0
 
 
@@ -112,10 +122,18 @@ def fraction_imposable_rvto(age_entree: int | None) -> float | None:
 
 def abattement_pension(annee_revenus: int | None) -> tuple[float, float] | None:
     """(plafond par foyer, plancher par pensionné) de l'abattement de 10 % des pensions
-    au millésime des revenus, ou None : un millésime absent ne s'extrapole pas."""
+    DE RETRAITE au millésime des revenus, ou None : un millésime absent ne s'extrapole pas."""
     if annee_revenus is None:
         return None
     return _ABATTEMENT_PENSION.get(annee_revenus)
+
+
+def plafond_toutes_pensions(annee_revenus: int | None) -> float | None:
+    """Le plafond par foyer de l'abattement de 10 %, toutes pensions comprises, ou None."""
+    bornes = abattement_pension(annee_revenus)
+    if bornes is None:
+        return None
+    return _PLAFOND_TOUTES_PENSIONS.get(annee_revenus, bornes[0])
 
 
 def millesimes_abattement_pension() -> tuple[int, ...]:

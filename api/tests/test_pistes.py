@@ -25,7 +25,8 @@ def par_cle(f: FicheV1) -> dict:
 
 
 def exemple(cle: str) -> FicheV1:
-    return exemples.lister()[cle]
+    # Sans le détail du patrimoine : ces cas ont été vérifiés à la main sur les totaux seuls.
+    return exemples.lister()[cle].model_copy(update={"elements": [], "objectifs": []})
 
 
 # --- Pistes
@@ -66,11 +67,12 @@ def test_les_loyers_paient_l_impot_et_les_prelevements():
     assert par_cle(exemple("warren-buffett"))["foncier"].enjeu == pytest.approx(3398.4, abs=1)
 
 
-def test_les_echeances_viennent_d_abord_et_a_la_bonne_date():
+def test_les_mieux_notees_viennent_d_abord_et_les_dates_sont_bonnes():
     vues = pistes(exemple("charlie-munger"), jour=JOUR)
-    assert [(p.cle, p.echeance) for p in vues[:2]] == [
-        ("avant_70_conjoint", date(2027, 2, 9)), ("usufruit_71_conjoint", date(2028, 2, 9))]
-    assert all(p.echeance is None for p in vues[2:])
+    assert [p.note.total for p in vues] == sorted((p.note.total for p in vues), reverse=True)
+    dates = {p.cle: p.echeance for p in vues}
+    assert vues[0].cle == "avant_70_conjoint" and dates["avant_70_conjoint"] == date(2027, 2, 9)
+    assert dates["usufruit_71_conjoint"] == date(2028, 2, 9)
 
 
 def test_l_option_pour_le_bareme_ne_se_montre_que_si_elle_gagne():

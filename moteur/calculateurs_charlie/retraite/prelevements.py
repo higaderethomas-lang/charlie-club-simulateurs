@@ -54,11 +54,16 @@ def taux_sur_pension(
     annee: int,
     territoire: str | None = None,
 ) -> TauxPension | None:
-    """Le niveau de CSG d'une pension versée en `annee`, ou None (année non chargée)."""
-    seuils = P.SEUILS_CSG_PENSIONS.get(annee)
-    if seuils is None:
+    """Le niveau de CSG d'une pension versée en `annee`, ou None (aucun seuil avant elle).
+
+    Les seuils sont ceux de l'année ou, à défaut, les derniers publiés avant elle POUR LE
+    TERRITOIRE : ceux de l'outre-mer paraissent à part. `annee` du résultat dit lesquels."""
+    connus = {t for s in P.SEUILS_CSG_PENSIONS.values() for t in s}
+    terr = territoire if territoire in connus else "metropole"
+    annee = P.millesime_publie([a for a, s in P.SEUILS_CSG_PENSIONS.items() if terr in s], annee)
+    if annee is None:
         return None
-    terr = territoire if territoire in seuils else "metropole"
+    seuils = P.SEUILS_CSG_PENSIONS[annee]
     if rfr is None or nombre_parts is None or nombre_parts <= 0:
         niveau, connu = "normal", False
     else:

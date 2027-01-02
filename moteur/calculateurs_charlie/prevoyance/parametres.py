@@ -24,11 +24,11 @@ from datetime import date
 
 from calculateurs_charlie.retraite.bareme_sam import PASS_ANNUEL
 
-RELU_LE = "2026-10-08"
+RELU_LE = "2027-01-02"
 # LES MILLÉSIMES CHARGÉS : une année entre ici quand TOUTES ses tables annuelles la portent. Une
 # année non chargée garde le barème de la dernière chargée, et le diagnostic le dit
 # (`a_charger`).
-ANNEES_CHARGEES = (2026,)
+ANNEES_CHARGEES = (2026, 2027)
 
 
 # CE QUI CHANGE EN COURS D'ANNÉE ET N'EST PAS ENCORE PUBLIÉ. Chaque échéance porte sa date d'effet
@@ -57,12 +57,17 @@ def echeances_a_charger() -> tuple[tuple[date, str, object, bool], ...]:
             False,
         ),
         (
+            date(2027, 1, 1),
+            "le montant 2027 de l'allocation veuvage",
+            lambda: _charge_apres(VEUVAGE, date(2027, 1, 1)),
+            True,
+        ),
+        (
             date(2027, 4, 1),
-            "la revalorisation du 1er avril 2027 (pensions d'invalidité, capital décès, "
-            "allocation veuvage)",
+            "la revalorisation du 1er avril 2027 (pensions d'invalidité, capital décès)",
             lambda: all(
                 _charge_apres(t, date(2027, 4, 1))
-                for t in (INVALIDITE_REGIME_GENERAL, CAPITAL_DECES_REGIME_GENERAL, VEUVAGE)
+                for t in (INVALIDITE_REGIME_GENERAL, CAPITAL_DECES_REGIME_GENERAL)
             ),
             True,
         ),
@@ -99,7 +104,7 @@ def en_vigueur_objet(table, jour: date):
 # --- Repères communs ---------------------------------------------------------------------
 
 # Le plafond annuel de la sécurité sociale, celui du moteur retraite (48 060 EUR en 2026,
-# arrêté du 22 décembre 2025) ; recoupé par les maxima d'invalidité de 2026 (1 201,50 EUR
+# arrêté du 22 décembre 2025 ; 48 900 EUR en 2027, arrêté du 18 novembre 2026) ; recoupé par les maxima d'invalidité de 2026 (1 201,50 EUR
 # par mois = 30 % du plafond mensuel de 4 005 EUR).
 def pass_annuel(annee: int) -> float | None:
     v = PASS_ANNUEL.get(annee)
@@ -114,10 +119,12 @@ SMIC_MENSUEL: tuple[tuple[date, float], ...] = (
     (date(2026, 1, 1), 1_823.03),
     (date(2026, 6, 1), 1_867.02),
     (date(2026, 12, 1), 1_897.35),
+    # Aucun décret ne le change au 1er janvier 2027 : le montant de décembre reste (lu le 2027-01-02).
+    (date(2027, 1, 1), 1_897.35),
 )
 SOURCE_SMIC = (
     "Décret n° 2025-1228 du 17 décembre 2025 ; arrêté du 22 mai 2026 (Smic au 1er juin 2026) ; "
-    "décret n° 2026-1082 du 25 novembre 2026 (Smic au 1er décembre 2026)"
+    "décret n° 2026-1082 du 25 novembre 2026 (Smic au 1er décembre 2026, inchangé au 1er janvier 2027)"
 )
 
 # Un mois d'arrêt compte 365/12 jours d'indemnités : un mois moyen, qui rend douze mois
@@ -129,9 +136,25 @@ HORIZON_ARRET_JOURS = 1095
 
 # CSG et CRDS sur les indemnités journalières (6,2 % et 0,5 %) : ameli.fr, « Arrêt
 # maladie : indemnités journalières » ; art. L136-8 et L136-1-2 du code de la sécurité
-# sociale.
-PRELEVEMENTS_IJ_PCT = 6.7
-SOURCE_PRELEVEMENTS_IJ = "CSG de 6,2 % et CRDS de 0,5 % sur les indemnités journalières (art. L136-8 CSS ; ameli.fr)"
+# sociale. DEPUIS LE 1ER JANVIER 2027, la CSG des indemnités de maladie et d'accident du travail
+# est de 9,2 % (loi de finances pour 2027, n° 2026-1330 du 30/12/2026, art. 2, II et IV, B : revenus
+# versés à compter du 01/01/2027 ; service-public F2971, vérifiée le 01/01/2027). Les indemnités de
+# maternité, que cet outil ne calcule pas, restent à 6,2 %.
+PRELEVEMENTS_IJ: tuple[tuple[date, float], ...] = (
+    (date(2018, 1, 1), 6.7),
+    (date(2027, 1, 1), 9.7),
+)
+SOURCE_PRELEVEMENTS_IJ = (
+    "CSG de 9,2 % depuis le 1er janvier 2027 (6,2 % avant) et CRDS de 0,5 % sur les indemnités "
+    "journalières de maladie et d'accident du travail (art. L136-8 CSS ; loi n° 2026-1330 du "
+    "30 décembre 2026, art. 2)"
+)
+
+
+def prelevements_ij_pct(jour: date) -> float:
+    """CSG et CRDS d'une indemnité journalière versée à `jour`, en %."""
+    return en_vigueur(PRELEVEMENTS_IJ, jour) or 0.0
+
 
 # --- Salarié du régime général : arrêt maladie --------------------------------------------
 
@@ -349,7 +372,7 @@ SOURCE_UC = "Échelle d'équivalence de l'Insee (unités de consommation, OCDE m
 # plafonné (0,834 % du plafond annuel, 400,82 EUR en 2026 ; 0,226 % pour les arrêts qui
 # surviennent à partir du 1er novembre 2026) ; l'indemnité « ne peut être supérieure à
 # votre salaire journalier net », compté forfaitairement à 79 % du brut (« un taux
-# forfaitaire de 21 % est déduit ») ; CSG et CRDS de 6,7 %.
+# forfaitaire de 21 % est déduit ») ; CSG et CRDS de 6,7 % jusqu'en 2026, 9,7 % depuis (`PRELEVEMENTS_IJ`).
 @dataclass(frozen=True)
 class IjAccidentTravail:
     taux_1_pct: float

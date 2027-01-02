@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { type Frise, type GenreDeVie, type Graphique, frise as lireFrise } from "@/lib/api";
+import { type Frise, type GenreDeVie, type Graphique, type HypothesesFrise, frise as lireFrise } from "@/lib/api";
 import { espacesVisibles } from "@/lib/format";
 import { motifDe } from "@/lib/texte";
 
 /** Le temps d'un geste sur un curseur, avant de recalculer. */
 const PAUSE_MS = 120;
 
+/** Le plan se choisit à part : ce n'est pas un réglage de la situation. */
+const PLAN = ["plan", "retenues_seules"];
+
 /** La frise du client et ses curseurs. La première réponse reste la référence à laquelle on compare. */
-export function useFrise(id: string) {
-  const [hypotheses, setHypotheses] = useState<Record<string, number>>({});
+export function useFrise(id: string, planDeDepart: number | null = null) {
+  const [hypotheses, setHypotheses] = useState<HypothesesFrise>(planDeDepart ? { plan: planDeDepart } : {});
   const [reference, setReference] = useState<Frise | null>(null);
   const [frise, setFrise] = useState<Frise | null>(null);
   const [refus, setRefus] = useState<string | null>(null);
@@ -37,9 +40,12 @@ export function useFrise(id: string) {
   return {
     frise, reference, refus, erreur, hypotheses,
     motif: erreur ? motifDe(erreur) : null,
-    bouge: Object.keys(hypotheses).length > 0,
+    bouge: Object.keys(hypotheses).some((cle) => !PLAN.includes(cle)),
+    plan: Number(hypotheses.plan ?? 0),
     regler: (cle: string, valeur: number) => setHypotheses((h) => ({ ...h, [cle]: valeur })),
-    remettre: () => setHypotheses({}),
+    /** Zéro : sans plan. */
+    choisirPlan: (plan: number) => setHypotheses(({ plan: _, ...h }) => (plan ? { ...h, plan } : h)),
+    remettre: () => setHypotheses((h) => Object.fromEntries(Object.entries(h).filter(([cle]) => PLAN.includes(cle)))),
     recharger: () => setEssai((n) => n + 1),
   };
 }
@@ -67,6 +73,7 @@ export function courbe(frise: Frise, reference: Frise | null, bouge: boolean): G
     series: [
       { libelle: "Patrimoine net", valeurs: frise.net },
       { libelle: "Dont épargne", valeurs: frise.epargne },
+      ...(frise.plan ? [{ libelle: "Patrimoine de la famille avec le plan", valeurs: frise.plan.famille }] : []),
       ...(bouge && reference ? [{ libelle: "Patrimoine net au départ", valeurs: reference.net }] : []),
     ],
   };

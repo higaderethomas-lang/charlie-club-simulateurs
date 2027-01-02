@@ -12,7 +12,7 @@ import { Btn } from "@/components/ui/Btn";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { type ChampClient, type FicheV1, type Frise, type Piste, type Resultat, champsClient, frise as lireFrise, reglages } from "@/lib/api";
-import { type Etude, patrimoine, tenter, useDonneesClient } from "@/lib/etudes";
+import { type Etude, patrimoine, pistesAMontrer, tenter, useDonneesClient } from "@/lib/etudes";
 import { afficherValeur, confirmee } from "@/lib/fiche";
 import { ecrireMontant, espacesVisibles } from "@/lib/format";
 import { courbe, reperesDeLaFrise } from "@/lib/frise";
@@ -43,12 +43,14 @@ export function EcranDossier({ id }: { id: string }) {
   const cabinet = annexes.donnees?.[2].cabinet;
   const pret = fiche !== null && toutes !== null && champs !== null;
   // Deux pistes peuvent venir du même calcul : il ne s'imprime qu'une fois.
+  const points = pistesAMontrer(pistes ?? [], 10);
+  const auMenu = new Set(pistesAMontrer(pistes ?? []).map((p) => p.cle));
   const calculs = (toutes ?? []).filter((e, i, liste) => liste.findIndex((x) => memeCalcul(x, e)) === i);
   const lignes = [
     { id: "situation", titre: "Votre situation", groupe: "Le foyer", parDefaut: true, detail: "Les informations confirmées de la fiche" },
     ...(laFrise && !("refus" in laFrise) ? [{ id: "frise", titre: "Votre frise de vie", groupe: "Le foyer", parDefaut: true, detail: "Avec les hypothèses proposées" }] : []),
-    ...(pistes && pistes.length > 0 ? [{ id: "pistes", titre: "Les points à étudier", groupe: "Le foyer", parDefaut: true, detail: compte(pistes.length, "point") }] : []),
-    ...calculs.map((e) => ({ id: e.id, titre: titreDuCalcul(e, calculs), groupe: "Les calculs", parDefaut: e.piste !== null, detail: undefined as string | undefined })),
+    ...(points.length > 0 ? [{ id: "pistes", titre: "Les points à étudier", groupe: "Le foyer", parDefaut: true, detail: compte(points.length, "point") }] : []),
+    ...calculs.map((e) => ({ id: e.id, titre: titreDuCalcul(e, calculs), groupe: "Les calculs", parDefaut: e.piste !== null && auMenu.has(e.piste.cle), detail: undefined as string | undefined })),
   ];
   const garde = (l: { id: string; parDefaut: boolean }) => choix[l.id] ?? l.parDefaut;
   const gardes = lignes.filter(garde);
@@ -67,7 +69,7 @@ export function EcranDossier({ id }: { id: string }) {
     setSections([
       ...(garder.has("situation") ? [{ id: "situation", titre: "Votre situation", contenu: <Situation fiche={fiche} champs={champs} /> }] : []),
       ...(garder.has("frise") && laFrise && !("refus" in laFrise) ? [{ id: "frise", titre: "Votre frise de vie", contenu: <FriseImprimee frise={laFrise} /> }] : []),
-      ...(garder.has("pistes") && pistes ? [{ id: "pistes", titre: "Les points à étudier", contenu: <PistesImprimees pistes={pistes} /> }] : []),
+      ...(garder.has("pistes") && points.length > 0 ? [{ id: "pistes", titre: "Les points à étudier", contenu: <PistesImprimees pistes={points} /> }] : []),
       ...faits.map(({ etude, resultat }) => ({ id: etude.id, titre: titreDuCalcul(etude, calculs), contenu: <Calcul etude={etude} resultat={resultat} detail={detail} /> })),
     ]);
     await impression.imprimer();

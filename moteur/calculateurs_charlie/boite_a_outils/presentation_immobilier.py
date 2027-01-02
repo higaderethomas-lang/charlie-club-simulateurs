@@ -245,8 +245,10 @@ def presenter_investissement_locatif(r: ResultatInvestissementLocatif) -> Presen
         )
     if LMNP_REEL in regimes:
         hypotheses.append(
-            "Meublé non professionnel : l'amortissement ne crée pas de déficit et se reporte "
-            "(art. 39 C) ; le déficit s'impute sur les revenus de location meublée des dix "
+            "Meublé non professionnel : l'amortissement ne crée pas de déficit (art. 39 C). "
+            "Depuis 2027, celui du logement est limité à 2,5 % de sa valeur et à 10 000 € par an pour tout "
+            "le foyer, et ce qui n'est pas déduit est perdu (sauf résidence étudiante, senior ou "
+            "médicalisée) ; le déficit s'impute sur les revenus de location meublée des dix "
             "années suivantes ; les amortissements de l'immeuble déduits minorent le prix "
             "d'acquisition à la revente (cessions depuis le 15/02/2025, hors résidences "
             "services exclues par la loi)."

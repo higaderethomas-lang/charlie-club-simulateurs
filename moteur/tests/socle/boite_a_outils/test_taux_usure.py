@@ -30,6 +30,11 @@ def test_chaque_seuil_publie_vaut_le_taux_moyen_majore_d_un_tiers():
             assert seuil == pytest.approx(round(moyen * 4 / 3, 2), abs=0.006), (avis.reference, categorie)
 
 
+def test_l_avis_du_premier_trimestre_2027():
+    t1 = seuil_usure(IMMO_FIXE_20_PLUS, date(2027, 1, 2))
+    assert (t1.seuil_pct, t1.trimestre, t1.annee) == (5.53, 1, 2027)
+
+
 def test_les_avis_du_quatrieme_et_du_troisieme_trimestre_2026():
     t4 = seuil_usure(IMMO_FIXE_20_PLUS, OCTOBRE)
     assert (t4.seuil_pct, t4.trimestre, t4.annee) == (5.40, 4, 2026)
@@ -48,9 +53,9 @@ def test_la_categorie_se_lit_sur_la_duree():
 
 
 def test_un_trimestre_non_charge_ne_conclut_pas_et_cite_le_dernier_seuil():
-    c = controler_taeg(6.0, IMMO_FIXE_20_PLUS, date(2027, 2, 1))
+    c = controler_taeg(6.0, IMMO_FIXE_20_PLUS, date(2027, 4, 1))
     assert c.depasse is None and c.seuil is None
-    assert "non chargé" in c.message and "5,4 %" in c.message and "4e trimestre 2026" in c.message
+    assert "non chargé" in c.message and "5,53 %" in c.message and "1er trimestre 2027" in c.message
 
 
 def test_le_credit_signale_un_taeg_au_dessus_du_seuil_sans_bloquer():

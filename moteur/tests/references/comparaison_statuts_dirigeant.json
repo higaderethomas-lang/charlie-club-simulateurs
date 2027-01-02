@@ -49,7 +49,7 @@
     ],
     "lecture": [
       "Sur 160 000 € de résultat avant rémunération, le gérant majoritaire de SARL ou d'EURL laisse le plus au dirigeant : 90 383 € de revenu disponible, avec une rémunération qui coûte 131 200 € à l'entreprise et 19 480 € de dividende.",
-      "Par rapport à la situation actuelle (85 703 €), c'est 4 680 € de plus par an ; la pension projetée passe de 2 995 € à 3 093 € nets par mois, soit 98 €.",
+      "Par rapport à la situation actuelle (85 703 €), c'est 4 680 € de plus par an ; la pension projetée passe de 2 962 € à 3 058 € nets par mois, soit 96 €.",
       "Sans les contraintes saisies, le gérant majoritaire de SARL ou d'EURL laisserait 92 701 € : elles coûtent 2 318 € par an.",
       "Viennent ensuite l'entreprise individuelle à l'IS, 9 € de moins ; le président de SAS ou de SASU, 13 057 € de moins."
     ],
@@ -257,10 +257,10 @@
         {
           "indicateur": "Pension de retraite projetée, nette",
           "valeurs": [
-            "2 995 € par mois",
-            "3 068 € par mois",
-            "3 093 € par mois",
-            "3 239 € par mois"
+            "2 962 € par mois",
+            "3 033 € par mois",
+            "3 058 € par mois",
+            "3 194 € par mois"
           ],
           "ecart": "",
           "meilleur": 3
@@ -269,9 +269,9 @@
           "indicateur": "Écart de pension avec la situation actuelle",
           "valeurs": [
             "Référence",
-            "72 € par mois",
-            "98 € par mois",
-            "244 € par mois"
+            "71 € par mois",
+            "96 € par mois",
+            "233 € par mois"
           ],
           "ecart": "",
           "meilleur": null
@@ -334,9 +334,9 @@
         {
           "indicateur": "Capital décès",
           "valeurs": [
-            "14 418 €",
-            "14 418 €",
-            "14 418 €",
+            "14 670 €",
+            "14 670 €",
+            "14 670 €",
             "4 009 €"
           ],
           "ecart": "",

@@ -46,7 +46,10 @@ formulaire.
 
 CE QUI N'EST PAS CALCULÉ ET SE DIT : report 150-0 B ter (apport-cession, durci par la loi de
 finances pour 2026 : 70 % à réinvestir en trois ans, conservation cinq ans, pour les cessions de
-titres apportés à compter du 21/02/2026), sursis 150-0 B (échange de titres), régime des
+titres apportés à compter du 21/02/2026 ; pour les apports faits à compter du 01/01/2027, une
+donation des titres met fin au report à hauteur du prix non réinvesti, quand la société a vendu les
+titres apportés plus de trois ans et moins de huit ans après l'apport, l'impôt pouvant se payer sur
+dix ans : loi n° 2026-1330 du 30/12/2026, art. 10), sursis 150-0 B (échange de titres), régime des
 plus-values professionnelles d'un associé exerçant dans une société à l'IR (151 nonies, 151
 septies, 238 quindecies), lissage de la CEHR, plus-values de parts de sociétés à prépondérance
 immobilière à l'IR, qui relèvent du régime immobilier et de son taux de 17,2 %.

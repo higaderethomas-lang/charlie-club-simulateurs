@@ -103,9 +103,14 @@ def test_une_fiche_vide_ne_preremplit_rien():
     assert preremplissage(fiche(), jour=JOUR) == {}
 
 
+SUJETS = {"plafond_per": 9000, "plafond_per_conjoint": 4000, "frais_reels": 5000, "revenu_exceptionnel": 20000,
+          "avantages_fiscaux": 3000, "epargne_mensuelle": 400, "pension_estimee": 1800, "pension_estimee_conjoint": 1200,
+          "enfants_autre_union": 1, "petits_enfants": 2, "testament": True, "donation_entre_epoux": False, "mandat_protection": False}
+
+
 @pytest.mark.parametrize("cle", CHAMPS_V1)
 def test_une_valeur_proposee_ne_preremplit_pas(cle):
-    valeur = {**RETRAITES, **COUPLE, "enfant_3_date_naissance": "2018-01-01",
+    valeur = {**RETRAITES, **COUPLE, **SUJETS, "enfant_3_date_naissance": "2018-01-01",
               "enfant_4_date_naissance": "2019-01-01", "enfant_5_date_naissance": "2020-01-01",
               "enfant_6_date_naissance": "2021-01-01"}[cle]
     proposee = fiche({cle: valeur}, statut="proposee")

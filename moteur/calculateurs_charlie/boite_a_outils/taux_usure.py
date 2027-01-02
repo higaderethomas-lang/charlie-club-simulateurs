@@ -19,8 +19,8 @@ connu, à titre de repère, sans conclure.
 À SURVEILLER : l'arrêté du 7 août 2026 (NOR ECOT2621047A, JORF n° 0216 du 16 septembre
 2026) modifie l'arrêté du 24 août 2006 à compter du 20 novembre 2026 (crédit à la consommation
 porté de 75 000 à 100 000 EUR, location avec option d'achat). Les catégories du crédit immobilier
-ne changent pas ; celles du crédit à la consommation sont à relire sur le premier avis publié
-après cette date.
+ne changent pas ; celles du crédit à la consommation gardent leurs trois tranches dans l'avis
+applicable au 1er janvier 2027, qui ajoute la location avec option d'achat (non contrôlée ici).
 """
 
 from __future__ import annotations
@@ -67,7 +67,7 @@ class AvisUsure:
     taux: dict[str, tuple[float, float]]
 
 
-# LES AVIS, relus sur Légifrance le 2026-10-08 (chaque chiffre au texte de l'avis ; chaque
+# LES AVIS, relus sur Légifrance le 2026-10-08, et au JO pour celui de janvier 2027 (chaque chiffre au texte de l'avis ; chaque
 # seuil vérifié égal au taux moyen majoré d'un tiers, arrondi à deux décimales).
 AVIS: tuple[AvisUsure, ...] = (
     AvisUsure(
@@ -144,6 +144,25 @@ AVIS: tuple[AvisUsure, ...] = (
             CONSO_JUSQU_3000: (17.70, 23.60),
             CONSO_3000_6000: (11.82, 15.76),
             CONSO_PLUS_6000: (6.42, 8.56),
+        },
+    ),
+    AvisUsure(
+        annee=2027,
+        trimestre=1,
+        en_vigueur_du=date(2027, 1, 1),
+        reference=(
+            "Avis publié le 27 décembre 2026, NOR ECOT2634214V, JORF n° 0302 du 27 décembre 2026, "
+            "texte n° 85 (JORFTEXT000055348761)"
+        ),
+        taux={
+            IMMO_FIXE_MOINS_10: (3.10, 4.13),
+            IMMO_FIXE_10_20: (3.55, 4.73),
+            IMMO_FIXE_20_PLUS: (4.15, 5.53),
+            IMMO_VARIABLE: (4.32, 5.76),
+            IMMO_RELAIS: (4.98, 6.64),
+            CONSO_JUSQU_3000: (17.88, 23.84),
+            CONSO_3000_6000: (11.80, 15.73),
+            CONSO_PLUS_6000: (6.47, 8.63),
         },
     ),
 )

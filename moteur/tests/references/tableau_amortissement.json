@@ -48,7 +48,7 @@
       "Pour 250 000 € sur 21 ans à 3,4 %, la mensualité est de 62,50 €, dont 62,50 € d'assurance.",
       "Le prêt coûte 119 936 € : 106 811 € d'intérêts, 9 425 € d'assurance et 3 700 € de frais. Le client rembourse 369 936 € au total.",
       "Le TAEG ressort à 3,92 % : c'est le seul taux qui compare deux offres, parce qu'il intègre l'assurance et les frais.",
-      "Le TAEG de 3,92 % reste sous le seuil de l'usure d'un prêt immobilier à taux fixe de 20 ans et plus (5,4 % au 4e trimestre 2026).",
+      "Le TAEG de 3,92 % reste sous le seuil de l'usure d'un prêt immobilier à taux fixe de 20 ans et plus (5,53 % au 1er trimestre 2027).",
       "L'assurance est calculée sur le capital restant dû : elle décroît de 63 € le premier mois vers zéro au terme.",
       "Les 12 premiers mois sont en différé total : le client ne paie que l'assurance, les intérêts s'ajoutent au capital dû, qui grossit avant de s'amortir.",
       "Le taux d'effort ressort à 28,2 % des revenus, sous le repère HCSF de 35 %."
@@ -59,7 +59,7 @@
       "L'indemnité de remboursement anticipé retient le plus faible des deux plafonds légaux ; un contrat peut prévoir moins, jamais plus, et certains cas en dispensent (mutation, décès, cessation d'activité).",
       "Le TAEG intègre l'assurance et les frais indiqués ; les autres frais n'y sont pas. Il ne se compare pas au taux affiché par la banque mais au seuil de l'usure du trimestre de l'offre.",
       "Repères HCSF : 35 % d'effort assurance comprise, 25 ans, portés à 27 ans quand l'entrée en jouissance est décalée (VEFA, construction, travaux d'au moins 10 %). La tolérance est appliquée dès qu'un différé est prévu.",
-      "Seuil de l'usure (code de la consommation, art. L314-6) : taux effectif moyen du trimestre précédent majoré d'un tiers, comparé au TAEG assurance et frais compris ; Avis du 25 septembre 2026, NOR ECOT2625422V, JORF n° 0225 du 26 septembre 2026, texte n° 79 (JORFTEXT000054903528).",
+      "Seuil de l'usure (code de la consommation, art. L314-6) : taux effectif moyen du trimestre précédent majoré d'un tiers, comparé au TAEG assurance et frais compris ; Avis publié le 27 décembre 2026, NOR ECOT2634214V, JORF n° 0302 du 27 décembre 2026, texte n° 85 (JORFTEXT000055348761).",
       "Différé total : les intérêts du différé sont capitalisés, puis amortis avec le capital ; l'assurance reste payée pendant le différé."
     ],
     "tableau": {

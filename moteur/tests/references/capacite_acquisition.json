@@ -56,7 +56,7 @@
       "Le prêt principal de 218 116 € est lissé avec lui : 1 425 € par mois tous prêts confondus, dont 1 425 € de prêt principal tant que le prêt à taux zéro est différé.",
       "Avec 30 000 € d'apport, le budget est de 345 316 € : il finance un bien de 337 830 € et 7 486 € de frais d'acquisition.",
       "Une fois les mensualités payées, il reste 2 925 € par mois au foyer.",
-      "Le TAEG de 3,83 % reste sous le seuil de l'usure d'un prêt immobilier à taux fixe de 20 ans et plus (5,4 % au 4e trimestre 2026)."
+      "Le TAEG de 3,83 % reste sous le seuil de l'usure d'un prêt immobilier à taux fixe de 20 ans et plus (5,53 % au 1er trimestre 2027)."
     ],
     "hypotheses": [
       "Taux d'effort retenu : 35 % des revenus, assurance comprise, sur la mensualité la plus lourde (HCSF, décision D-HCSF-2021-7 modifiée). Le repère de 35 % est un signal, pas une décision d'octroi : 20 % des dossiers d'une banque peuvent en sortir.",
@@ -64,8 +64,8 @@
       "Assurance calculée sur le capital initial.",
       "Reste à vivre : revenus mensuels moins toutes les mensualités de prêt ; aucune règle ne le fixe, chaque banque a son seuil.",
       "TAEG indicatif du prêt principal : 3,83 %, taux et assurance compris, hors frais de dossier et de garantie (ils le relèvent).",
-      "Seuil de l'usure (code de la consommation, art. L314-6) : taux effectif moyen du trimestre précédent majoré d'un tiers, comparé au TAEG assurance et frais compris ; Avis du 25 septembre 2026, NOR ECOT2625422V, JORF n° 0225 du 26 septembre 2026, texte n° 79 (JORFTEXT000054903528).",
-      "Prêt à taux zéro sur les barèmes des offres émises du 1er avril 2025 au 31 décembre 2027 (code de la construction, art. D31-10-2 à D31-10-11) ; zone du logement et primo-accession telles que déclarées. Le prêt principal est lissé avec lui : la mensualité totale reste constante et c'est elle qui tient dans le taux d'effort."
+      "Seuil de l'usure (code de la consommation, art. L314-6) : taux effectif moyen du trimestre précédent majoré d'un tiers, comparé au TAEG assurance et frais compris ; Avis publié le 27 décembre 2026, NOR ECOT2634214V, JORF n° 0302 du 27 décembre 2026, texte n° 85 (JORFTEXT000055348761).",
+      "Prêt à taux zéro sur les barèmes des offres émises du 1er avril 2025 au 31 décembre 2027 (code de la construction, art. D31-10-2 à D31-10-11) ; zone du logement et situation du foyer telles que déclarées. Le prêt principal est lissé avec lui : la mensualité totale reste constante et c'est elle qui tient dans le taux d'effort."
     ],
     "tableau": {
       "titre": "Du revenu au prix",

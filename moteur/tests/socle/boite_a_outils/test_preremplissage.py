@@ -1639,7 +1639,7 @@ def test_les_biens_se_proposent_au_demembrement():
 
 @pytest.mark.parametrize(
     "creation, code",
-    [("2016-03-01", "quatrieme_annee_et_plus"), ("2023-06-15", "troisieme_annee"), ("2025-01-02", "deux_premieres_annees")],
+    [("2016-03-01", "quatrieme_annee_et_plus"), ("2024-06-15", "troisieme_annee"), ("2025-01-02", "deux_premieres_annees")],
 )
 def test_l_anciennete_du_gerant_vient_de_la_creation_de_la_societe(creation, code):
     fiche = _foyer_dirigeant({**_SARL_ACME, "date_creation": creation})

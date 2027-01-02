@@ -37,8 +37,9 @@ _TAUX_PFU_IR_PCT = 12.8
 _ABATTEMENT_DIVIDENDES_PCT = 40.0
 # Points de CSG déductibles sous l'option barème (art. 154 quinquies, II), par millésime
 # des revenus : 6,8 depuis la CSG à 9,2 % (2018), maintenus quand la LFSS 2026 la porte à
-# 10,6 % (brochure pratique 2026, relue le 2026-10-08).
-_CSG_DEDUCTIBLE_POINTS: dict[int, float] = {a: 6.8 for a in range(2018, 2027)}
+# 10,6 % (brochure pratique 2026, relue le 2026-10-08) ; l'article n'est pas modifié par la loi de
+# finances pour 2027.
+_CSG_DEDUCTIBLE_POINTS: dict[int, float] = {a: 6.8 for a in range(2018, 2028)}
 
 NATURES = ("dividendes", "plus_value", "interets")
 

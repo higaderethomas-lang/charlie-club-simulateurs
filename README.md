@@ -14,9 +14,16 @@ utiliser tels quels, ou en reprendre des morceaux pour construire votre propre o
 - **Comparer des scénarios.** « Garder pour comparer » met jusqu'à trois résultats à côté du calcul en cours.
 - **Tenir une fiche par client.** Les calculateurs se remplissent avec ce que la fiche contient. Vous
   voyez d'où vient chaque valeur et vous pouvez la changer.
-- **Repérer les pistes.** L'onglet « Pistes » d'un client classe ce qui mérite une discussion, chiffres à
-  l'appui : plafond d'épargne retraite, droits de succession, revenu mal protégé, échéance proche. Ce sont
-  des sujets à étudier : le conseil reste le vôtre.
+- **Repérer les pistes.** L'onglet « Pistes » passe 77 sujets en revue à partir de la fiche : impôts, immobilier,
+  épargne, transmission, protection, retraite, dirigeant, pièges. Chaque piste montre sa règle, son texte
+  officiel, ses solutions comparées et la note qui la classe. L'outil dit aussi quelle question poser pour en
+  ouvrir d'autres, et pourquoi un sujet ne s'applique pas. Ce sont des sujets à étudier : le conseil reste le vôtre.
+- **Comparer trois plans.** Prudent, équilibré, ambitieux : l'outil combine les pistes et recalcule l'ensemble,
+  car deux économies ne s'ajoutent pas toujours. La frise montre le même client sans rien faire et avec le plan.
+- **Suivre ce qui est décidé.** Retenez, écartez ou terminez une piste. Les pistes retenues forment une feuille
+  de route, et passent en tête du rendez-vous et du dossier.
+- **Savoir quoi faire chez vos clients.** L'écran « À faire » réunit les dates proches de tous vos clients, et ceux
+  qu'un changement de règle concerne.
 - **Dérouler sa frise de vie.** Fin des crédits, études des enfants, retraite, transmission : déplacez un départ
   de deux ans, le patrimoine se recalcule. Tout est en euros d'aujourd'hui, et les hypothèses se changent.
 - **Montrer en rendez-vous.** Le « Mode rendez-vous » affiche un sujet par écran, en grand, avec des curseurs
@@ -32,13 +39,16 @@ utiliser tels quels, ou en reprendre des morceaux pour construire votre propre o
 - **Vérifier.** La page « Vérifications » refait des exemples chiffrés publiés par l'administration, les notaires
   et les banques, et met le chiffre publié en face du chiffre calculé.
 - **Lire un document.** Déposez un avis d'impôt, un bilan ou un questionnaire en PDF : une IA y relève
-  les valeurs, le code vérifie qu'elles sont bien écrites dans le document, et vous validez. Cette partie
-  est facultative et demande une clé Mistral ou Anthropic.
+  les valeurs, le code vérifie qu'elles sont bien écrites dans le document, et vous validez. Elle lit aussi
+  un relevé, un tableau de prêt ou vos notes de rendez-vous, et explique une piste avec des mots simples. Elle ne
+  calcule rien et n'invente pas de piste. Cette partie est facultative et demande une clé Mistral ou Anthropic.
 - **Servir d'autres outils.** Une API locale donne les mêmes calculs à un script ou à un autre logiciel de votre ordinateur.
 
-![Les pistes d'un client fictif, classées par échéance puis par enjeu](docs/captures/pistes-1440.png)
+![Les pistes d'un client fictif, avec leurs solutions comparées](docs/captures/pistes-1440.png)
 
-![La frise de vie d'un client fictif, avec un départ à la retraite avancé](docs/captures/frise-1440.png)
+![Les trois plans d'un client fictif](docs/captures/plans-1440.png)
+
+![La frise de vie d'un client fictif, sans rien faire et avec un plan](docs/captures/frise-1440.png)
 
 ## Démarrer
 

@@ -29,6 +29,7 @@ from calculateurs_charlie.schemas.fiche_client import FicheClient
 from calculateurs_charlie.texte.formats_fr import euro
 
 from .champs_v1 import CHAMPS_V1, NOMBRE_D_ENFANTS_DATES, ChampV1, Choix
+from .elements import Element, totaux, verifier_element
 from .hypotheses import hypothese_de
 
 __all__ = [
@@ -38,6 +39,7 @@ __all__ = [
 ]
 
 SAISI_A_LA_MAIN = "Saisi à la main"
+SOMME_DES_ELEMENTS = "Somme des éléments décrits"
 VALIDE_SANS_DOCUMENT = "Validé, sans document cité"
 
 # Le contexte de lecture d'une fiche déjà enregistrée : ses dates ont été vérifiées à l'écriture, et
@@ -154,6 +156,33 @@ def _verifier_nombre(champ: ChampV1, valeur: Any, nom: str, jour: date | None) -
 Nom = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 
 
+# Ce que le client veut obtenir. L'ordre de la fiche est le sien.
+OBJECTIFS = {
+    "impots": "Payer moins d'impôt",
+    "revenus": "Avoir plus de revenus",
+    "proteger": "Protéger ses proches",
+    "transmettre": "Transmettre",
+    "retraite": "Préparer sa retraite",
+    "epargner": "Faire grandir son épargne",
+}
+Objectif = Literal["impots", "revenus", "proteger", "transmettre", "retraite", "epargner"]
+CLE_DE_PISTE = r"^[a-z0-9_]{1,60}$"
+
+
+class Suivi(BaseModel):
+    """Ce que le conseiller a décidé d'une piste."""
+
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True, json_schema_extra={
+        "examples": [{"etat": "retenue"}]})
+
+    etat: Literal["a_etudier", "retenue", "ecartee", "faite"]
+    raison: str = Field(default="", max_length=300, description="Pourquoi la piste est écartée.")
+    quand: Literal["maintenant", "annee", "plus_tard"] | None = Field(
+        default=None, description="L'étape choisie par le conseiller. Vide : celle que l'outil propose.")
+    epinglee: bool = Field(default=False, description="Mise en tête de la liste par le conseiller.")
+    le: date | None = Field(default=None, description="Le jour de la décision, posé par le serveur.")
+
+
 class FicheV1(BaseModel):
     """Un client : son identité et ses champs, tous pris dans `CHAMPS_V1`."""
 
@@ -163,6 +192,9 @@ class FicheV1(BaseModel):
     nom: Nom
     prenom: Nom
     champs: dict[str, ValeurFiche] = Field(default_factory=dict)
+    elements: list[Element] = Field(default_factory=list, max_length=200)
+    objectifs: list[Objectif] = Field(default_factory=list, description="Du plus important au moins important.")
+    suivi: dict[str, Suivi] = Field(default_factory=dict, max_length=500)
     # Augmente à chaque écriture. Une fiche enregistrée avant ce numéro vaut 0.
     revision: int = Field(default=0, ge=0)
 
@@ -175,6 +207,14 @@ class FicheV1(BaseModel):
             verifier_valeur(CHAMPS_V1[cle], v.valeur, jour=jour)
             if CHAMPS_V1[cle].genre == "entier" and isinstance(v.valeur, float):
                 self.champs[cle] = v.model_copy(update={"valeur": int(v.valeur)})
+        for e in self.elements:
+            verifier_element(e, jour=jour)
+        if len({e.id for e in self.elements}) < len(self.elements):
+            raise ValueError("deux éléments portent le même identifiant")
+        if len(set(self.objectifs)) < len(self.objectifs):
+            raise ValueError("un objectif est cité deux fois")
+        if any(not re.fullmatch(CLE_DE_PISTE, cle) for cle in self.suivi):
+            raise ValueError("une piste du suivi est mal nommée")
         return self
 
 
@@ -186,14 +226,20 @@ def origine_de(v: ValeurFiche) -> str:
 
 
 def confirmees(f: FicheV1) -> dict[str, ValeurFiche]:
-    """Les valeurs saisies ou validées, dans l'ordre des champs."""
-    return {
-        cle: f.champs[cle]
-        for cle in CHAMPS_V1
-        if cle in f.champs
-        and f.champs[cle].statut in _STATUTS_DU_MOTEUR
-        and f.champs[cle].valeur not in (None, "")
-    }
+    """Les valeurs saisies ou validées, dans l'ordre des champs. Un total de patrimoine laissé vide
+    est la somme des éléments décrits ; un total proposé attend sa validation."""
+    deduits = {
+        cle: ValeurFiche(valeur=total, statut="validee", source=SOMME_DES_ELEMENTS)
+        for cle, total in totaux(f.elements).items()
+        if cle not in f.champs or f.champs[cle].valeur in (None, "")
+    } if f.elements else {}
+    if "patrimoine_financier" not in deduits and "patrimoine_liquidites" in deduits and not deduits["patrimoine_liquidites"].valeur:
+        del deduits["patrimoine_liquidites"]  # des contrats sans livret ne disent pas qu'il n'y en a pas
+    lues = {**deduits, **{
+        cle: v for cle, v in f.champs.items()
+        if v.statut in _STATUTS_DU_MOTEUR and v.valeur not in (None, "")
+    }}
+    return {cle: lues[cle] for cle in CHAMPS_V1 if cle in lues}
 
 
 def _a_valider(f: FicheV1, cle: str) -> bool:
@@ -324,8 +370,9 @@ def _preremplissage(f: FicheV1, jour: date) -> dict:
     sans = {}
     for cle in lues:
         if CHAMPS_V1[cle].alimente:
-            reste = {k: v for k, v in f.champs.items() if k != cle}
-            sans[cle] = _brut(f.model_copy(update={"champs": reste}), jour)
+            # Les totaux déduits du détail sont déjà dans `lues` : sans le détail, ils ne reviennent pas.
+            reste = {k: v for k, v in {**f.champs, **lues}.items() if k != cle}
+            sans[cle] = _brut(f.model_copy(update={"champs": reste, "elements": []}), jour)
     for calculateur, entree in sortie.items():
         groupes = _groupes(entree)
         attendues = _marques(groupes)

@@ -21,7 +21,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Any
 
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi import Path as Chemin
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -41,13 +41,19 @@ from calculateurs_charlie.horloge import aujourd_hui
 from . import exemples
 from .catalogue import Calculateur, Scalaire, catalogue
 from .champs_v1 import CHAMPS_V1, ChampV1
-from .fiche_v1 import FicheV1, Nom, ValeurFiche, nouvel_id
+from .a_faire import AFaire, a_faire
+from .elements import GENRES, Element, GenreElement
+from .explication import Explication, expliquer
+from .fiche_v1 import CLE_DE_PISTE, OBJECTIFS, FicheV1, Nom, Objectif, Suivi, ValeurFiche, nouvel_id
+from .lecture.detail import LectureDuDetail, lire_le_detail
+from .plans import Plans
+from .plans import plans as dresser_les_plans
 from .fiche_v1 import preremplissage as calculer_preremplissage
 from .frise import Frise, FriseImpossible, Hypotheses, RefusDeFrise, frise
 from .lecture.fournisseurs import Anthropic, Fournisseur, LectureRefusee, Mistral
 from .lecture.lecteur import REPONSE_ILLISIBLE, Lecture, lire
 from .lecture.texte import TAILLE_MAX, TROP_LOURD
-from .pistes import Piste, pistes
+from .pistes import Examen, Piste, examiner, pistes
 from .preparation import Preparation, preparer
 from .reglages import NOMS, NomFournisseur, Reglages, ReglagesEnregistres
 from .stockage import (
@@ -194,6 +200,12 @@ class NouveauClient(BaseModel):
     prenom: Nom
     champs: dict[str, ValeurFiche] = Field(
         default_factory=dict, description="Les valeurs, sous la `cle` donnée par `GET /champs-client`.")
+    elements: list[Element] | None = Field(
+        default=None, description="Les biens, crédits et contrats, décrits avec les champs de "
+        "`GET /elements-client`. Absents d'une modification : ils ne changent pas.")
+    objectifs: list[Objectif] | None = Field(
+        default=None, description="Ce que veut le client, du plus au moins important. Absents d'une "
+        "modification : ils ne changent pas.")
 
 
 class ClientModifie(NouveauClient):
@@ -202,10 +214,19 @@ class ClientModifie(NouveauClient):
     model_config = ConfigDict(json_schema_extra={
         "examples": [{"nom": "MUNGER", "prenom": "Charlie", "champs": _CHAMPS_EXEMPLE}]})
 
+    suivi: dict[str, Suivi] | None = Field(
+        default=None, description="Ignoré : une décision passe par `PUT /clients/{id}/suivi/{piste}`.")
     id: str | None = Field(default=None, description="Ignoré : l'adresse désigne le client.")
     revision: int | None = Field(
         default=None, description="La `revision` de la fiche lue. Si la fiche a changé depuis, la "
         "demande est refusée (409). Sans elle, la fiche est remplacée sans vérification.")
+
+
+class ChoixDuDetail(BaseModel):
+    """De quoi construire le formulaire du détail et celui des objectifs."""
+
+    genres: list[GenreElement]
+    objectifs: dict[str, str]
 
 
 class ListeDesClients(BaseModel):
@@ -538,12 +559,28 @@ def create_app(
         except ValidationError as e:
             raise HTTPException(422, _motif_de_saisie(e.errors())) from None
 
-    def composer(identifiant: str, saisie: NouveauClient) -> FicheV1:
+    def composer(identifiant: str, saisie: NouveauClient, avant: FicheV1 | None = None) -> FicheV1:
+        """La fiche à écrire. Ce que la demande ne dit pas du détail et des objectifs vient d'`avant`."""
+        def garder(cle: str, vide):
+            voulu = getattr(saisie, cle)
+            return voulu if voulu is not None else getattr(avant, cle) if avant else vide
         try:
             return FicheV1(id=identifiant, nom=saisie.nom, prenom=saisie.prenom, champs=saisie.champs,
-                           revision=1)
+                           elements=garder("elements", []), objectifs=garder("objectifs", []),
+                           suivi=avant.suivi if avant else {}, revision=1)
         except ValidationError as e:
             raise HTTPException(422, _motif_de_saisie(e.errors())) from None
+
+    def ia(annoncee: NomFournisseur | None) -> Fournisseur:
+        """L'IA des réglages, prête à l'emploi. Rien ne part si l'écran en annonçait une autre."""
+        choix = reglages.lire()
+        if annoncee not in (None, choix.fournisseur):
+            raise HTTPException(409, f"L'IA choisie est maintenant {NOMS_DES_IA[choix.fournisseur]} : "
+                                     "le document n'a pas été envoyé. Déposez-le de nouveau")
+        cle = choix.cles.get(choix.fournisseur)
+        if not cle:
+            raise HTTPException(409, SANS_CLE)
+        return fournisseur_factory(choix.fournisseur, cle)
 
     def etat(r: ReglagesEnregistres) -> EtatDesReglages:
         posees = {nom: bool(r.cles.get(nom)) for nom in NOMS}
@@ -598,6 +635,18 @@ def create_app(
         """Les champs qu'une fiche client accepte, dans l'ordre du formulaire, avec leurs bornes."""
         return list(CHAMPS_V1.values())
 
+    @app.get("/elements-client", tags=["Clients"], summary="Lister les sortes d'éléments et les objectifs",
+             response_model=ChoixDuDetail)
+    def lister_les_elements():
+        """Les biens, crédits, contrats, sociétés et donations qu'une fiche accepte, et leurs champs."""
+        return {"genres": list(GENRES.values()), "objectifs": OBJECTIFS}
+
+    @app.get("/a-faire", tags=["Clients"], summary="Lister ce qu'il y a à faire", response_model=AFaire)
+    def lister_ce_qui_est_a_faire():
+        """Chez tous les clients : les dates des douze prochains mois, les pistes retenues et pas encore
+        faites, et les clients que touche un changement de règle."""
+        return a_faire(stockage.inventaire().fiches, jour=aujourd_hui())
+
     @app.get("/clients", tags=["Clients"], summary="Lister les clients",
              response_model=ListeDesClients)
     def lister_les_clients():
@@ -631,11 +680,15 @@ def create_app(
     def modifier_un_client(identifiant: IdClient, client: ClientModifie):
         """Remplace toute la fiche : un champ absent de la demande disparaît.
 
+        Le détail du patrimoine et les objectifs restent tels quels s'ils sont absents de la demande. Le
+        suivi des pistes ne change jamais ici.
+
         Renvoyez la `revision` lue avec la fiche : une version plus récente n'est alors jamais écrasée.
         """
-        fiche = composer(stockage.lire(identifiant).id, client)
+        composer(stockage.lire(identifiant).id, client)  # une saisie refusée n'attend pas le verrou
         with verrou:
             actuelle = stockage.lire(identifiant)  # il a pu être supprimé entre-temps
+            fiche = composer(actuelle.id, client, actuelle)
             if client.revision not in (None, actuelle.revision):
                 raise HTTPException(409, FICHE_PERIMEE)
             fiche.revision = actuelle.revision + 1
@@ -701,10 +754,70 @@ def create_app(
     def trouver_les_pistes(identifiant: IdClient):
         """Ce que la fiche laisse voir : plafond de PER libre, droits à prévoir, revenu mal protégé.
 
-        Ce sont des sujets à étudier, pas des conseils. Les échéances viennent d'abord, puis les plus
-        gros enjeux.
+        Ce sont des sujets à étudier, pas des conseils. Les pistes épinglées viennent d'abord, puis
+        les mieux notées.
         """
         return pistes(stockage.lire(identifiant), jour=aujourd_hui())
+
+    @app.get("/clients/{identifiant}/examen", tags=["Clients"], summary="Faire le tour de toutes les règles",
+             response_model=Examen, responses=_refus(e404=_CLIENT_INCONNU, e422=_VALEUR_REFUSEE))
+    def examiner_un_client(identifiant: IdClient):
+        """Les pistes, les réponses qui en débloqueraient d'autres, et pourquoi chaque autre règle ne
+        s'applique pas."""
+        return examiner(stockage.lire(identifiant), jour=aujourd_hui())
+
+    @app.put("/clients/{identifiant}/suivi/{piste}", tags=["Clients"], summary="Décider d'une piste",
+             response_model=FicheV1, responses=_refus(e404=_CLIENT_INCONNU, e422=_VALEUR_REFUSEE))
+    def suivre_une_piste(
+        identifiant: IdClient,
+        piste: Annotated[str, Chemin(pattern=CLE_DE_PISTE, description="La `cle` de la piste.", examples=["per"])],
+        suivi: Suivi,
+    ):
+        """Retenir, écarter ou terminer une piste, et choisir quand la traiter.
+
+        Le jour de la décision est celui du poste. Revenir à `a_etudier`, sans rien d'autre, efface le suivi.
+        """
+        with verrou:
+            fiche = stockage.lire(identifiant)
+            if suivi.model_copy(update={"le": None}) == Suivi(etat="a_etudier"):
+                fiche.suivi.pop(piste, None)
+            else:
+                fiche.suivi[piste] = suivi.model_copy(update={"le": aujourd_hui()})
+            fiche.revision += 1
+            enregistrer(fiche)
+        return fiche
+
+    @app.get("/clients/{identifiant}/plans", tags=["Clients"], summary="Comparer trois plans",
+             response_model=Plans, responses=_refus(e404=_CLIENT_INCONNU, e422=_VALEUR_REFUSEE))
+    def comparer_les_plans(
+        identifiant: IdClient,
+        retenues: Annotated[bool, Query(description="Ne prendre que les pistes retenues.")] = False,
+    ):
+        """Un plan prudent, un équilibré, un ambitieux. L'impôt et les droits sont recalculés une fois
+        pour tout le plan, et l'épargne disponible n'est jamais dépassée."""
+        return dresser_les_plans(stockage.lire(identifiant), jour=aujourd_hui(), retenues_seules=retenues)
+
+    @app.post("/clients/{identifiant}/pistes/{piste}/explication", tags=["Clients"],
+              summary="Faire expliquer une piste par l'IA", response_model=Explication, responses=_refus(
+                  e404="Client ou piste introuvable.", e409="La clé de l'IA manque ou elle est refusée.",
+                  e422=_VALEUR_REFUSEE, e502="L'IA n'a pas répondu, ou elle a ajouté un chiffre."))
+    def expliquer_une_piste(
+        identifiant: IdClient,
+        piste: Annotated[str, Chemin(pattern=CLE_DE_PISTE, description="La `cle` de la piste.", examples=["per"])],
+    ):
+        """Un texte simple et les objections probables, à relire avant de s'en servir.
+
+        Seul le texte de la piste part chez l'IA, sans le nom du client. Elle ne calcule rien : une
+        réponse qui contient un chiffre absent de la piste est refusée. Rien n'est enregistré.
+        """
+        fiche = stockage.lire(identifiant)
+        trouvee = next((p for p in pistes(fiche, jour=aujourd_hui()) if p.cle == piste), None)
+        if trouvee is None:
+            raise HTTPException(404, "Cette piste n'existe plus pour ce client")
+        try:
+            return expliquer(trouvee, fiche, ia(None))
+        except LectureRefusee as e:
+            raise HTTPException(409 if e.cle_refusee else 502, e.motif) from None
 
     @app.get("/clients/{identifiant}/preparation", tags=["Clients"], summary="Préparer un rendez-vous",
              response_model=Preparation, responses=_refus(e404=_CLIENT_INCONNU, e422=_VALEUR_REFUSEE))
@@ -749,18 +862,12 @@ def create_app(
         proposée, jusqu'à la décision du conseiller.
         """
         stockage.lire(identifiant)
-        choix = reglages.lire()
-        if fournisseur not in (None, choix.fournisseur):
-            raise HTTPException(409, f"L'IA choisie est maintenant {NOMS_DES_IA[choix.fournisseur]} : "
-                                     "le document n'a pas été envoyé. Déposez-le de nouveau")
-        cle = choix.cles.get(choix.fournisseur)
-        if not cle:
-            raise HTTPException(409, SANS_CLE)
+        choisie = ia(fournisseur)
         octets = fichier.file.read()
         if len(octets) > TAILLE_MAX:
             raise HTTPException(413, TROP_LOURD)
         try:
-            lecture = lire(octets, fichier.filename or "", fournisseur_factory(choix.fournisseur, cle))
+            lecture = lire(octets, fichier.filename or "", choisie)
         except LectureRefusee as e:
             raise HTTPException(409 if e.cle_refusee else 502, e.motif) from None
         if lecture.refus:
@@ -771,6 +878,35 @@ def create_app(
             fiche.revision += 1
             enregistrer(fiche)
         return {"lecture": lecture, "fiche": fiche, "conflits": conflits}
+
+    @app.post("/clients/{identifiant}/documents/detail", tags=["Documents"],
+              summary="Lire des contrats, des biens ou des crédits", response_model=LectureDuDetail,
+              responses=_refus(
+                  e404=_CLIENT_INCONNU, e409="La clé de l'IA manque ou elle est refusée, ou l'IA a changé.",
+                  e413="Document de plus de 20 Mo.", e422="Le document ne peut pas être lu.",
+                  e502="L'IA n'a pas répondu, ou sa réponse est inutilisable."))
+    def lire_le_detail_d_un_document(
+        identifiant: IdClient,
+        fichier: Annotated[UploadFile, File(description="Un relevé, un tableau de prêt ou un acte, en PDF ou .txt.")],
+        fournisseur: Annotated[NomFournisseur | None, Form(description="L'IA annoncée à l'utilisateur.")] = None,
+    ):
+        """Propose des éléments à ajouter au détail du patrimoine. Rien n'est enregistré : l'écran les
+        montre, et le conseiller ajoute ceux qu'il garde avec `PUT /clients/{id}`.
+
+        Un montant ou une date que le document ne contient pas est retiré.
+        """
+        stockage.lire(identifiant)
+        choisie = ia(fournisseur)
+        octets = fichier.file.read()
+        if len(octets) > TAILLE_MAX:
+            raise HTTPException(413, TROP_LOURD)
+        try:
+            lu = lire_le_detail(octets, fichier.filename or "", choisie)
+        except LectureRefusee as e:
+            raise HTTPException(409 if e.cle_refusee else 502, e.motif) from None
+        if lu.refus:
+            raise HTTPException(502 if lu.refus == REPONSE_ILLISIBLE else 422, lu.refus)
+        return lu
 
     @app.get("/reglages", tags=["Réglages"], summary="Lire les réglages",
              response_model=EtatDesReglages)

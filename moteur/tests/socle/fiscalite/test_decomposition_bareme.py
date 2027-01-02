@@ -75,7 +75,7 @@ def test_sans_situation_le_plafonnement_n_est_pas_verifie_et_la_marge_se_tait():
 
 
 def test_un_millesime_absent_ou_une_entree_manquante_ne_se_devine_pas():
-    assert decomposer_bareme(revenu_imposable=50_000, nombre_parts=1, annee_revenus=2026) is None
+    assert decomposer_bareme(revenu_imposable=50_000, nombre_parts=1, annee_revenus=2027) is None
     assert decomposer_bareme(revenu_imposable=None, nombre_parts=1, annee_revenus=2024) is None
     assert decomposer_bareme(revenu_imposable=50_000, nombre_parts=0, annee_revenus=2024) is None
     assert (

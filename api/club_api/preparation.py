@@ -93,7 +93,10 @@ def _documents(f: Foyer, vues: list[Piste]) -> list[DocumentADemander]:
 
 
 def preparer(fiche: FicheV1, *, jour: date) -> Preparation:
-    foyer, vues = lire_foyer(fiche), pistes(fiche, jour=jour)
+    foyer = lire_foyer(fiche)
+    # Une piste écartée ou faite n'a plus de question à poser. Les pistes retenues passent devant.
+    ouvertes = [p for p in pistes(fiche, jour=jour) if p.etat in ("a_etudier", "retenue")]
+    vues = sorted(ouvertes, key=lambda p: p.etat != "retenue")
     attendus = _attendus(foyer)
     connus = [cle for cle in attendus if foyer.connait(cle)]
     themes: dict[str, list[str]] = {_THEME_DU_PROJET: list(_PROJETS)}

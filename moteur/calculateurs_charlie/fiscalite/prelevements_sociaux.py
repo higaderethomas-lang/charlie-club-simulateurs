@@ -44,12 +44,18 @@ _TAUX: dict[int, dict[str, float]] = {
         "revenus_fonciers": 17.2,
         "pv_immobiliere": 17.2,
     },
-    2026: {
-        "placement": 18.6,
-        "patrimoine": 18.6,
-        "assurance_vie": 17.2,
-        "revenus_fonciers": 17.2,
-        "pv_immobiliere": 17.2,
+    # 2027 : aucune des deux lois du 30 décembre 2026 (finances n° 2026-1330, financement de la
+    # sécurité sociale n° 2026-1331) ne change ces taux ; service-public F2329, vérifiée le
+    # 01/01/2027 ; lu le 2027-01-02.
+    **{
+        annee: {
+            "placement": 18.6,
+            "patrimoine": 18.6,
+            "assurance_vie": 17.2,
+            "revenus_fonciers": 17.2,
+            "pv_immobiliere": 17.2,
+        }
+        for annee in (2026, 2027)
     },
 }
 

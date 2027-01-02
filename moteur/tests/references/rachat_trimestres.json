@@ -36,26 +36,27 @@
       },
       {
         "libelle": "Économie d'impôt",
-        "valeur": "6 594 €",
+        "valeur": "6 211 €",
         "sens": 1
       },
       {
         "libelle": "Coût net d'impôt",
-        "valeur": "31 758 €",
+        "valeur": "32 141 €",
         "sens": -1
       },
       {
         "libelle": "Récupération",
-        "valeur": "29,1 ans",
+        "valeur": "29,5 ans",
         "sens": -1
       }
     ],
     "lecture": [
       "8 trimestres rachetés (taux et durée d'assurance) coûtent 38 352 € au barème, soit 4 794 € par trimestre à 46 ans.",
       "Au départ du 01/06/2044 (64 ans), 8 trimestres rachetés (taux et durée d'assurance) font gagner 91 € nets par mois.",
-      "Le coût net d'impôt de 31 758 € se récupère en 29,1 ans de retraite."
+      "Le coût net d'impôt de 32 141 € se récupère en 29,5 ans de retraite."
     ],
     "hypotheses": [
+      "Barème des demandes et plafond de la sécurité sociale de 2026 appliqués, ceux de 2027 ne sont pas encore publiés.",
       "Coût : Art. L351-14-1 et D351-8 du code de la sécurité sociale ; barème de l'arrêté du 21 octobre 2012, inchangé, publié pour les demandes de 2026 par la circulaire Cnav n° 2026-04 du 5 février 2026 (annexe) ; âge à la demande, moyenne des salaires ou revenus des trois dernières années, option choisie.",
       "Gain : la pension projetée sur la carrière déclarée, avec et sans les 8 trimestres, au même départ ; en euros d'aujourd'hui.",
       "Récupération : le coût net de l'économie d'impôt, divisé par le gain net annuel, sans revalorisation ni actualisation.",
@@ -82,13 +83,13 @@
         ],
         [
           "Pension brute par mois",
-          "3 135 €",
-          "3 235 €"
+          "3 104 €",
+          "3 204 €"
         ],
         [
           "Pension nette par mois",
-          "2 839 €",
-          "2 930 €"
+          "2 811 €",
+          "2 902 €"
         ]
       ]
     },

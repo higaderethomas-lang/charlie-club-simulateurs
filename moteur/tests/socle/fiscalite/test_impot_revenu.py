@@ -44,11 +44,20 @@ def test_sans_plafonnement_quand_l_avantage_tient_sous_le_plafond():
     assert r.plafonnement_quotient == 0.0
 
 
-def test_le_millesime_2025_est_charge_et_2026_refuse():
-    assert 2025 in millesimes_impot()
+def test_le_bareme_des_revenus_2026():
+    """Loi n° 2026-1330, art. 2. Une part, 50 000 € : 18 375 € à 11 % puis 19 770 € à 30 %."""
+    seul = calculer_impot_revenu(revenu_imposable=50_000, nombre_parts=1, annee_revenus=2026, situation="celibataire")
+    assert seul.impot_du == round(18_375 * 0.11 + 19_770 * 0.30)
+    # Trois parts, 60 000 € : 24 435 € à 11 %, puis la décote du couple.
+    couple = calculer_impot_revenu(revenu_imposable=60_000, nombre_parts=3, annee_revenus=2026, situation="couple")
+    assert (couple.impot_brut, couple.decote, couple.impot_du) == (2_688.0, 297.0, 2_391.0)
+
+
+def test_le_millesime_2026_est_charge_et_2027_refuse():
+    assert 2026 in millesimes_impot()
     assert (
         calculer_impot_revenu(
-            revenu_imposable=50_000, nombre_parts=1, annee_revenus=2026,
+            revenu_imposable=50_000, nombre_parts=1, annee_revenus=2027,
             situation="celibataire",
         )
         is None

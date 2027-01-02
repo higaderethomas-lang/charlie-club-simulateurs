@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <DepotEgare />
         <Topbar />
         <Navigation />
-        <main id="contenu" tabIndex={-1} className="outline-none pb-14 pt-14 md:pb-0 md:pl-[60px]">
+        <main id="contenu" tabIndex={-1} className="outline-none pb-14 pt-14 md:pb-0 md:pl-[88px]">
           <FournisseurCatalogue>{children}</FournisseurCatalogue>
         </main>
       </body>

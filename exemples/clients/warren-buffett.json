@@ -138,5 +138,105 @@
       "statut": "saisie",
       "source": null
     }
-  }
+  },
+  "elements": [
+    {
+      "id": "e1e48a6b7afa4755f651f65f75bede5c",
+      "genre": "bien",
+      "valeurs": {
+        "usage": "Résidence principale",
+        "nom": "Nantes",
+        "valeur": 430000,
+        "achat": "2016-06-30",
+        "prix_achat": 340000,
+        "qui": "Les deux"
+      }
+    },
+    {
+      "id": "a59d0e81aa2e6e3670702b53772da319",
+      "genre": "bien",
+      "valeurs": {
+        "usage": "Location nue",
+        "nom": "Angers",
+        "valeur": 180000,
+        "achat": "2019-04-12",
+        "prix_achat": 150000,
+        "loyers": 10800,
+        "charges": 3600,
+        "qui": "Les deux"
+      }
+    },
+    {
+      "id": "2e113cf8a48cb337762c7faff79e2e27",
+      "genre": "credit",
+      "valeurs": {
+        "objet": "Résidence principale",
+        "capital": 138000,
+        "taux": 1.6,
+        "mensualite": 1350,
+        "fin": "2036-06-30",
+        "assurance": 48,
+        "quotite_client": 50,
+        "quotite_conjoint": 50
+      }
+    },
+    {
+      "id": "4f55c1fbf30a47a9b0121d835096a89e",
+      "genre": "credit",
+      "valeurs": {
+        "objet": "Investissement locatif",
+        "capital": 60000,
+        "taux": 1.4,
+        "mensualite": 620,
+        "fin": "2035-04-12",
+        "assurance": 22,
+        "quotite_client": 100
+      }
+    },
+    {
+      "id": "e3609165ce8c8c91caf1277c747711f4",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Livret A",
+        "valeur": 22000,
+        "qui": "Client"
+      }
+    },
+    {
+      "id": "834081b5ab7278c77aa800f6e935eff0",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Compte ou autre livret",
+        "valeur": 10000,
+        "qui": "Conjoint"
+      }
+    },
+    {
+      "id": "b6fd002464e2a699a5335c6e486cc3dc",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Assurance-vie",
+        "valeur": 78000,
+        "ouverture": "2018-11-20",
+        "versements": 62000,
+        "qui": "Client",
+        "clause": "À vérifier"
+      }
+    },
+    {
+      "id": "eeddff9772d5f515e3648b30d604d47d",
+      "genre": "contrat",
+      "valeurs": {
+        "type": "Compte-titres",
+        "valeur": 35000,
+        "versements": 27000,
+        "qui": "Client"
+      }
+    }
+  ],
+  "objectifs": [
+    "impots",
+    "epargner",
+    "proteger"
+  ]
 }

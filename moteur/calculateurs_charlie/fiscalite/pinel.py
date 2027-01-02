@@ -53,7 +53,8 @@ FIN_PINEL = date(2024, 12, 31)
 # baisse du Pinel de 2023 et 2024 : 12 % et 18 %, 23 % et 29 % outre-mer, prorogations 6 % puis
 # 3 %, ou 3 % (BOI-IR-RICI-365-30-20240328 § 140, 144, 270).
 DEBUT_DENORMANDIE = date(2019, 1, 1)
-FIN_DENORMANDIE = date(2027, 12, 31)
+# Prorogé d'un an par la loi n° 2026-1330 du 30/12/2026, art. 32.
+FIN_DENORMANDIE = date(2028, 12, 31)
 SEUIL_TRAVAUX_DENORMANDIE = 0.25
 # Le code du dispositif -> outre-mer.
 DISPOSITIFS_DENORMANDIE = {"denormandie": False, "denormandie_outre_mer": True}

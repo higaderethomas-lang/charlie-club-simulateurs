@@ -168,14 +168,15 @@ class ProjectionCarriere:
 
 
 def _pass(annee: int, bareme: int) -> float:
-    return PASS_ANNUEL.get(annee) or PASS_ANNUEL[max(a for a in PASS_ANNUEL if a <= bareme)]
+    # Au-delà du barème, les montants sont en euros de son année : son plafond, pas le suivant.
+    return PASS_ANNUEL[max(a for a in PASS_ANNUEL if a <= min(annee, bareme))]
 
 
 def _cout_trimestre(annee: int, bareme: int) -> float:
     """Le revenu qui valide un trimestre (art. R351-9 CSS) : 150 heures de SMIC depuis 2014,
     200 avant ; le SMIC des années non chargées ramené par le plafond (voir `parametres`)."""
     heures = P.HEURES_SMIC_PAR_TRIMESTRE[2014] if annee >= 2014 else P.HEURES_SMIC_PAR_TRIMESTRE_AVANT_2014
-    connues = P.SMIC_HORAIRE_1ER_JANVIER
+    connues = {a: v for a, v in P.SMIC_HORAIRE_1ER_JANVIER.items() if a <= bareme}
     if annee in connues:
         smic = connues[annee]
     elif annee > max(connues):
@@ -492,7 +493,7 @@ def _depart(
         return round(montant * (1 - pct / 100), 2)
 
     formule_base = formule_fp = None
-    reversion_max = P.REVERSION_RG_MAXIMUM_ANNUEL.get(bareme)
+    reversion_max = P.dernier_publie(P.REVERSION_RG_MAXIMUM_ANNUEL, jour.year)
 
     # 1. La base des régimes alignés (salariés, artisans et commerçants).
     alignees = [a for a in annees if a.regime in _ALIGNES]
@@ -791,7 +792,7 @@ def projeter_simulateur(v: dict, *, naissance: date, jour: date) -> ProjectionCa
     bareme = annee_de_bareme(jour)
     taux = taux_sur_pension(
         rfr=v.get("revenu_fiscal_reference"), nombre_parts=v.get("nombre_parts"),
-        annee=bareme, territoire=_territoire(v.get("domicile")),
+        annee=jour.year, territoire=_territoire(v.get("domicile")),
     )
     age = v.get("age_depart_envisage")
     return projeter(

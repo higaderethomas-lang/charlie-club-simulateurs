@@ -8,6 +8,7 @@ import { Curseur } from "@/components/ui/Curseur";
 import type { Calculateur, Resultat, Scalaire } from "@/lib/api";
 import { tenter } from "@/lib/etudes";
 import { curseurs } from "@/lib/leviers";
+import { Pli } from "@/components/ui/Pli";
 import { enTete } from "@/lib/texte";
 
 const PAUSE_MS = 120;
@@ -109,7 +110,7 @@ export function Precisions({ phrases }: { phrases: string[] }) {
   if (phrases.length === 0) return null;
   return (
     <details className="mt-8">
-      <summary className="tap-32 w-fit cursor-pointer rounded-sm text-body text-muted hover:text-ink">Hypothèses de calcul</summary>
+      <Pli className="text-body text-muted">Hypothèses de calcul</Pli>
       <div className="mt-3 max-w-[90ch]"><Liste phrases={phrases} /></div>
     </details>
   );

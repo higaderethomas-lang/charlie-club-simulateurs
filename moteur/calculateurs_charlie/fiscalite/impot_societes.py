@@ -17,9 +17,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+# 2027 : la loi de finances n° 2026-1330 du 30/12/2026 ne modifie pas l'art. 219 (lue le 2027-01-02).
 # année de clôture de l'exercice -> (taux normal %, taux réduit %, plafond du taux réduit)
 _BAREMES: dict[int, tuple[float, float, float]] = {
-    annee: (25.0, 15.0, 42_500.0) for annee in (2023, 2024, 2025, 2026)
+    annee: (25.0, 15.0, 42_500.0) for annee in (2023, 2024, 2025, 2026, 2027)
 }
 
 

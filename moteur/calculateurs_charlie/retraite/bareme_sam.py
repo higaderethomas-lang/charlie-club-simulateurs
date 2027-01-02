@@ -23,7 +23,8 @@ des périodes de l'année quand il changeait en cours d'année, de 1982 à 1996 
 https://www.lassuranceretraite.fr/sarn/jsp/acsarEstPopupSalRG.jsp. Publié en anciens francs avant
 1960, en francs de 1960 à 2001 : converti en euros au taux légal (6,55957 F, 655,957 AF), arrondi
 au centime. Contrôle : identique à l'euro près au tableau de l'Ircantec de 1962 à 2024 ; 2026 = 48
-060 EUR (arrêté du 22/12/2025).
+060 EUR (arrêté du 22/12/2025) ; 2027 = 48 900 EUR (arrêté du 18/11/2026, JORFTEXT000055159295, lu
+le 2027-01-02). Les coefficients de revalorisation de 2027 attendent la circulaire de la Cnav.
 """
 
 from __future__ import annotations
@@ -313,4 +314,5 @@ PASS_ANNUEL: dict[int, float] = {
     2024: 46368,
     2025: 47100,
     2026: 48060,
+    2027: 48900,
 }

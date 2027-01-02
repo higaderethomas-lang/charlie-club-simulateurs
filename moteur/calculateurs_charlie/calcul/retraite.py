@@ -228,7 +228,7 @@ def calcul_rachat_trimestres(p: dict) -> Presentation:
             "taux": taux_sur_pension(
                 rfr=lire_nombre(p, "revenu_fiscal_reference"),
                 nombre_parts=parts,
-                annee=bareme,
+                annee=jour.year,
                 territoire=_territoire(lire_texte(p, "domicile")),
             ),
             "evolution_pct": lire_nombre(p, "evolution_revenu_pct") or 0.0,

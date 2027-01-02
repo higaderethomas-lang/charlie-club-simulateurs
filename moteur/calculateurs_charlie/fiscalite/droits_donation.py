@@ -10,6 +10,12 @@ V), 784 (rappel de quinze ans), 790 B/D/E/F (abattements petits-enfants, arrièr
 époux, PACS), 790 G (don familial de sommes d'argent, 31 865 EUR, donateur de moins de 80 ans,
 donataire majeur), 669 (usufruit par âge, via `bareme_usufruit`). À revérifier à chaque loi de
 finances.
+
+LES DONS D'ARGENT DE 2027 (loi n° 2026-1330 du 30/12/2026, art. 9, relue le 2027-01-02) : du 1er
+janvier au 31 décembre 2027, l'exonération du 790 G monte à 70 000 EUR sans limite d'âge du
+donateur, et un don d'argent à un descendant (à défaut, un neveu ou une nièce) est taxé à 6 %, ou
+5 % avec un versement à une association, sans compter dans le rappel de l'article 784. Les
+abattements et les barèmes, eux, n'ont pas changé.
 """
 
 from __future__ import annotations
@@ -82,6 +88,37 @@ _TAUX_AUTRE = 60.0         # au-delà du 4e degré et non-parents
 DON_FAMILIAL_ARGENT = 31_865.0  # art. 790 G, par donateur et par donataire
 _AGE_MAX_DON_FAMILIAL = 80
 
+# LES DONS D'ARGENT DE L'ANNÉE 2027 (loi n° 2026-1330 du 30/12/2026, art. 9, JO du 31/12/2026).
+# IV : le plafond du 790 G est porté à 70 000 EUR, quel que soit l'âge du donateur, dans la limite
+# de 300 000 EUR de dons d'argent par donataire. I : le taux unique de 6 %, dans la limite de
+# 150 000 EUR d'un même donateur à un même donataire et de 300 000 EUR par donataire ; 5 % quand le
+# donataire verse au moins 1,1 % des sommes reçues à un organisme du 1 ter de l'article 200, entre le
+# don et sa déclaration. III : ces dons ne sont pas rappelés (art. 784). Service-Public applique le
+# taux après l'exonération de 70 000 EUR (un don de 90 000 EUR paie 6 % de 20 000 EUR).
+DEBUT_DONS_2027 = date(2027, 1, 1)
+FIN_DONS_2027 = date(2027, 12, 31)
+DON_FAMILIAL_ARGENT_2027 = 70_000.0
+TAUX_UNIQUE_2027_PCT = 6.0
+TAUX_UNIQUE_2027_REDUIT_PCT = 5.0
+VERSEMENT_TAUX_REDUIT_PCT = 1.1
+PLAFOND_TAUX_UNIQUE = 150_000.0
+PLAFOND_TAUX_UNIQUE_DONATAIRE = 300_000.0
+
+
+def dons_de_2027(le: date | None) -> bool:
+    """Le don est-il consenti pendant la période de l'article 9 ?"""
+    return le is not None and DEBUT_DONS_2027 <= le <= FIN_DONS_2027
+
+
+def plafond_don_familial(le: date | None) -> float:
+    """L'exonération du 790 G à la date du don (sans date : la règle permanente)."""
+    return DON_FAMILIAL_ARGENT_2027 if dons_de_2027(le) else DON_FAMILIAL_ARGENT
+
+
+def age_max_don_familial(le: date | None) -> int | None:
+    """L'âge que le donateur ne doit pas avoir atteint, ou None s'il n'y a pas de limite."""
+    return None if dons_de_2027(le) else _AGE_MAX_DON_FAMILIAL
+
 # LE DON EXCEPTIONNEL POUR LE LOGEMENT (art. 790 A bis, loi 2025-127 du 14/02/2025, art.
 # 71 ; version vérifiée sur Légifrance le 2026-10-08, aucune prorogation) : dons de
 # sommes d'argent consentis de la publication de la loi (JO du 15/02/2025) au 31/12/2026 à un descendant ou, à défaut de
@@ -122,14 +159,23 @@ class ResultatDonation:
     don_logement_exonere: float = 0.0
     present_d_usage: bool = False
     nature: str = "donation_simple"
+    # Le taux unique des dons d'argent de 2027 : la part qui le supporte, ses droits, et ce que le
+    # même don aurait coûté au barème avec l'abattement qu'il aurait utilisé.
+    part_taux_unique: float = 0.0
+    taux_unique_pct: float | None = None
+    droits_taux_unique: float = 0.0
+    droits_regime_ordinaire: float | None = None
+    abattement_regime_ordinaire: float | None = None
+    versement_minimal: float | None = None
+    plafond_don_familial: float = DON_FAMILIAL_ARGENT
 
 
 # Les millésimes de ces tables. Le tableau I de l'art. 777 n'a pas bougé depuis sa version du
 # 31/07/2011 (loi n° 2011-900, tranche à 45 %), l'abattement de 100 000 EUR de l'art. 779 depuis
 # celle du 17/08/2012 (loi n° 2012-958, art. 5) ; les deux versions sont en vigueur au 2026-10-09.
-# Années entières couvertes : 2013 à 2026. L'année suivante s'ajoute après la loi de finances qui
-# la fixe.
-MILLESIMES_DMTG: tuple[int, ...] = tuple(range(2013, 2027))
+# Années entières couvertes : 2013 à 2027 (la loi n° 2026-1330 du 30/12/2026, relue en entier, ne
+# touche ni l'article 777 ni l'article 779). L'année suivante s'ajoute après la loi de finances.
+MILLESIMES_DMTG: tuple[int, ...] = tuple(range(2013, 2028))
 
 
 def abattement_du_lien(lien: str, annee: int | None = None) -> float | None:
@@ -257,6 +303,9 @@ def calculer_donation(
     present_d_usage: bool = False,
     nature: str | None = None,
     tranches_occupees_anterieures: tuple[float, ...] | None = None,
+    don_familial_consomme: float = 0.0,
+    don_taux_unique: bool = False,
+    versement_association: bool = False,
 ) -> ResultatDonation | None:
     """Les droits d'une donation déclarée, ou None si l'essentiel manque.
 
@@ -267,7 +316,7 @@ def calculer_donation(
 
     Les options ne s'appliquent que quand leurs conditions sont PROUVÉES par les entrées ; sinon
     elles sont ignorées AVEC un avertissement, jamais en silence :
-    - le don familial (790 G) exige un donateur de moins de 80 ans, un lien éligible, et une somme
+    - le don familial (790 G) exige un donateur de moins de 80 ans (sauf en 2027), un lien éligible, et une somme
       d'ARGENT - donc jamais cumulé avec la nue-propriété ; pour un neveu ou une nièce il n'est
       ouvert qu'à défaut de descendance du donateur, ce qui ne se vérifie pas ici et se signale ;
     - la nue-propriété exige l'âge de l'usufruitier (le donateur) ;
@@ -282,11 +331,16 @@ def calculer_donation(
       (rapport civil, valeurs figées au jour de l'acte) ;
     - `tranches_occupees_anterieures` : ce que les actes rappelés occupent de chaque tranche
       (`tranches_occupees`), quand l'un d'eux relève d'un barème d'avant le 31/07/2011 ; elle
-      remplace alors `base_taxable_anterieure` pour la progressivité.
+      remplace alors `base_taxable_anterieure` pour la progressivité ;
+    - `don_familial_consomme` : ce que le même donateur a déjà donné au même donataire sous le 790 G
+      depuis moins de quinze ans ; il réduit l'exonération ;
+    - `don_taux_unique` : le taux de 6 % des dons d'argent de 2027, après l'exonération du 790 G,
+      qu'il emporte. L'abattement personnel n'est pas entamé par cette part. Au-delà de 150 000 EUR
+      taxés ainsi, le surplus suit l'abattement et le barème. `versement_association` : taux de 5 %.
     """
     if montant is None or montant <= 0 or lien not in LIENS:
         return None
-    if abattement_consomme < 0 or base_taxable_anterieure < 0:
+    if abattement_consomme < 0 or base_taxable_anterieure < 0 or don_familial_consomme < 0:
         return None
     nature = nature if nature in NATURES_DONATION else "donation_simple"
 
@@ -326,6 +380,29 @@ def calculer_donation(
         else:
             assiette = montant * np_pct / 100.0
 
+    taux_unique: float | None = None
+    if don_taux_unique:
+        if not dons_de_2027(date_donation):
+            avertissements.append(
+                "Taux unique de 6 % ignoré : il ne vaut que pour les dons consentis du 1er janvier "
+                "au 31 décembre 2027."
+            )
+        elif nue_propriete and np_pct is not None:
+            avertissements.append(
+                "Taux unique de 6 % ignoré : il ne porte que sur une somme d'argent en pleine propriété."
+            )
+        elif lien not in _LIENS_DON_FAMILIAL:
+            avertissements.append(
+                "Taux unique de 6 % ignoré : réservé aux descendants et, à défaut de descendance, "
+                "aux neveux et nièces."
+            )
+        else:
+            taux_unique = TAUX_UNIQUE_2027_REDUIT_PCT if versement_association else TAUX_UNIQUE_2027_PCT
+            don_familial_argent = True
+
+    plafond_familial = plafond_don_familial(date_donation)
+    age_max = age_max_don_familial(date_donation)
+    reste_familial = max(0.0, plafond_familial - don_familial_consomme)
     don_exonere = 0.0
     don_familial_ouvert = False
     if don_familial_argent:
@@ -339,18 +416,23 @@ def calculer_donation(
                 "Don familial d'argent (790 G) ignoré : le lien déclaré n'y ouvre "
                 "pas droit."
             )
-        elif age_donateur is None:
+        elif age_max is not None and age_donateur is None:
             avertissements.append(
                 "Don familial d'argent (790 G) ignoré : l'âge du donateur manque "
                 "(moins de 80 ans exigé)."
             )
-        elif age_donateur >= _AGE_MAX_DON_FAMILIAL:
+        elif age_max is not None and age_donateur >= age_max:
             avertissements.append(
                 "Don familial d'argent (790 G) ignoré : le donateur a 80 ans ou plus."
             )
         else:
             don_familial_ouvert = True
-            don_exonere = min(DON_FAMILIAL_ARGENT, assiette)
+            don_exonere = min(reste_familial, assiette)
+            if don_familial_consomme > 0 and reste_familial <= 0:
+                avertissements.append(
+                    "Don familial d'argent (790 G) : l'exonération est déjà entièrement utilisée depuis "
+                    "moins de quinze ans."
+                )
             if lien == "neveu_niece":
                 # Le don s'applique, mais sa condition propre au lien se signale.
                 avertissements.append(
@@ -393,16 +475,18 @@ def calculer_donation(
     abattement_plein = _ABATTEMENTS[lien] + (ABATTEMENT_HANDICAP if handicap else 0.0)
     abattement_restant = max(0.0, abattement_plein - abattement_consomme)
 
-    def _base(assiette_: float) -> tuple[float, float, float]:
+    def _base(assiette_: float) -> tuple[float, float, float, float]:
         # Exonérations puis abattement, dans l'ordre de la loi : la même chaîne sert au
         # montant déclaré et au montant augmenté de 100 000 EUR.
-        dfa = min(DON_FAMILIAL_ARGENT, assiette_) if don_familial_ouvert else 0.0
+        dfa = min(reste_familial, assiette_) if don_familial_ouvert else 0.0
         dlo = min(DON_LOGEMENT_790_A_BIS, max(0.0, assiette_ - dfa)) if don_logement_ouvert else 0.0
         apres = assiette_ - dfa - dlo
+        unique = min(PLAFOND_TAUX_UNIQUE, max(0.0, apres)) if taux_unique is not None else 0.0
+        apres -= unique
         ab = min(abattement_restant, apres)
-        return dlo, ab, max(0.0, apres - ab)
+        return dlo, ab, max(0.0, apres - ab), unique
 
-    don_logement_exonere, abattement_applique, base_taxable = _base(assiette)
+    don_logement_exonere, abattement_applique, base_taxable, part_unique = _base(assiette)
 
     # Rappel de l'art. 784 : la base déjà taxée occupe les tranches basses, la
     # nouvelle donation entre au barème LÀ OÙ la précédente s'est arrêtée.
@@ -416,12 +500,37 @@ def calculer_donation(
     # part de la nue-propriété ; un abattement ou un don familial encore entamé en absorbe
     # d'abord une partie.
     pas = 100_000.0 * (np_pct / 100.0 if np_pct is not None else 1.0)
-    base_plus = _base(assiette + pas)[2]
+    _, _, base_plus, unique_plus = _base(assiette + pas)
     droits_plus = _droits_bareme(base_taxable_anterieure + base_plus, lien) - _droits_bareme(
         base_taxable_anterieure + base_taxable, lien
     )
     if par_tranches:
         droits_plus = droits_sur_tranches_libres(base_plus, tranches_occupees_anterieures) - droits
+
+    droits_unique = 0.0
+    ordinaire = None
+    if taux_unique is not None:
+        droits_unique = part_unique * taux_unique / 100.0
+        droits += droits_unique
+        droits_plus += (unique_plus - part_unique) * taux_unique / 100.0
+        ordinaire = calculer_donation(
+            montant=montant, lien=lien, abattement_consomme=abattement_consomme,
+            base_taxable_anterieure=base_taxable_anterieure, handicap=handicap,
+            don_familial_argent=True, age_donateur=age_donateur, date_donation=date_donation,
+            tranches_occupees_anterieures=tranches_occupees_anterieures,
+            don_familial_consomme=don_familial_consomme,
+        )
+        avertissements.append(
+            "Don d'argent de 2027 (loi n° 2026-1330, art. 9) : le donataire est majeur ou émancipé, et "
+            "déclare le don dans le mois. Tous donateurs confondus, il ne peut pas recevoir plus de "
+            "300 000 € à ce taux."
+        )
+        if assiette > PLAFOND_TAUX_UNIQUE:
+            avertissements.append(
+                "La limite de 150 000 € est comptée ici sur la seule part taxée au taux unique, sans les "
+                "sommes exonérées, et le surplus suit l'abattement et le barème habituels. La loi ne le "
+                "précise pas : à confirmer auprès d'un notaire ou des impôts."
+            )
 
     return ResultatDonation(
         montant=montant,
@@ -438,4 +547,15 @@ def calculer_donation(
         avertissements=tuple(avertissements),
         don_logement_exonere=float(arrondi_half_up(don_logement_exonere, 0)),
         nature=nature,
+        part_taux_unique=float(arrondi_half_up(part_unique, 0)),
+        taux_unique_pct=taux_unique,
+        droits_taux_unique=float(arrondi_half_up(droits_unique, 0)),
+        droits_regime_ordinaire=None if ordinaire is None else ordinaire.droits,
+        abattement_regime_ordinaire=None if ordinaire is None else ordinaire.abattement_applique,
+        versement_minimal=(
+            float(arrondi_half_up(part_unique * VERSEMENT_TAUX_REDUIT_PCT / 100.0, 0))
+            if taux_unique == TAUX_UNIQUE_2027_REDUIT_PCT
+            else None
+        ),
+        plafond_don_familial=plafond_familial,
     )

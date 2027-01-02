@@ -55,10 +55,9 @@ def test_le_diagnostic_succession_rend_les_deux_deces_et_les_scenarios():
     assert "refus" in vide
 
 
-def test_la_donation_porte_le_don_pour_le_logement():
+def test_le_don_pour_le_logement_clos_fin_2026_n_est_plus_propose():
     r = _calcul("donation", {"montant": 250_000, "lien": "enfant", "don_logement": True})
-    assert "refus" not in r
-    assert "790 A bis" in " ".join(r["lecture"]) or r["avertissements"]
+    assert "don_logement" in r["refus"]
 
 
 def test_la_succession_de_plusieurs_heritiers_donne_aussi_le_total():
@@ -578,7 +577,7 @@ def test_la_societe_civile_refuse_une_annee_sans_bareme():
         "societe_civile", {"loyers_annuels": 1, "charges": 0, "tmi_pct": "30", "annee": 2021}
     )
     assert "refus" in r
-    assert "2023 à 2026" in r["refus"]
+    assert "2023 à 2027" in r["refus"]
 
 
 def test_la_refaction_outre_mer_reduit_l_impot_des_loyers():
@@ -644,14 +643,14 @@ def test_la_refaction_d_un_millesime_non_ecrit_ne_bloque_pas_elle_se_dit():
         "recettes_annuelles": 18_000,
         "charges_reelles": 6_000,
         "tmi_pct": "30",
-        "annee_revenus": 2026,
+        "annee_revenus": 2027,
     }
     avec = _calcul("lmnp", {**commun, "refaction_outre_mer": "guadeloupe_martinique_reunion"})
     sans = _calcul("lmnp", commun)
     assert "refus" not in avec and "refus" not in sans
     assert avec["kpis"] == sans["kpis"]
     assert (
-        "Réfaction outre-mer non appliquée : le barème des revenus 2026 n'est pas encore "
+        "Réfaction outre-mer non appliquée : le barème des revenus 2027 n'est pas encore "
         "chargé." in avec["hypotheses"]
     )
     assert not any("Réfaction outre-mer" in h for h in sans["hypotheses"])
@@ -1457,19 +1456,16 @@ def test_un_pret_de_cinquante_ans_se_calcule_encore():
 
 def test_revenus_pas_encore_publies_au_dernier_bareme_et_le_dit():
     base = {"revenu_imposable": 60000, "situation": "couple", "enfants": 2}
+    r27 = _calcul("impot_revenu", {**base, "annee_revenus": 2027})
     r26 = _calcul("impot_revenu", {**base, "annee_revenus": 2026})
-    r25 = _calcul("impot_revenu", {**base, "annee_revenus": 2025})
-    assert "refus" not in r26
-    assert r26["kpis"] == r25["kpis"]
-    hyp = r26["hypotheses"]
-    assert hyp[0] == (
-        "Barème des revenus 2025 appliqué, celui de 2026 n'est pas voté (le projet de loi de "
-        "finances pour 2027 propose +2,1 %)."
-    )
-    assert hyp[-1].endswith("barèmes des revenus 2025.")
+    assert "refus" not in r27
+    assert r27["kpis"] == r26["kpis"]
+    hyp = r27["hypotheses"]
+    assert hyp[0] == "Barème des revenus 2026 appliqué, celui de 2027 n'est pas voté."
+    assert hyp[-1].endswith("barèmes des revenus 2026.")
 
 
-def test_revenus_2026_seul_le_bareme_se_rabat_les_prelevements_sociaux_2026_s_appliquent():
+def test_revenus_2027_seul_le_bareme_se_rabat_les_prelevements_sociaux_2027_s_appliquent():
     base = {
         "montant": 10000,
         "nature": "dividendes",
@@ -1477,15 +1473,13 @@ def test_revenus_2026_seul_le_bareme_se_rabat_les_prelevements_sociaux_2026_s_ap
         "situation": "couple",
         "enfants": 2,
     }
-    r26 = _calcul("flat_tax_vs_bareme", {**base, "annee_revenus": 2026})
-    assert "refus" not in r26
-    pfu = _clair(r26["kpis"][0]["valeur"])
-    assert pfu == "3 140 €"
-    assert r26["hypotheses"][0] == (
-        "Barème des revenus 2025 appliqué, celui de 2026 n'est pas voté (le projet de loi de "
-        "finances pour 2027 propose +2,1 %) ; prélèvements sociaux des revenus 2026."
+    r27 = _calcul("flat_tax_vs_bareme", {**base, "annee_revenus": 2027})
+    assert "refus" not in r27
+    assert _clair(r27["kpis"][0]["valeur"]) == "3 140 €"
+    assert r27["hypotheses"][0] == (
+        "Barème des revenus 2026 appliqué, celui de 2027 n'est pas voté ; prélèvements sociaux des revenus 2027."
     )
-    assert any("18,6" in ligne for ligne in r26["lecture"])
+    assert any("18,6" in ligne for ligne in r27["lecture"])
     r25 = _calcul("flat_tax_vs_bareme", {**base, "annee_revenus": 2025})
     assert _clair(r25["kpis"][0]["valeur"]) == "3 000 €"
 
@@ -1545,3 +1539,50 @@ def test_parent_isole_en_couple_se_dit():
     )
     assert "refus" in r
     assert "personne seule" in r["refus"]
+
+
+# --- Les règles de 2027 : loi n° 2026-1330 du 30 décembre 2026
+
+_JANVIER = date(2027, 1, 2)
+
+
+def _ligne(r: dict, debut: str) -> str:
+    return next(_clair(l[-1]) for t in (r["tableau"], *r.get("tableaux", ())) for l in t["lignes"] if l[0].startswith(debut))
+
+
+def test_l_abattement_des_retraites_est_de_1_000_euros_par_foyer():
+    """Article 7. Un couple, deux retraites de 20 000 € : 39 000 € imposables en 2026 au lieu de 36 000 € en 2025."""
+    commun = {"situation": "couple", "pensions_1": 20_000, "pensions_2": 20_000}
+    nets = {a: _ligne(_calcul("diagnostic_ir", {**commun, "annee_revenus": a}, _JANVIER), "Revenu net imposable") for a in (2025, 2026)}
+    assert nets == {2025: "36 000 €", 2026: "39 000 €"}
+    # Retraite déjà perçue en 2025 et impôt de 2025 sous 61 € : l'ancien plafond reste, une année de plus.
+    garde = _calcul("diagnostic_ir", {**commun, "annee_revenus": 2026, "pensions_ancien_plafond": True}, _JANVIER)
+    assert _ligne(garde, "Revenu net imposable") == "36 000 €"
+
+
+def test_un_releve_de_carriere_ne_perd_pas_l_annee_qui_vient_de_finir():
+    """Un relevé arrêté fin 2025, étudié fin décembre puis début janvier : l'année 2026 compte dans les deux cas."""
+    p = {"statut": "salarie", "annee_naissance": 1968, "mois_naissance": 3, "trimestres_acquis": 142, "annee_trimestres": 2025,
+         "trimestres_cotises": 138, "activite_jusqu_au_depart": True, "sam": 40_000, "points_agirc_arrco": 8_200,
+         "age_depart_envisage": 65, "mois_depart_envisage": 6, "revenu_brut_annuel": 62_000, "revenu_net_annuel": 48_000}
+    avant, apres = (_calcul("diagnostic_retraite", p, j) for j in (JOUR, _JANVIER))
+    assert avant["kpis"][0] == apres["kpis"][0]
+    nets = [int("".join(c for c in r["kpis"][1]["valeur"] if c.isdigit())) for r in (avant, apres)]
+    assert abs(nets[0] - nets[1]) <= 2
+    assert any("l'année 2026 est supposée travaillée en entier" in h for h in apres["hypotheses"])
+    assert not any("supposée travaillée" in h for h in avant["hypotheses"])
+
+
+@pytest.mark.parametrize(("ajouts", "attendu"), [
+    # Outre-mer, l'ancien avec travaux s'ouvre hors des zones B2 et C. Coût plafonné, 50 % en tranche 1.
+    ({"departement": 972, "premiere_propriete": True}, "121 500 €"),
+    # Un enfant de moins de trois ans : il n'est plus nécessaire d'être primo-accédant.
+    ({"departement": 69, "zone_ptz": "b2", "operation_ptz": "neuf_collectif", "enfant_moins_3_ans": True}, "99 000 €"),
+    # L'ancien avec travaux en zone B1, pour les moins de 35 ans : seulement à partir du 1er avril.
+    ({"departement": 69, "premiere_propriete": True, "moins_de_35_ans": True}, "1er avril 2027"),
+])
+def test_les_nouveaux_cas_du_pret_a_taux_zero(ajouts, attendu):
+    r = _calcul("capacite_acquisition", {
+        "revenus_mensuels": 3_500, "taux_annuel_pct": 3.3, "duree_ans": 25, "apport": 20_000, "type_bien": "ancien",
+        "zone_ptz": "b1", "operation_ptz": "ancien_travaux", "personnes": 3, "revenu_fiscal_reference": 30_000, **ajouts}, _JANVIER)
+    assert attendu in _clair(" ".join((*r["lecture"], *r["avertissements"])))

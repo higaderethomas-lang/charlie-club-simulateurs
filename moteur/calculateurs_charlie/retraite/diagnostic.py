@@ -398,7 +398,18 @@ def diagnostiquer(
         annee_trimestres = jour.year - 1
     if annee_trimestres is not None:
         debut_projection = date(annee_trimestres + 1, 1, 1)
-    debut_projection = max(debut_projection or jour, date(jour.year, 1, 1)) if debut_projection else None
+    # Un relevé plus ancien que l'an dernier : les années qui le suivent, déjà écoulées, comptent
+    # aussi en activité continue (en janvier, aucun relevé ne porte encore l'année qui vient de finir).
+    if debut_projection is not None and debut_projection.year > jour.year:
+        debut_projection = date(jour.year, 1, 1)
+    if debut_projection is not None and debut_projection.year < jour.year and activite_jusqu_au_depart:
+        ecoulees = range(debut_projection.year, jour.year)
+        precisions.append(
+            f"Le relevé s'arrête à la fin de {debut_projection.year - 1} : "
+            + (f"l'année {ecoulees[0]} est supposée travaillée" if len(ecoulees) == 1
+               else f"les années {ecoulees[0]} à {ecoulees[-1]} sont supposées travaillées")
+            + " en entier, au revenu d'aujourd'hui."
+        )
 
     if trimestres_acquis is None:
         manques.append(
@@ -460,7 +471,7 @@ def diagnostiquer(
     )
 
     taux_csg = taux_sur_pension(
-        rfr=rfr, nombre_parts=nombre_parts, annee=annee_bareme, territoire=_territoire(domicile)
+        rfr=rfr, nombre_parts=nombre_parts, annee=jour.year, territoire=_territoire(domicile)
     )
     if taux_csg is not None and not taux_csg.rfr_connu:
         manques.append(
@@ -634,7 +645,7 @@ def diagnostiquer(
         principal=principal,
         taux_csg=taux_csg,
         annee_bareme=annee_bareme,
-        reversion=_reversion(p, statut, ressources_conjoint, annee_bareme),
+        reversion=_reversion(p, statut, ressources_conjoint, jour.year),
         besoin=besoin,
         pension_estimee_releve=pension_estimee_releve,
         age_horizon=age_horizon,
@@ -997,14 +1008,14 @@ def _reversion(
     if base_source is None and compl_source is None:
         return None
     base = None if base_source is None else base_source * regles.base_pct / 100
-    plafond = P.PLAFOND_RESSOURCES_REVERSION_RG.get(annee) if regles.base_sous_ressources else None
+    plafond = P.dernier_publie(P.PLAFOND_RESSOURCES_REVERSION_RG, annee) if regles.base_sous_ressources else None
     reduite = False
     if base is not None and plafond is not None and ressources_conjoint is not None:
         depassement = max(0.0, ressources_conjoint + base - plafond)
         if depassement > 0:
             base = max(0.0, base - depassement)
             reduite = True
-    maximum = P.REVERSION_RG_MAXIMUM_ANNUEL.get(annee) if regles.base_sous_ressources else None
+    maximum = P.dernier_publie(P.REVERSION_RG_MAXIMUM_ANNUEL, annee) if regles.base_sous_ressources else None
     if base is not None and maximum is not None and base > maximum:
         base = maximum
     compl = None if compl_source is None else compl_source * regles.complementaire_pct / 100

@@ -41,7 +41,7 @@ class Factice:
         self.demandes.append((nom, cle))
         return self
 
-    def extraire(self, pages, consigne):
+    def extraire(self, pages, consigne, schema=None):
         if self.pendant:
             self.pendant()
         if self.erreur:
@@ -102,7 +102,7 @@ def champ(cle: str, nom: str, jour: date = JOUR) -> dict:
     ("revenus_fonciers", "annee_revenus", 2025),
     ("societe_civile", "annee", 2025),
     ("remuneration_dirigeant", "annee", 2025),
-    ("cession_titres", "annee_cession", 2025),  # le dernier barème connu de ce calcul
+    ("cession_titres", "annee_cession", 2026),
     ("plus_value_immobiliere", "annee_cession", 2026),
     ("rachat_assurance_vie", "annee_rachat", 2026),
     ("comparaison_enveloppes", "annee", 2026),
@@ -292,7 +292,7 @@ def test_document_remplit_un_champ_vide_ou_seulement_propose(tmp_path):
 
 def test_l_extrait_suit_la_proposition_et_disparait_a_la_decision(tmp_path):
     class Citante(Factice):
-        def extraire(self, pages, consigne):
+        def extraire(self, pages, consigne, schema=None):
             return json.dumps({"revenu_salaires": {
                 "valeur": 120000, "page": 1, "extrait": "Salaires : 120 000 €"}})
 
@@ -418,7 +418,7 @@ def test_panne_de_l_ia_rend_502(tmp_path):
 
 def test_reponse_illisible_de_l_ia_rend_502(tmp_path):
     class Bavarde(Factice):
-        def extraire(self, pages, consigne):
+        def extraire(self, pages, consigne, schema=None):
             return "Voici les valeurs"
 
     client = avec_ia(tmp_path, Bavarde())

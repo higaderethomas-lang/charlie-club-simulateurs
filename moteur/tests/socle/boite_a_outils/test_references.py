@@ -19,7 +19,8 @@ def test_sans_annee_le_bareme_du_jour():
 
 def test_ifi_suit_sa_regle_de_millesime():
     assert ligne_references("ifi", {"annee": 2025}, JOUR).endswith("barème de l'IFI 2025.")
-    assert ligne_references("ifi", {}, JOUR).endswith("barème de l'IFI 2026.")
+    assert ligne_references("ifi", {"annee": 2026}, JOUR).endswith("barème de l'IFI 2026.")
+    assert ligne_references("ifi", {}, JOUR).endswith("barème de l'IFI 2027.")
 
 
 def test_calcul_financier_le_dit():

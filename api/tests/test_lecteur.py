@@ -10,6 +10,7 @@ import zlib
 import httpx
 import pytest
 
+from club_api.champs_v1 import CHAMPS_LUS
 from club_api.fiche_v1 import CHAMPS_V1
 from club_api.lecture import fournisseurs, lecteur, texte
 from club_api.lecture.fournisseurs import Anthropic, LectureRefusee, Mistral
@@ -42,7 +43,7 @@ class Brut:
     def __init__(self, reponse: str):
         self.reponse, self.pages, self.consigne = reponse, None, None
 
-    def extraire(self, pages, consigne):
+    def extraire(self, pages, consigne, schema=None):
         self.pages, self.consigne = pages, consigne
         return self.reponse
 
@@ -629,7 +630,7 @@ def test_un_tiret_entre_deux_montants_separe():
 
 def test_chaque_choix_de_la_fiche_a_ses_mots():
     """Un choix ajouté à la fiche sans ses mots ne serait jamais reconnu."""
-    for cle, champ in CHAMPS_V1.items():
+    for cle, champ in CHAMPS_LUS.items():
         if champ.genre != "choix" or cle == "tmi":
             continue
         assert set(CHOIX[cle]) == {c.valeur for c in champ.choix}
@@ -791,7 +792,7 @@ def test_nom_de_fichier_ramene_a_une_source_courte():
 def test_la_consigne_liste_tous_les_champs_et_demande_du_json():
     ia = Factice({})
     lire(PDF_AVIS_BUFFETT, "a.pdf", ia)
-    assert all(cle in ia.consigne for cle in CHAMPS_V1)
+    assert all(cle in ia.consigne for cle in CHAMPS_LUS)
     assert "JSON" in ia.consigne and "BUFFETT" not in ia.consigne
 
 
@@ -944,7 +945,7 @@ def test_demande_anthropic():
     format_ = corps["output_config"]["format"]
     assert format_["type"] == "json_schema"
     element = format_["schema"]["properties"]["valeurs"]["items"]
-    assert element["properties"]["cle"]["enum"] == list(CHAMPS_V1)
+    assert element["properties"]["cle"]["enum"] == list(CHAMPS_LUS)
     assert element["additionalProperties"] is False
     assert set(element["required"]) == set(element["properties"])
     assert "120 000 €" in corps["messages"][0]["content"] and "120 000 €" not in corps["system"]

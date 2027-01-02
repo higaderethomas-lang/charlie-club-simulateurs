@@ -30,7 +30,8 @@ from dataclasses import dataclass
 # millésime -> (seuils célibataire, seuils couple) en (plancher, taux) cumulés.
 _CEHR_TRANCHES_CELIBATAIRE = ((250_000.0, 3.0), (500_000.0, 4.0))
 _CEHR_TRANCHES_COUPLE = ((500_000.0, 3.0), (1_000_000.0, 4.0))
-_MILLESIMES_CEHR = (2024, 2025, 2026)
+# 2027 : la loi de finances n° 2026-1330 du 30/12/2026 ne modifie pas l'article (lue le 2027-01-02).
+_MILLESIMES_CEHR = (2024, 2025, 2026, 2027)
 
 # CDHR, art. 224 CGI. Taux plancher, seuils d'entrée, bornes de décote et majorations forfaitaires
 # du terme d'imputation. Vérifié au texte le 2026-09-19 ; relu le 2026-10-08 au BOFiP

@@ -45,6 +45,8 @@ class ChampV1(BaseModel):
     passe: bool = False
     # Expression régulière que le texte entier doit suivre.
     motif: str | None = None
+    # Faux : un choix ou un projet du client, qu'aucun document ne porte. L'IA ne le cherche pas.
+    lu: bool = True
 
 
 def _choix(*valeurs: str) -> tuple[Choix, ...]:
@@ -66,6 +68,7 @@ _REVENUS = "Revenus de l'année"
 _PRO = "Situation professionnelle"
 _PATRIMOINE = "Patrimoine"
 _PROJET = "Profil et horizon"
+_PRECAUTIONS = "Volontés et projets"
 
 _AIDE_SALAIRES = (
     "Montant annuel net imposable de l'avis d'imposition, avant la déduction de 10 % : ni le salaire "
@@ -136,6 +139,11 @@ _CHAMPS = (
             choix=tuple(Choix(valeur=t, libelle=f"{t} %") for t in ("0", "11", "30", "41", "45")),
             aide="Le taux qui s'applique au dernier euro gagné."),
 
+    _montant("plafond_per", "Plafond d'épargne retraite de l'avis", _FOYER, None, alimente=False,
+             aide="« Plafond total » du déclarant 1, en dernière page de l'avis : il compte les années passées."),
+    _montant("plafond_per_conjoint", "Plafond d'épargne retraite du conjoint", _FOYER, None, alimente=False,
+             aide="« Plafond total » du déclarant 2, en dernière page de l'avis."),
+
     _montant("revenu_salaires", "Salaires nets imposables", _REVENUS, "revenus.salaires_personne_1",
              aide=_AIDE_SALAIRES),
     _montant("revenu_salaires_conjoint", "Salaires nets imposables du conjoint", _REVENUS,
@@ -152,11 +160,24 @@ _CHAMPS = (
     _montant("revenu_capitaux_mobiliers", "Revenus de placements", _REVENUS,
              "revenus.revenus_capitaux_mobiliers", aide="Intérêts et dividendes de l'avis d'imposition."),
 
+    _montant("frais_reels", "Frais professionnels réels", _REVENUS, None, alimente=False, lu=False,
+             aide="Trajets, repas et matériel du client sur l'année, s'ils sont connus."),
+    _montant("revenu_exceptionnel", "Revenu exceptionnel attendu", _REVENUS, None, alimente=False, lu=False,
+             aide="Prime de départ, arriérés : un revenu imposable qui ne reviendra pas."),
+    _montant("avantages_fiscaux", "Avantages fiscaux plafonnés de l'année", _REVENUS, None, alimente=False, lu=False,
+             aide="Pinel, emploi à domicile, garde d'enfants, FCPI : le total des réductions et crédits plafonnés."),
+    _montant("epargne_mensuelle", "Épargne possible par mois", _REVENUS, None, alimente=False, lu=False,
+             aide="Ce que le foyer peut mettre de côté sans se priver."),
+
     ChampV1(cle="statut_professionnel", libelle="Statut professionnel", genre="choix", groupe=_PRO,
             chemin_fiche_client="situation_professionnelle_1.statut", choix=_STATUTS),
     ChampV1(cle="conjoint_statut_professionnel", libelle="Statut professionnel du conjoint",
             genre="choix", groupe=_PRO, chemin_fiche_client="situation_professionnelle_2.statut",
             choix=_STATUTS),
+    _montant("pension_estimee", "Pension de retraite estimée, par mois", _PRO, None, alimente=False, lu=False,
+             aide="Nette, à l'âge prévu : info-retraite.fr la donne."),
+    _montant("pension_estimee_conjoint", "Pension de retraite estimée du conjoint, par mois", _PRO, None,
+             alimente=False, lu=False, aide="Nette, à l'âge prévu : info-retraite.fr la donne."),
 
     # Les totaux de patrimoine n'ont pas de place dans la fiche du moteur, qui tient chaque bien :
     # `fiche_v1` les pose là où un calculateur demande ce total exact.
@@ -181,6 +202,22 @@ _CHAMPS = (
     ChampV1(cle="horizon_placement_ans", libelle="Horizon de placement (années)", genre="entier",
             groupe=_PROJET, chemin_fiche_client="recueil_declaratif.horizon_placement",
             minimum=1, maximum=100),
+
+    ChampV1(cle="enfants_autre_union", libelle="Enfants d'une autre union", genre="entier", groupe=_PRECAUTIONS,
+            alimente=False, lu=False, minimum=0, maximum=20,
+            aide="Ceux qui ne sont pas les enfants des deux membres du couple."),
+    ChampV1(cle="petits_enfants", libelle="Petits-enfants", genre="entier", groupe=_PRECAUTIONS,
+            alimente=False, lu=False, minimum=0, maximum=50),
+    *(
+        ChampV1(cle=cle, libelle=libelle, genre="booleen", groupe=_PRECAUTIONS, alimente=False, lu=False)
+        for cle, libelle in (
+            ("testament", "Testament rédigé"),
+            ("donation_entre_epoux", "Donation entre époux signée"),
+            ("mandat_protection", "Mandat de protection future signé"),
+        )
+    ),
 )
 
 CHAMPS_V1: dict[str, ChampV1] = {c.cle: c for c in _CHAMPS}
+# Ceux qu'un document peut porter, et que l'IA cherche.
+CHAMPS_LUS: dict[str, ChampV1] = {cle: c for cle, c in CHAMPS_V1.items() if c.lu}

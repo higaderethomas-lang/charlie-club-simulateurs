@@ -112,6 +112,7 @@ def calcul_locatif(p: dict) -> Presentation:
         duree_mobilier_ans=lire_entier(p, "duree_mobilier_ans"),
         duree_travaux_ans=lire_entier(p, "duree_travaux_ans"),
         frais_acquisition_en_charge=lire_booleen(p, "frais_acquisition_amortis") is not True,
+        residence_services=lire_booleen(p, "residence_services") is True,
         part_distribuee_pct=lire_nombre(p, "part_distribuee_pct"),
         taux_reduit_is=lire_booleen(p, "sans_taux_reduit") is not True,
         nombre_cedants=lire_entier(p, "nombre_cedants"),
@@ -164,6 +165,9 @@ def calcul_foncier(p: dict) -> Presentation:
 def calcul_lmnp(p: dict) -> Presentation:
     """La location meublée non professionnelle : micro-BIC ou réel."""
     annee = millesime_prelevements(lire_entier(p, "annee_revenus"), "L'année des revenus")
+    mobilier = lire_nombre(p, "amortissement_mobilier") or 0.0
+    if mobilier > (lire_nombre(p, "amortissement_declare") or 0.0):
+        raise CalculRefuse("L'amortissement du mobilier est une part de l'amortissement déclaré : il ne peut pas le dépasser.")
     r = comparer_regimes_lmnp(
         recettes_annuelles=lire_nombre(p, "recettes_annuelles"),
         charges_reelles=lire_nombre(p, "charges_reelles"),
@@ -171,6 +175,10 @@ def calcul_lmnp(p: dict) -> Presentation:
         tmi_pct=tmi_obligatoire(p),
         annee_revenus=annee,
         refaction_outre_mer=lire_refaction(p),
+        amortissement_mobilier=mobilier,
+        valeur_hors_terrain=lire_nombre(p, "valeur_hors_terrain"),
+        stock_anterieur=lire_nombre(p, "amortissements_reportes") or 0.0,
+        residence_services=lire_booleen(p, "residence_services") or False,
     )
     if r is None:
         raise CalculRefuse("Il manque les recettes annuelles ou les charges réelles.")

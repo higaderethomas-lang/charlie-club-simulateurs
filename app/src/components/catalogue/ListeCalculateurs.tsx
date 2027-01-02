@@ -86,7 +86,7 @@ function Carte({ calculateur: c }: { calculateur: Calculateur }) {
     <li>
       <Link
         href={`/calculateurs/${c.cle}`}
-        className="block h-full rounded-xl border border-line-soft bg-paper p-4 transition-colors hover:border-accent"
+        className="block h-full rounded-xl border border-transparent bg-paper p-4 shadow-carte transition-colors hover:border-accent"
       >
         <h3 className="text-body-lg font-medium text-ink">{c.nom}</h3>
         <p className="mt-1.5 line-clamp-2 text-meta text-muted">{c.description}</p>

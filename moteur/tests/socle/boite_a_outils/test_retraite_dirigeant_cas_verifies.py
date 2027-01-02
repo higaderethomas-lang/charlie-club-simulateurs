@@ -75,11 +75,11 @@ def test_la_rente_a_venir_supporte_les_prelevements_de_2026():
 
 def test_sans_fiscalite_la_rente_en_dit_la_vraie_cause():
     a_venir = calculer_rente(
-        **_RENTE, origine_capital="per_versements_deduits", tmi_pct=30.0, annee_versement=2026
+        **_RENTE, origine_capital="per_versements_deduits", tmi_pct=30.0, annee_versement=2027
     )
     assert a_venir.fiscalite is None
-    assert "pas encore publié pour les revenus 2026" in a_venir.motif_sans_fiscalite
-    assert "Saisir l'année 2025" in a_venir.motif_sans_fiscalite
+    assert "pas encore publié pour les revenus 2027" in a_venir.motif_sans_fiscalite
+    assert "Saisir l'année 2025 ou 2026" in a_venir.motif_sans_fiscalite
     sans_annee = calculer_rente(**_RENTE, origine_capital="capital_prive", tmi_pct=30.0)
     assert sans_annee.motif_sans_fiscalite == (
         "Fiscalité non calculée : renseigner l'année de versement."

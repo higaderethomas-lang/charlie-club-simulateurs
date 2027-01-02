@@ -12,6 +12,9 @@ import { motifDe } from "@/lib/texte";
 import { AValider } from "./AValider";
 import { Confirmation } from "./Confirmation";
 import { Depot } from "./Depot";
+import { Objectifs } from "./Objectifs";
+import { PatrimoineDetaille } from "./PatrimoineDetaille";
+import { useAncre } from "./useAncre";
 import { EnTeteClient } from "./EnTeteClient";
 import { SaisieFiche } from "./SaisieFiche";
 import { useFiche } from "./useFiche";
@@ -29,6 +32,8 @@ export function EcranClient({ id }: { id: string }) {
     champsClient().then(setChamps, setErreurChamps);
   }, []);
   useEffect(chargerChamps, [chargerChamps]);
+
+  useAncre(fiche !== null && champs !== null);
 
   const panne = (fiche ? null : erreur) ?? erreurChamps;
   return (
@@ -66,7 +71,9 @@ export function EcranClient({ id }: { id: string }) {
               onRetenir={(cle, choisie, vue) => changer({ [cle]: (f) => retenir(f, cle, choisie, vue) })}
             />
             <Depot libelles={new Map(champs.map((c) => [c.cle, c.libelle]))} onDeposer={deposer} />
+            <Objectifs choisis={fiche.objectifs ?? []} changer={changer} />
             <Groupes champs={champs} fiche={fiche} changer={changer} marquer={marquer} />
+            <PatrimoineDetaille id={id} elements={fiche.elements ?? []} changer={changer} />
           </div>
           <div className="mt-10 flex">
             <Confirmation

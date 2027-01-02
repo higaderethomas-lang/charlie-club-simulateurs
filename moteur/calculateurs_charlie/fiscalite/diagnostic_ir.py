@@ -91,7 +91,11 @@ from calculateurs_charlie.fiscalite.reductions_credits import (
     calculer_niches,
     millesimes_niches,
 )
-from calculateurs_charlie.fiscalite.rente_viagere import abattement_pension, millesimes_abattement_pension
+from calculateurs_charlie.fiscalite.rente_viagere import (
+    abattement_pension,
+    millesimes_abattement_pension,
+    plafond_toutes_pensions,
+)
 from calculateurs_charlie.texte.formats_fr import arrondi_half_up, euro
 
 # Abattement de 10 % des pensions (art. 158, 5, a) : minimum par pensionné, maximum par foyer.
@@ -105,11 +109,14 @@ _PENSIONS: dict[int, tuple[float, float]] = {
 }
 # Pension alimentaire versée à un enfant majeur (art. 156, II, 2° renvoyant à l'art. 196
 # B) : plafond par enfant. Revenus 2025 : LEGIARTI000053542632, relu le 2026-10-08.
-_PENSION_ENFANT_MAJEUR: dict[int, float] = {2025: 6_855.0}
+# Revenus 2026 : loi de finances pour 2027, art. 2 ; service-public F2, vérifiée le 01/01/2027.
+_PENSION_ENFANT_MAJEUR: dict[int, float] = {2025: 6_855.0, 2026: 7_006.0}
 # Abattement des personnes de plus de 65 ans ou invalides (art. 157 bis) : (seuil de
 # revenu net global, abattement) par personne. Revenus 2025 : LEGIARTI000054373677.
 _ABATTEMENT_AGES: dict[int, tuple[tuple[float, float], ...]] = {
     2025: ((17_670.0, 2_822.0), (28_430.0, 1_411.0)),
+    # Service-public F34328, vérifiée le 01/01/2027.
+    2026: ((18_059.0, 2_884.0), (29_055.0, 1_442.0)),
 }
 # Abattement de 40 % des dividendes imposés au barème (art. 158, 3, 2°).
 _ABATTEMENT_DIVIDENDES = 0.40
@@ -119,16 +126,19 @@ _PFU_IR = 0.128
 # points : 6,8 points sur 9,2 jusqu'aux revenus 2024 ; « Le taux de CSG déductible reste
 # à 6,8 % » malgré la CSG portée à 10,6 % par la LFSS 2026, art. 12 (brochure pratique de
 # l'impôt sur le revenu 2026, Principales nouveautés, relue le 2026-10-08).
-_CSG_DEDUCTIBLE_POINTS: dict[int, float] = {2025: 6.8}
+# Revenus 2026 : l'art. 154 quinquies n'est pas modifié par la loi de finances pour 2027.
+_CSG_DEDUCTIBLE_POINTS: dict[int, float] = {2025: 6.8, 2026: 6.8}
 # Les réductions que la contribution différentielle neutralise (art. 224, IV, A, 2° ;
 # BOFiP BOI-IR-CDHR-10-20260630 § 270 à 290, relu le 2026-10-08) parmi les lignes de
 # `reductions_credits`. Les dons n'y entrent qu'à compter des revenus 2026.
+_CDHR_REDUCTIONS_2025 = frozenset({
+    "fcpi", "fcpi_majore", "fip_outre_mer_corse", "pme", "esus", "pinel",
+    "pinel_outre_mer", "girardin_industriel", "logement_social_outre_mer",
+    "outre_mer_logement",
+})
 _CDHR_REDUCTIONS_NEUTRALISEES: dict[int, frozenset[str]] = {
-    2025: frozenset({
-        "fcpi", "fcpi_majore", "fip_outre_mer_corse", "pme", "esus", "pinel",
-        "pinel_outre_mer", "girardin_industriel", "logement_social_outre_mer",
-        "outre_mer_logement",
-    }),
+    2025: _CDHR_REDUCTIONS_2025,
+    2026: _CDHR_REDUCTIONS_2025 | {"dons", "dons_aide"},
 }
 # Acompte de la contribution différentielle : 95 % de la contribution estimée, versé du
 # 1er au 15 décembre de l'année des revenus (loi 2025-127, art. 10, III ; BOFiP
@@ -170,6 +180,11 @@ class Declaration:
     frais_reels_2: float = 0.0
     pensions_1: float = 0.0
     pensions_2: float = 0.0
+    # Ce qui, dans les deux montants ci-dessus, n'est pas une retraite (invalidité, pension
+    # alimentaire perçue) : depuis les revenus 2026, seules les retraites ont le plafond de 1 000 EUR.
+    pensions_hors_retraite: float = 0.0
+    # Retraite perçue en 2025 et impôt sur les revenus 2025 inférieur à 61 EUR : ancien plafond.
+    pensions_ancien_plafond: bool = False
     benefices: float = 0.0  # BIC, BNC, BA nets imposables
     revenus_fonciers: float = 0.0  # nets imposables
     # LES LOYERS BRUTS AU MICRO-FONCIER : le calcul retire l'abattement de 30 % (art. 32 du CGI,
@@ -291,10 +306,17 @@ def _salaires(brut: float, frais_reels: float, bornes) -> LigneRevenu | None:
     return LigneRevenu("Salaires", brut, deduction, brut - deduction, detail)
 
 
-def _pensions(p1: float, p2: float, bornes) -> list[LigneRevenu]:
+def _pensions(
+    p1: float, p2: float, bornes, *, hors_retraite: float = 0.0, plafond_total: float | None = None,
+    ancien_plafond: bool = False,
+) -> list[LigneRevenu]:
     """L'abattement de 10 % : minimum par pensionné, puis plafond du foyer réparti
-    au prorata (seul le total compte au revenu)."""
+    au prorata (seul le total compte au revenu).
+
+    `bornes` porte le plafond des retraites, `plafond_total` celui de toutes les pensions.
+    `hors_retraite` se répartit entre les déclarants au prorata de leurs pensions."""
     minimum, maximum = bornes
+    plafond_total = maximum if plafond_total is None else plafond_total
     abattements = []
     for p in (p1, p2):
         if p > 0:
@@ -302,7 +324,12 @@ def _pensions(p1: float, p2: float, bornes) -> list[LigneRevenu]:
         else:
             abattements.append(0.0)
     total = sum(abattements)
-    if total > maximum:
+    if ancien_plafond or maximum >= plafond_total:
+        maximum = plafond_total
+    else:
+        part = min(1.0, hors_retraite / (p1 + p2)) if p1 + p2 > 0 else 0.0
+        maximum = min(plafond_total, min(maximum, total * (1 - part)) + total * part)
+    if total > maximum + 0.5:
         abattements = [a * maximum / total for a in abattements]
         abattements[-1] = maximum - sum(abattements[:-1]) if abattements[-1] else abattements[-1]
     lignes = []
@@ -311,7 +338,7 @@ def _pensions(p1: float, p2: float, bornes) -> list[LigneRevenu]:
             a = _e(a)
             lignes.append(LigneRevenu(
                 f"Pensions et retraites du déclarant {rang}", p, a, p - a,
-                "abattement de 10 %" + (" plafonné" if total > maximum else ""),
+                "abattement de 10 %" + (" plafonné" if total > maximum + 0.5 else ""),
             ))
     return lignes
 
@@ -356,7 +383,28 @@ def calculer_diagnostic(d: Declaration) -> ResultatDiagnostic | None:
         if l is not None:
             revenus.append(LigneRevenu(f"Salaires du déclarant {rang}", l.brut, l.deduction,
                                        l.net, l.detail))
-    revenus += _pensions(_pos(d.pensions_1), _pos(d.pensions_2), _PENSIONS[annee])
+    p1, p2 = _pos(d.pensions_1), _pos(d.pensions_2)
+    plafond_total = plafond_toutes_pensions(annee)
+    lignes_pensions = _pensions(
+        p1, p2, _PENSIONS[annee], hors_retraite=_pos(d.pensions_hors_retraite),
+        plafond_total=plafond_total, ancien_plafond=d.pensions_ancien_plafond,
+    )
+    revenus += lignes_pensions
+    plafond_retraites = _PENSIONS[annee][1]
+    if plafond_retraites < plafond_total and any("plafonné" in l.detail for l in lignes_pensions):
+        if d.pensions_ancien_plafond:
+            remarques.append(
+                f"Abattement des pensions à l'ancien plafond de {euro(plafond_total)} : retraite "
+                "perçue en 2025 et impôt sur les revenus 2025 inférieur à 61 € (loi de finances "
+                "pour 2027, article 7)."
+            )
+        else:
+            remarques.append(
+                f"L'abattement de 10 % des retraites ne dépasse plus {euro(plafond_retraites)} par "
+                "foyer depuis les revenus 2026 (loi de finances pour 2027, article 7). Une pension "
+                "d'invalidité ou alimentaire y échappe, et le foyer qui touchait une retraite en "
+                "2025 avec moins de 61 € d'impôt garde l'ancien plafond : deux champs le disent."
+            )
     if d.benefices:
         revenus.append(LigneRevenu("Bénéfices (BIC, BNC, BA) nets", d.benefices, 0.0,
                                    d.benefices))

@@ -81,6 +81,7 @@ class ResultatPlusValueImmo:
     travaux_au_forfait: bool = False
     amortissements_reintegres: float = 0.0
     exoneration: str | None = None
+    annee_cession: int | None = None
 
 
 # Les exonérations qui se déclarent (art. 150 U, II), et leur libellé.
@@ -205,6 +206,7 @@ def calculer_plus_value_immobiliere(
     total = impot_ir + surtaxe + ps
 
     return ResultatPlusValueImmo(
+        annee_cession=annee_cession,
         prix_achat=prix_achat,
         prix_vente=prix_vente,
         duree_detention_ans=duree_detention_ans,

@@ -15,7 +15,7 @@ from typing import Any, Protocol
 
 import httpx
 
-from ..champs_v1 import CHAMPS_V1
+from ..champs_v1 import CHAMPS_LUS
 
 DELAI_S = 60
 # Toute la lecture, nouvel essai compris, même si le serveur envoie sa réponse au compte-gouttes.
@@ -43,8 +43,10 @@ class LectureRefusee(Exception):
 
 
 class Fournisseur(Protocol):
-    def extraire(self, pages: list[str], consigne: str) -> str:
-        """Envoie les pages et la consigne, rend le JSON brut écrit par le modèle."""
+    def extraire(self, pages: list[str], consigne: str, schema: dict | None = None) -> str:
+        """Envoie les pages et la consigne, rend le JSON brut écrit par le modèle.
+
+        `schema` : la forme de la réponse. Sans lui, celle des champs de la fiche."""
         ...
 
 
@@ -184,7 +186,8 @@ class Mistral(_ParHttp):
     url = "https://api.mistral.ai/v1/chat/completions"
     modele = "mistral-large-latest"
 
-    def extraire(self, pages: list[str], consigne: str) -> str:
+    def extraire(self, pages: list[str], consigne: str, schema: dict | None = None) -> str:
+        # La consigne décrit déjà la forme : Mistral n'a pas besoin du schéma.
         systeme, document = _messages(pages, consigne)
         reponse = self._envoyer({"Authorization": f"Bearer {self._cle}"}, {
             "model": self.modele,
@@ -219,7 +222,7 @@ _SCHEMA = {
     "properties": {"valeurs": {"type": "array", "items": {
         "type": "object",
         "properties": {
-            "cle": {"type": "string", "enum": list(CHAMPS_V1)},
+            "cle": {"type": "string", "enum": list(CHAMPS_LUS)},
             "valeur": {"type": ["string", "number"]},
             "page": {"type": "integer"},
             "extrait": {"type": "string"},
@@ -239,8 +242,8 @@ class Anthropic(_ParHttp):
     modele = "claude-sonnet-5-5"
     version = "2026-10-21"
 
-    def extraire(self, pages: list[str], consigne: str) -> str:
-        systeme, document = _messages(pages, (
+    def extraire(self, pages: list[str], consigne: str, schema: dict | None = None) -> str:
+        systeme, document = _messages(pages, consigne if schema else (
             f"{consigne}\n\nPour cette réponse, range chaque champ trouvé dans la liste « valeurs », "
             "avec sa clé dans « cle ». Laisse « extrait » vide pour une date ou un code postal."))
         reponse = self._envoyer({"x-api-key": self._cle, "anthropic-version": self.version}, {
@@ -250,7 +253,7 @@ class Anthropic(_ParHttp):
             "messages": [{"role": "user", "content": document}],
             "output_config": {
                 "effort": "low",
-                "format": {"type": "json_schema", "schema": _SCHEMA},
+                "format": {"type": "json_schema", "schema": schema or _SCHEMA},
             },
         })
         if not isinstance(reponse, dict):

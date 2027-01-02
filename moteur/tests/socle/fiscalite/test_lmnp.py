@@ -112,3 +112,33 @@ def test_l_exoneration_151_septies_et_l_abattement_151_septies_b():
     assert abattement_151_septies_b(5) == 0.0
     assert abattement_151_septies_b(8) == pytest.approx(0.3)
     assert abattement_151_septies_b(20) == 1.0
+
+
+# --- Le plafond de 2027 (loi n° 2026-1330 du 30 décembre 2026, article 17)
+
+_MEUBLE_2027 = dict(
+    recettes_annuelles=24_000, charges_reelles=6_000, amortissement_declare=12_000, amortissement_mobilier=2_000,
+    valeur_hors_terrain=340_000, tmi_pct=30.0, annee_revenus=2027,
+)
+
+
+def test_l_amortissement_du_logement_est_plafonne_depuis_2027():
+    """340 000 x 2,5 % = 8 500 € admis sur 10 000, plus 2 000 € de mobilier : 18 000 - 10 500 = 7 500 €
+    à 30 % et 18,6 %. 1 500 € ne sont jamais déduits."""
+    r = comparer_regimes_lmnp(**_MEUBLE_2027)
+    assert r.imposition_reel == pytest.approx(7_500 * 0.486, abs=1)
+    assert r.amortissement_ecarte == 1_500
+
+
+def test_rien_ne_change_en_2026_ni_dans_une_residence_de_services():
+    """18 000 - 12 000 = 6 000 € à 48,6 %."""
+    for autres in ({"annee_revenus": 2026}, {"residence_services": True}):
+        assert comparer_regimes_lmnp(**{**_MEUBLE_2027, **autres}).imposition_reel == pytest.approx(6_000 * 0.486, abs=1)
+
+
+def test_ce_qui_ne_sert_pas_dans_l_annee_est_perdu_sauf_le_stock_d_avant_2027():
+    """Charges de 15 000 € : 9 000 € de résultat, 10 500 € admis, donc 1 500 € perdus. Puis 8 000 € admis et un stock
+    de 5 000 € : 18 000 - 13 000 = 5 000 €."""
+    assert comparer_regimes_lmnp(**{**_MEUBLE_2027, "charges_reelles": 15_000}).amortissement_perdu == 1_500
+    r = comparer_regimes_lmnp(**{**_MEUBLE_2027, "amortissement_declare": 8_000, "amortissement_mobilier": 0, "stock_anterieur": 5_000})
+    assert r.stock_impute == 5_000 and r.imposition_reel == pytest.approx(5_000 * 0.486, abs=1)

@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Panne } from "@/components/Panne";
 import { Btn } from "@/components/ui/Btn";
 import { Card } from "@/components/ui/Card";
+import { Pli } from "@/components/ui/Pli";
+import { CHAMP, contour } from "@/components/ui/champs";
 import { type DocumentLu, ErreurApi, type Fournisseur, type Reglages, reglages } from "@/lib/api";
 import { NOMS_DES_IA } from "@/lib/fournisseurs";
 import { compte, enTete, motifDe } from "@/lib/texte";
@@ -124,6 +126,7 @@ export function Depot({ libelles, onDeposer }: {
               onChange={(e) => { ajouter([...(e.target.files ?? [])], choix.fournisseur); e.target.value = ""; }}
             />
           </div>
+          <Notes onLire={(texte) => ajouter([new File([texte], "notes-de-rendez-vous.txt", { type: "text/plain" })], choix.fournisseur)} />
         </>
       ) : (
         <p className="mt-1.5 text-body text-ink-2">
@@ -144,6 +147,22 @@ export function Depot({ libelles, onDeposer }: {
         )}
       </div>
     </Card>
+  );
+}
+
+/** Les notes d'un rendez-vous se lisent comme un document : chaque valeur trouvée reste à valider. */
+function Notes({ onLire }: { onLire: (texte: string) => void }) {
+  const [texte, setTexte] = useState("");
+  return (
+    <details className="mt-4">
+      <Pli className="text-body font-medium text-ink-2">Coller des notes de rendez-vous</Pli>
+      <label htmlFor="notes" className="mt-3 block text-body text-ink-2">Vos notes, telles quelles. L&apos;IA y cherche les valeurs de la fiche, et vous les validez ensuite.</label>
+      <textarea
+        id="notes" rows={5} value={texte} onChange={(e) => setTexte(e.target.value)}
+        className={`${CHAMP} ${contour(false)} mt-2 h-auto py-2`}
+      />
+      <Btn className="mt-2 disabled:opacity-40" disabled={texte.trim().length < 10} onClick={() => { onLire(texte); setTexte(""); }}>Lire ces notes</Btn>
+    </details>
   );
 }
 

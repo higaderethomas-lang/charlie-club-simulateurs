@@ -103,6 +103,8 @@ def calculer_capacite_acquisition(
     taux_dmto_pct: float | None = None,
     departement: str | None = None,
     premiere_propriete: bool = False,
+    enfant_moins_3_ans: bool = False,
+    moins_de_35_ans: bool = False,
     avec_formalites: bool = False,
     reste_a_vivre_minimal: float | None = None,
     zone_ptz: str | None = None,
@@ -158,7 +160,7 @@ def calculer_capacite_acquisition(
         and personnes is not None
         and revenu_fiscal_reference is not None
         and annee_offre is not None
-        and premiere_propriete
+        and (premiere_propriete or enfant_moins_3_ans)
     )
 
     # L'ASSIETTE DU PRÊT À TAUX ZÉRO EST LE PRIX, SANS LES FRAIS (art. R31-10-8 du CCH : le
@@ -174,7 +176,11 @@ def calculer_capacite_acquisition(
             revenu_fiscal_reference=revenu_fiscal_reference,
             cout_operation=cout,
             annee_offre=annee_offre,
-            primo_accedant=True,
+            primo_accedant=premiere_propriete,
+            enfant_moins_3_ans=enfant_moins_3_ans,
+            outre_mer=(departement or "").startswith("97"),
+            moins_de_35_ans=moins_de_35_ans,
+            date_offre=date_offre,
         )
 
     def capital_pour(mensualite_dispo: float) -> float:

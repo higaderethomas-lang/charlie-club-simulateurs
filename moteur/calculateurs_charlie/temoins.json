@@ -897,6 +897,29 @@
   "annee": 2026
  },
  {
+  "calculateur": "donation",
+  "titre": "Don de 90 000 € en 2027, au taux unique de 6 %",
+  "enonce": "En 2027, une personne de 85 ans donne 90 000 € à sa fille. Elle ne lui a fait aucun don d'argent familial depuis quinze ans.",
+  "parametres": {
+   "montant": 90000,
+   "lien": "enfant",
+   "age_donateur": 85,
+   "don_familial_argent": true,
+   "don_taux_unique": true
+  },
+  "attendus": [
+   {
+    "libelle": "Droits de donation",
+    "valeur": 1200,
+    "tolerance": 0
+   }
+  ],
+  "source": "Service-Public, fiche F10203, dons familiaux de sommes d'argent",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10203",
+  "annee": 2027,
+  "jour": "2027-01-02"
+ },
+ {
   "calculateur": "diagnostic_succession",
   "titre": "Conjoint usufruitier et enfants, avec représentation",
   "enonce": "Une personne mariée laisse 600 000 € nets. Le conjoint, 69 ans, garde l'usufruit de tout ; un enfant et les deux enfants d'un autre enfant décédé se partagent le reste.",
